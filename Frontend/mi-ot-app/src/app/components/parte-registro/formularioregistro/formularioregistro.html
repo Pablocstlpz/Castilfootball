@@ -1,0 +1,61 @@
+<div class="form-wrapper">
+  <div class="header-icon">
+    <mat-icon>person_add</mat-icon>
+  </div>
+  <div class="header-text">
+    <h1>Bienvenido</h1>
+    <p>Completa los datos para crear su cuenta y empezar a disfrutar de CastilFootBall</p>
+  </div>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+    <!-- Nombre de Usuario -->
+    <mat-form-field appearance="outline" class="field-full">
+      <mat-label>Nombre de Usuario</mat-label>
+      <span matTextPrefix><mat-icon class="prefix-icon">person</mat-icon></span>
+      <input
+        matInput
+        formControlName="nombreUsuario"
+        placeholder="Introduzca el nombre de su usario"
+      />
+      <!-- @if (nombreUsuario.errors?.['required'] && nombreUsuario.touched) {
+        <mat-error>El nombre de Usuario es requerido</mat-error>
+      }
+      @if (nombreUsuario.errors?.['maxlength']) {
+        <mat-error>Máximo 150 caracteres</mat-error>
+      } -->
+    </mat-form-field>
+
+    <!-- Gmail -->
+    <mat-form-field appearance="outline" class="field-full">
+      <mat-label>Gmail</mat-label>
+      <span matTextPrefix><mat-icon class="prefix-icon">email</mat-icon></span>
+      <input matInput formControlName="gmail" placeholder="Introduzca su Gmail" />
+      <!-- @if (gmail.errors?.['required'] && gmail.touched) {
+        <mat-error>El Gmail es requerido</mat-error>
+      }
+      @if (gmail.errors?.['email']) {
+        <mat-error>El formato del Gmail es incorrecto</mat-error>
+      } -->
+    </mat-form-field>
+
+    <!-- Contraseña -->
+    <mat-form-field appearance="outline" class="field-full">
+      <mat-label>Contraseña</mat-label>
+      <span matTextPrefix><mat-icon class="prefix-icon">password</mat-icon></span>
+      <input matInput formControlName="password" placeholder="Introduzca su contraseña" />
+      <!-- @if (password.errors?.['required'] && password.touched) {
+        <mat-error>La password es requerido</mat-error>
+      } -->
+    </mat-form-field>
+
+    <!-- ACTIONS -->
+    <div class="form-actions">
+      <button mat-stroked-button type="button" (click)="onReset()" class="btn-cancel">
+        Limpiar
+      </button>
+      <button mat-flat-button type="submit" [disabled]="userForm.invalid" class="btn-submit">
+        Guardar Usuario
+      </button>
+    </div>
+  </form>
+</div>
