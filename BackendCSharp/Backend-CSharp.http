@@ -1,0 +1,12 @@
+### Pedir la lista de usuarios
+GET http://localhost:5000/api/usuarios
+
+### Crear un usuario nuevo
+POST http://localhost:5000/api/usuarios
+Content-Type: application/json
+
+{
+  "id": 4,
+  "nombre": "Ana",
+  "rol": "Programadora"
+}
