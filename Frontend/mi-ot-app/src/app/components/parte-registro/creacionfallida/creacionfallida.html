@@ -1,0 +1,41 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light px-4">
+  <div
+    class="card shadow-lg border-0 rounded-4 p-4 p-sm-5 text-center"
+    style="max-width: 500px; width: 100%"
+  >
+    <div
+      class="mx-auto d-flex align-items-center justify-content-center rounded-circle border border-4 border-danger border-opacity-25 mb-4"
+      style="width: 100px; height: 100px; background-color: #fff5f5"
+    >
+      <i class="bi bi-x-lg text-danger display-4 fw-bold"></i>
+    </div>
+
+    <h2 class="fw-bold text-dark mb-3">Registro Fallido</h2>
+
+    <p class="text-secondary mb-4">
+      ¡Upa! Ha ocurrido un problema al intentar crear tu cuenta en <strong>CastilFootball</strong>.
+      Es muy probable que el correo electrónico ya esté registrado en nuestra grada.
+    </p>
+
+    <div class="alert alert-danger border-0 rounded-3 text-start mb-4 p-3 shadow-sm">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <i class="bi bi-shield-exclamation fw-bold"></i>
+        <span class="fw-bold">Información de seguridad:</span>
+      </div>
+      <p class="small mb-0 ms-4">
+        Por precaución, no se ha guardado ningún dato. Tu privacidad es lo primero en nuestra
+        comunidad.
+      </p>
+    </div>
+
+    <div class="d-grid gap-2">
+      <a routerLink="/registro" class="btn btn-laliga py-3 fw-bold rounded-3 shadow-sm">
+        Volver a intentarlo
+      </a>
+
+      <a routerLink="/" class="btn btn-outline-secondary py-3 fw-bold rounded-3 border-2">
+        Volver al inicio
+      </a>
+    </div>
+  </div>
+</div>
