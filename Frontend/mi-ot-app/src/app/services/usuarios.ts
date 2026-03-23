@@ -38,6 +38,13 @@ export class UsuariosServices {
     );
   }
 
+  getUsuarioCorreo(email: string, password: string): Observable<Usuario> {
+    return this.http.post<Usuario>(`${this.URL}/usuarios/login`, { email: email, password: password }).pipe(
+      map(response => response), // Aseguramos que la respuesta se trate como un objeto Usuario
+      catchError(this.handleError)
+    );
+  }
+
   addUsuario(usuario: Usuario): Observable<{ id: string }> {
     return this.http.post<{ id: string }>(`${this.URL}/usuarios`, usuario, this.httpOptions).pipe(
       catchError(this.handleError)
@@ -59,12 +66,6 @@ export class UsuariosServices {
 
   deleteUsuarioCorreo(correo: string): Observable<{ message: string }> {
     return this.http.delete<{ message: string }>(`${this.URL}/usuarios/correo/${correo}`, this.httpOptions).pipe(
-      catchError(this.handleError)
-    );
-  }
-
-  getUsuarioCorreoContraseña(correo: string, contraseña: string): Observable<{ message: string, usuario: Usuario }> {
-    return this.http.post<{ message: string, usuario: Usuario }>(`${this.URL}/usuarios/login`, { correo, contraseña }, this.httpOptions).pipe(
       catchError(this.handleError)
     );
   }
