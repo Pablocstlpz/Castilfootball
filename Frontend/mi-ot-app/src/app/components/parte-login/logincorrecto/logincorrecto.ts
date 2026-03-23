@@ -17,4 +17,6 @@ export class Logincorrecto {
     // //compruebo a traves de la funcion para reutilizar que cree
     // this.comprobarUsuarioEmpresa.comprobarUsuarioEmpresa();
   }
+
+  
 }
