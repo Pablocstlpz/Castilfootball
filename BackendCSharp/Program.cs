@@ -1,4 +1,5 @@
 using Backend_CSharp.Data; // Asegúrate de que este sea el namespace de tu carpeta Data
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
