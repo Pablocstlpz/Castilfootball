@@ -1,61 +1,101 @@
-<div class="form-wrapper">
-  <div class="header-icon">
-    <mat-icon>person_add</mat-icon>
-  </div>
-  <div class="header-text">
-    <h1>Bienvenido</h1>
-    <p>Completa los datos para crear su cuenta y empezar a disfrutar de CastilFootBall</p>
-  </div>
+<main class="container my-5 py-5 d-flex flex-column align-items-center">
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+      <div style="height: 6px" class="bg-laliga w-100"></div>
 
-  <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
-    <!-- Nombre de Usuario -->
-    <mat-form-field appearance="outline" class="field-full">
-      <mat-label>Nombre de Usuario</mat-label>
-      <span matTextPrefix><mat-icon class="prefix-icon">person</mat-icon></span>
-      <input
-        matInput
-        formControlName="nombreUsuario"
-        placeholder="Introduzca el nombre de su usario"
-      />
-      <!-- @if (nombreUsuario.errors?.['required'] && nombreUsuario.touched) {
-        <mat-error>El nombre de Usuario es requerido</mat-error>
-      }
-      @if (nombreUsuario.errors?.['maxlength']) {
-        <mat-error>Máximo 150 caracteres</mat-error>
-      } -->
-    </mat-form-field>
+      <div class="card-body p-4 p-md-5">
+        <div class="mb-4">
+          <h1 class="fw-bold h3 mb-2">Crea tu cuenta en la Grada</h1>
+          <p class="text-secondary small">Únete a la comunidad de fútbol más apasionada.</p>
+        </div>
 
-    <!-- Gmail -->
-    <mat-form-field appearance="outline" class="field-full">
-      <mat-label>Gmail</mat-label>
-      <span matTextPrefix><mat-icon class="prefix-icon">email</mat-icon></span>
-      <input matInput formControlName="gmail" placeholder="Introduzca su Gmail" />
-      <!-- @if (gmail.errors?.['required'] && gmail.touched) {
-        <mat-error>El Gmail es requerido</mat-error>
-      }
-      @if (gmail.errors?.['email']) {
-        <mat-error>El formato del Gmail es incorrecto</mat-error>
-      } -->
-    </mat-form-field>
+        <form>
+          <div class="mb-3">
+            <label for="full_name" class="form-label small fw-bold text-uppercase text-secondary"
+              >Nombre Completo</label
+            >
+            <div class="input-group">
+              <span class="input-group-text bg-light border-0"
+                ><i class="bi bi-person text-secondary"></i
+              ></span>
+              <input
+                type="text"
+                id="full_name"
+                class="form-control bg-light border-0 py-2"
+                placeholder="Tu nombre..."
+                required
+              />
+            </div>
+          </div>
 
-    <!-- Contraseña -->
-    <mat-form-field appearance="outline" class="field-full">
-      <mat-label>Contraseña</mat-label>
-      <span matTextPrefix><mat-icon class="prefix-icon">password</mat-icon></span>
-      <input matInput formControlName="password" placeholder="Introduzca su contraseña" />
-      <!-- @if (password.errors?.['required'] && password.touched) {
-        <mat-error>La password es requerido</mat-error>
-      } -->
-    </mat-form-field>
+          <div class="mb-3">
+            <label for="email" class="form-label small fw-bold text-uppercase text-secondary"
+              >Email</label
+            >
+            <div class="input-group">
+              <span class="input-group-text bg-light border-0"
+                ><i class="bi bi-envelope text-secondary"></i
+              ></span>
+              <input
+                type="email"
+                id="email"
+                class="form-control bg-light border-0 py-2"
+                placeholder="correo@ejemplo.com"
+                required
+              />
+            </div>
+          </div>
 
-    <!-- ACTIONS -->
-    <div class="form-actions">
-      <button mat-stroked-button type="button" (click)="onReset()" class="btn-cancel">
-        Limpiar
-      </button>
-      <button mat-flat-button type="submit" [disabled]="userForm.invalid" class="btn-submit">
-        Guardar Usuario
-      </button>
+          <div class="mb-4">
+            <label for="password" class="form-label small fw-bold text-uppercase text-secondary"
+              >Contraseña</label
+            >
+            <div class="input-group">
+              <span class="input-group-text bg-light border-0"
+                ><i class="bi bi-lock text-secondary"></i
+              ></span>
+              <input
+                type="password"
+                id="password"
+                class="form-control bg-light border-0 py-2"
+                placeholder="••••••••"
+                required
+              />
+              <button class="btn btn-light border-0" type="button">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-4 form-check">
+            <input type="checkbox" class="form-check-input" id="terms" required />
+            <label class="form-check-label small text-secondary" for="terms">
+              Acepto los
+              <a href="#" class="text-laliga fw-bold text-decoration-none"
+                >términos y condiciones</a
+              >
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-laliga w-100 py-3 fw-bold rounded-3 shadow-sm mb-3">
+            Registrarse Ahora
+          </button>
+        </form>
+
+        <div class="text-center mt-4">
+          <p class="small text-secondary">
+            ¿Ya tienes cuenta?
+            <a href="#" class="text-laliga fw-bold text-decoration-none">Inicia sesión</a>
+          </p>
+        </div>
+      </div>
     </div>
-  </form>
-</div>
+
+    <div class="mt-5 d-flex align-items-center opacity-50">
+      <hr class="flex-grow-1" />
+      <span class="mx-3 fst-italic fw-bold text-uppercase small" style="letter-spacing: 2px"
+        >CastilFootball</span
+      >
+    </div>
+  </div>
+</main>
