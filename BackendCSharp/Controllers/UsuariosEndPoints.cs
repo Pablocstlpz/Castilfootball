@@ -6,7 +6,7 @@ using Backend_CSharp.Models;
 namespace Backend_CSharp.Controllers;
 
 [ApiController]
-[Route("api/[controller]")] // La ruta será: /api/usuarios
+[Route("/api/usuarios")] // La ruta será: /api/usuarios
 public class UsuariosController : ControllerBase
 {
     private readonly IMongoCollection<Usuario> _usuarios;
@@ -40,7 +40,29 @@ public class UsuariosController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Post(Usuario nuevoUsuario)
     {
-        // Aquí podrías añadir lógica de: "¿Ya existe este Email?" antes de insertar
+        // 1. CAPA DE VALIDACIÓN DEL MODELO (Anotaciones)
+        //Compreuba las validaciones del modelo Usuario, si no se cumplen devuelve los errores
+        if (!ModelState.IsValid)
+        {
+            // Devuelve automáticamente los errores que definiste en el modelo
+            return BadRequest(ModelState);
+        }
+
+        //Validacion de email repetido
+        //si existe un usuario con el mismo email no se guardara el usuario
+        var existe = await _usuarios.Find(u => u.Email == nuevoUsuario.Email).AnyAsync();
+        if (existe)
+        {
+            //retorno error
+            return BadRequest(new { error = "El correo electrónico ya está registrado." });
+        }
+
+        //validacion Contraseña
+        if (nuevoUsuario.Password.Length < 8)
+        {
+            return BadRequest(new { error = "La contraseña debe tener al menos 8 caracteres." });
+        }
+
         await _usuarios.InsertOneAsync(nuevoUsuario);
         return CreatedAtAction(nameof(Get), new { id = nuevoUsuario.Id }, nuevoUsuario);
     }
@@ -49,11 +71,33 @@ public class UsuariosController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Put(string id, Usuario usuarioActualizado)
     {
-        var resultado = await _usuarios.ReplaceOneAsync(u => u.Id == id, usuarioActualizado);
+        // Validación del modelo
+        if (!ModelState.IsValid) {
+            return BadRequest(ModelState);
+        }
 
+        //validar si existe el usuario con el id proporcionado, si no existe devuelve error
+        var existe = await _usuarios.Find(u => u.Id == id).AnyAsync();
+        if (!existe) {
+            return NotFound("Usuario no encontrado");
+        }
+
+        //asegurar el id al usuario actualizado
+        usuarioActualizado.Id = id;
+
+        //actualizar el usuario en la base de datos usando UpdateDefinitionBuilder
+        //evita alterar el campo _id que es inmutable en MongoDB
+        var update = Builders<Usuario>.Update
+            .Set(u => u.Nombre, usuarioActualizado.Nombre)
+            .Set(u => u.Email, usuarioActualizado.Email)
+            .Set(u => u.Password, usuarioActualizado.Password);
+
+        var resultado = await _usuarios.UpdateOneAsync(u => u.Id == id, update);
+
+        //si no se actualizo ningun documento, devuelve error
         if (resultado.MatchedCount == 0) return NotFound();
 
-        return NoContent();
+        return Ok(usuarioActualizado);
     }
 
     // 5. BORRAR USUARIO

@@ -1,5 +1,6 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
+using System.ComponentModel.DataAnnotations; //importar para validaciones
 
 namespace Backend_CSharp.Models; // Esto indica que el archivo vive en la carpeta Models
 
@@ -12,9 +13,18 @@ public class Usuario
 
 
     // --- DATOS BÁSICOS (Lo que ya tenemos) ---
-    public string Nombre { get; set; } = string.Empty;
-    public string Password { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
+    //verificacion nombre
+    [Required(ErrorMessage = "El nombre es obligatorio")]
+    public string Nombre { get; set; } = null!;
+
+    //verificacion email
+    [Required(ErrorMessage = "El email es obligatorio")]
+    [EmailAddress(ErrorMessage = "Email no válido")]
+    public string Email { get; set; } = null!;
+
+    //verificacion password
+    [Required(ErrorMessage = "Debes introducir una contraseña")]
+    public string Password { get; set; } = null!;
 
 
     // --- DATOS QUE SE SUELEN AÑADIR EN PROYECTOS REALES (Comentados) ---
