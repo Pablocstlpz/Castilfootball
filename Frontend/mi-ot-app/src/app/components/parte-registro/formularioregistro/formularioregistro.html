@@ -1,91 +1,91 @@
-<main class="container my-5 py-5 d-flex flex-column align-items-center">
-  <div class="col-12 col-md-6 col-lg-4">
-    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
-      <div style="height: 6px" class="bg-laliga w-100"></div>
-
-      <div class="card-body p-4 p-md-5">
-        <div class="mb-4">
-          <h1 class="fw-bold h3 mb-2">Crea tu cuenta en la Grada</h1>
-          <p class="text-secondary small">Únete a la comunidad de fútbol más apasionada.</p>
-        </div>
-
-        <form>
-          <div class="mb-3">
-            <label for="full_name" class="form-label small fw-bold text-uppercase text-secondary"
-              >Nombre Completo</label
-            >
-            <div class="input-group">
-              <span class="input-group-text bg-light border-0"
-                ><i class="bi bi-person text-secondary"></i
-              ></span>
-              <input
-                type="text"
-                id="full_name"
-                class="form-control bg-light border-0 py-2"
-                placeholder="Tu nombre..."
-                required
-              />
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <label for="email" class="form-label small fw-bold text-uppercase text-secondary"
-              >Email</label
-            >
-            <div class="input-group">
-              <span class="input-group-text bg-light border-0"
-                ><i class="bi bi-envelope text-secondary"></i
-              ></span>
-              <input
-                type="email"
-                id="email"
-                class="form-control bg-light border-0 py-2"
-                placeholder="correo@ejemplo.com"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="mb-4">
-            <label for="password" class="form-label small fw-bold text-uppercase text-secondary"
-              >Contraseña</label
-            >
-            <div class="input-group">
-              <span class="input-group-text bg-light border-0"
-                ><i class="bi bi-lock text-secondary"></i
-              ></span>
-              <input
-                type="password"
-                id="password"
-                class="form-control bg-light border-0 py-2"
-                placeholder="••••••••"
-                required
-              />
-              <button class="btn btn-light border-0" type="button">
-                <i class="bi bi-eye"></i>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-laliga w-100 py-3 fw-bold rounded-3 shadow-sm mb-3">
-            Registrarse Ahora
-          </button>
-        </form>
-
-        <div class="text-center mt-4">
-          <p class="small text-secondary">
-            ¿Ya tienes cuenta?
-            <a href="#" class="text-laliga fw-bold text-decoration-none">Inicia sesión</a>
-          </p>
-        </div>
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light py-5">
+  <div
+    class="card shadow-lg border-0 rounded-4 overflow-hidden"
+    style="max-width: 800px; width: 100%"
+  >
+    <div class="card-header bg-laliga p-4 d-flex align-items-center gap-3 border-0">
+      <div
+        class="bg-white bg-opacity-25 p-3 rounded-circle d-flex align-items-center justify-content-center"
+      >
+        <mat-icon class="text-white">person_add</mat-icon>
+      </div>
+      <div class="text-white">
+        <h1 class="h4 fw-bold mb-0">Únete a la Grada</h1>
+        <p class="small mb-0 text-white-50">Crea tu cuenta para vivir la pasión del fútbol</p>
       </div>
     </div>
 
-    <div class="mt-5 d-flex align-items-center opacity-50">
-      <hr class="flex-grow-1" />
-      <span class="mx-3 fst-italic fw-bold text-uppercase small" style="letter-spacing: 2px"
-        >CastilFootball</span
-      >
+    <div class="card-body p-4 p-md-5">
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        <div class="mb-5">
+          <h2 class="h6 fw-bold text-dark border-bottom pb-2 mb-4 d-flex align-items-center gap-2">
+            <mat-icon class="text-laliga" style="font-size: 20px">account_circle</mat-icon>
+            Tus Datos de Usuario
+          </h2>
+
+          <div class="row g-4">
+            <div class="col-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Nombre Completo</mat-label>
+                <span matTextPrefix><mat-icon class="text-muted me-2">person</mat-icon></span>
+                <input matInput formControlName="nombre" placeholder="Ej: Pablo Castillo" />
+                @if (userForm.get('nombre')?.invalid && userForm.get('nombre')?.touched) {
+                  <mat-error>El nombre es obligatorio</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Email de acceso</mat-label>
+                <span matTextPrefix
+                  ><mat-icon class="text-muted me-2">alternate_email</mat-icon></span
+                >
+                <input matInput formControlName="email" placeholder="usuario@ejemplo.com" />
+                @if (userForm.get('email')?.invalid && userForm.get('email')?.touched) {
+                  <mat-error>Introduce un email válido</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Contraseña</mat-label>
+                <span matTextPrefix><mat-icon class="text-muted me-2">lock</mat-icon></span>
+                <input type="password" matInput formControlName="password" placeholder="••••••••" />
+                @if (userForm.get('password')?.invalid && userForm.get('password')?.touched) {
+                  <mat-error>Mínimo 8 caracteres</mat-error>
+                }
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 pt-4 border-top mt-4"
+        >
+          <div class="text-center text-md-start">
+            <span class="small text-muted">¿Ya tienes cuenta?</span>
+            <a routerLink="/login" class="text-laliga fw-bold text-decoration-none ms-1 small"
+              >Inicia sesión</a
+            >
+          </div>
+
+          <div class="d-flex gap-2 w-100 w-md-auto">
+            <button mat-stroked-button type="button" (click)="onReset()" class="px-4">
+              Limpiar
+            </button>
+            <button
+              mat-flat-button
+              type="submit"
+              [disabled]="userForm.invalid"
+              class="btn-laliga px-5 py-2"
+            >
+              Crear Cuenta
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
-</main>
+</div>
