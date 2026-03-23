@@ -12,12 +12,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { MatSnackBar } from '@angular/material/snack-bar';
 
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Usuario } from '../../../interfaces/usuario';
+import { Router, RouterLink } from '@angular/router';
 import { UsuariosServices } from '../../../services/usuarios';
-import { timeout } from 'rxjs';
 import { Authentication } from '../../../services/authentication';
 
 
@@ -49,15 +46,15 @@ export class Login {
   constructor(private fb: FormBuilder) {
     this.userForm = this.fb.group({
       //parte de los usuarios y sus validaciones
-      emailUsuario: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]],
     });
   }
 
   /**getter's */
   //getters del usuario
-  get emailUsuario() {
-    return this.userForm.get('emailUsuario') as FormControl;
+  get email() {
+    return this.userForm.get('email') as FormControl;
   }
   get password() {
     return this.userForm.get('password') as FormControl;
@@ -65,8 +62,8 @@ export class Login {
 
   ngOnInit(): void {
     const usuarioLocal = this.authentication.obtenerUsuarioSesion();
-    if (usuarioLocal !== null && usuarioLocal.rol === 'operario') {
-      this.router.navigate(['/iniciooperario']);
+    if (usuarioLocal) {
+      this.router.navigate(['/logincorrecto']);
     }
   }
 
@@ -76,33 +73,41 @@ export class Login {
     this.router.navigate(['/loginespera']);
 
     //guardo el correo
-    const correo = this.userForm.value.emailUsuario;
+    const email = this.userForm.value.email;
     //guardo la contraseña
-    const contraseña = this.userForm.value.password;
+    const password = this.userForm.value.password;
 
     //hago la peticion al backend para obtener el usuario por correo y contraseña
-    this.usuarioServicios.getUsuarioCorreoContraseña(correo, contraseña).subscribe({
-      next: (res) => {
-        console.log(res);
+    this.usuarioServicios.getUsuarioCorreo(email, password).subscribe({
+      next: (response) => {
 
-        //guardamos el usuario en la sesion
-        this.authentication.guardarUsuarioSesion(res);
 
-        //funcion timeout para esperar dos segundos
+        console.log(response);
+
+
+        //cojo el nombre de usuario de la respuesta del backend
+        const nombreUsuario = response.nombre;
+        //cojo el id de usuario de la respuesta del backend
+        const idUsuario = response.id;
+
+        //guardo el usuario en la sesionStorage para poder usarlo en otros componentes
+        this.authentication.guardarUsuarioSesion(nombreUsuario, idUsuario);
+        //temporizo la redireccion 
         setTimeout(() => {
-          //si falla redirije a la creacion fallida
+          //redirecciono a la pagina de inicio del operario
           this.router.navigate(['/logincorrecto']);
-        }, 700); //espera 2 segundos para que se vea la pagina de espera
+        }, 700); // Redirige después de 0,7 segundos
       },
       error: (error) => {
-        //enseño error
-        console.error('Error al iniciar sesion:', error);
-        //funcion timeout para esperar dos segundos
+        //si hay un error, lo muestro por consola
+        console.log(error);
+        //temporizo la redireccion
         setTimeout(() => {
-          //si falla redirije a la creacion fallida
+          //redirecciono a la pagina de login de nuevo para que el usuario pueda intentarlo de nuevo
           this.router.navigate(['/loginfallido']);
-        }, 700); //espera 2 segundos para que se vea la pagina de espera
-      }
+        }, 700); // Redirige después de 0,7 segundos
+
+      },
     });
   }
 
