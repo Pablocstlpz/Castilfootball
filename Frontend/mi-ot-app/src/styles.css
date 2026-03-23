@@ -1,1 +1,70 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   CONFIGURACIÓN GLOBAL (ROOT)
+   ========================================================================== */
+:root {
+  --laliga-red: #ff4b44;
+}
+
+/* ==========================================================================
+   ELEMENTOS GENERALES DEL BODY
+   ========================================================================== */
+body {
+  /* Compensación para el Navbar fijo en todas las páginas */
+  padding-top: 90px;
+  background-color: #f8f9fa; /* bg-light estándar */
+}
+
+/* ==========================================================================
+   UTILIDADES DE COLOR (GENERALES)
+   ========================================================================== */
+/* Clases de texto y fondo con el color oficial de LaLiga */
+.text-laliga {
+  color: var(--laliga-red) !important;
+}
+
+.bg-laliga {
+  background-color: var(--laliga-red) !important;
+}
+
+/* ==========================================================================
+   BOTONES GENERALES (UI COMPONENTS)
+   ========================================================================== */
+/* Botón Sólido */
+.btn-laliga {
+  background-color: var(--laliga-red) !important;
+  color: white !important;
+  border: none;
+}
+
+.btn-laliga:hover {
+  background-color: #e03e38 !important;
+  color: white !important;
+}
+
+/* Botón Outline (Borde) */
+.btn-outline-laliga {
+  border-color: var(--laliga-red) !important;
+  color: var(--laliga-red) !important;
+}
+
+.btn-outline-laliga:hover {
+  background-color: var(--laliga-red) !important;
+  color: white !important;
+}
+
+/*TARJETAS GENERALES*/
+/* Efecto hover: Sombra suave y elevación */
+.card-hover {
+  transition: 0.3s; /* Asegura que la transición sea fluida al entrar y salir */
+}
+
+.card-hover:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-5px); /* Añade un pequeño saltito hacia arriba */
+}
+
+/*FOOTER*/
+footer .nav-link:hover {
+  color: white !important; /* Para que los enlaces del footer resalten al pasar el ratón */
+  text-decoration: underline;
+}
