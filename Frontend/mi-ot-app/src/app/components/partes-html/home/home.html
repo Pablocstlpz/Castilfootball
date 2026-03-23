@@ -1,44 +1,135 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CastilFootBall</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-light">
-    <div class="container text-center mt-5 mb-5">
-      <h1 class="display-4 fw-bold">Bienvenido a CastilFootBall</h1>
-      <p class="lead text-muted">
-        En esta pagina podras estar informado en todo momento de lo que pase en LaLiga
+<header class="container my-5 py-5">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-6 text-center text-lg-start">
+      <h1 class="display-3 fw-bold mb-4" style="line-height: 1.1">
+        Tu Liga,<br />
+        <span class="text-laliga fst-italic">Tus Reglas</span>,<br />
+        Tu Grada.
+      </h1>
+      <p class="lead text-muted mb-5 fs-4">
+        Adéntrate en CastilFootball: la comunidad donde tus predicciones tienen premio y cada
+        partido se vive intensamente.
       </p>
-    </div>
-
-    <section class="container text-center mb-5">
-      <img src="/img/LogoLaLiga.png" alt="Logo-de-LaLiga" style="width: 50%" />
-    </section>
-
-    <div class="container row mx-auto">
-      <div class="col-md-6 text-center p-4 mb-4">
-        <h3>¿Todavia no tienes cuenta?</h3>
-        <p>
-          <a routerLink="/registro">Registrate aqui</a> para poder acceder a toda la informacion de
-          LaLiga, como clasificaciones, resultados, noticias y mucho mas.
-        </p>
-      </div>
-
-      <br />
-
-      <div class="col-md-6 text-center p-4 mb-4">
-        <h3>¿Ya tienes cuenta?</h3>
-        <p>
-          <a routerLink="/login">Inicia sesión aqui</a> para acceder a tu cuenta y disfrutar de
-          todas las funcionalidades que CastilFootBall tiene para ofrecerte.
-        </p>
+      <div class="d-flex justify-content-center justify-content-lg-start gap-3">
+        <button class="btn btn-laliga btn-lg px-5 py-3 fw-bold rounded-3 shadow">
+          Empezar a Jugar
+        </button>
+        <button class="btn btn-outline-dark btn-lg px-5 py-3 fw-bold rounded-3">
+          Ver Clasificación
+        </button>
       </div>
     </div>
-  </body>
-</html>
+
+    <div class="col-lg-6">
+      <div class="card bg-dark text-white text-center border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-header border-secondary py-3 bg-transparent text-success fw-bold">
+          🔴 EN VIVO - MIN 74'
+        </div>
+        <div class="card-body py-5">
+          <div class="row align-items-center">
+            <div class="col-4"><h5>R. Madrid</h5></div>
+            <div class="col-4"><h1 class="display-2 fw-bold fst-italic m-0">2 - 1</h1></div>
+            <div class="col-4"><h5>Barcelona</h5></div>
+          </div>
+        </div>
+        <div class="card-footer bg-light text-dark py-3 border-0">
+          <p class="m-0 fw-bold">
+            Tus Puntos Estimados: <span class="text-success fs-5">+150 PTS</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="container my-5 py-5">
+  <div class="text-center mb-5">
+    <span
+      class="badge bg-danger bg-opacity-10 text-laliga px-3 py-2 rounded-pill fw-bold text-uppercase mb-2"
+      >Experiencia Premium</span
+    >
+    <h2 class="display-5 fw-bold mt-2">Todo lo que necesitas para vivir LaLiga</h2>
+  </div>
+
+  <div class="row g-4 text-start">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-4 card-hover rounded-4">
+        <div class="card-body">
+          <div class="mb-4 d-inline-block bg-danger bg-opacity-10 p-3 rounded-3">
+            <i class="bi bi-bullseye fs-1 text-laliga"></i>
+          </div>
+          <h4 class="card-title fw-bold mb-3">Adivina el Resultado</h4>
+          <p class="card-text text-muted">
+            Demuestra tu instinto futbolístico en cada jornada. Crea tu porra para los partidos de
+            LaLiga y acumula puntos acertando ganadores y marcadores exactos.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-4 card-hover rounded-4">
+        <div class="card-body">
+          <div class="mb-4 d-inline-block bg-danger bg-opacity-10 p-3 rounded-3">
+            <i class="bi bi-trophy fs-1 text-laliga"></i>
+          </div>
+          <h4 class="card-title fw-bold mb-3">Sube en la Clasificación</h4>
+          <p class="card-text text-muted">
+            Compite contra otros usuarios de CastilFootball. Cada acierto te acerca a la cima de
+            nuestro Ranking Global. ¿Serás el campeón de la temporada?
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-4 card-hover rounded-4">
+        <div class="card-body">
+          <div class="mb-4 d-inline-block bg-danger bg-opacity-10 p-3 rounded-3">
+            <i class="bi bi-chat-dots fs-1 text-laliga"></i>
+          </div>
+          <h4 class="card-title fw-bold mb-3">La Grada Virtual</h4>
+          <p class="card-text text-muted">
+            No vivas el fútbol solo. Comenta los partidos antes, durante y después del pitido final.
+            Debate tácticas, celebra goles y comparte tu pasión en tiempo real.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-dark text-white py-5">
+  <div class="container py-4">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3">
+        <h2 class="text-laliga fw-bold display-5 mb-2">+50K</h2>
+        <p class="text-uppercase text-secondary small fw-bold">Fans Activos</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2 class="text-laliga fw-bold display-5 mb-2">38</h2>
+        <p class="text-uppercase text-secondary small fw-bold">Jornadas</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2 class="text-laliga fw-bold display-5 mb-2">98%</h2>
+        <p class="text-uppercase text-secondary small fw-bold">Aciertos</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2 class="text-laliga fw-bold display-5 mb-2">24/7</h2>
+        <p class="text-uppercase text-secondary small fw-bold">Comunidad</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" style="background-color: #1a1a1a">
+  <div class="container text-center py-5">
+    <h2 class="display-4 fw-bold text-white mb-5">
+      ¿Listo para demostrar quién<br />manda en LaLiga?
+    </h2>
+    <button class="btn btn-laliga btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg">
+      Registrate Gratis Ahora
+    </button>
+    <p class="text-secondary small mt-4">Únete a más de 50.000 aficionados hoy mismo.</p>
+  </div>
+</section>
