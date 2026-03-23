@@ -9,7 +9,28 @@ export const routes: Routes = [
     path: 'registro',
     loadComponent: () =>
       import('./components/parte-registro/formularioregistro/formularioregistro').then(
-        (m) => m.Formulario,
+        (m) => m.Registro,
+      ),
+  },
+  {
+    path: 'creacionespera',
+    loadComponent: () =>
+      import('./components/parte-registro/creacionespera/creacionespera').then(
+        (m) => m.Creacionespera,
+      ),
+  },
+  {
+    path: 'creacioncorrecta',
+    loadComponent: () =>
+      import('./components/parte-registro/creaccioncorrecta/creaccioncorrecta').then(
+        (m) => m.Creaccioncorrecta,
+      ),
+  },
+  {
+    path: 'creacionfallida',
+    loadComponent: () =>
+      import('./components/parte-registro/creacionfallida/creacionfallida').then(
+        (m) => m.Creacionfallida,
       ),
   },
   {
