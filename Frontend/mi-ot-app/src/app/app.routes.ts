@@ -27,6 +27,20 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'login',
+    loadComponent: () => import('./components/parte-login/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'logincorrecto',
+    loadComponent: () =>
+      import('./components/parte-login/logincorrecto/logincorrecto').then((m) => m.Logincorrecto),
+  },
+  {
+    path: 'loginfallido',
+    loadComponent: () =>
+      import('./components/parte-login/loginfallido/loginfallido').then((m) => m.Loginfallido),
+  },
+  {
     path: 'creacionfallida',
     loadComponent: () =>
       import('./components/parte-registro/creacionfallida/creacionfallida').then(
