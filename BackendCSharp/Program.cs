@@ -5,7 +5,12 @@ var builder = WebApplication.CreateBuilder(args);
 // --- 1. CONFIGURACIÓN DE SERVICIOS ---
 
 // Activa el soporte para controladores (Busca en la carpeta Controllers)
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        // Esto hace que el JSON sea camelCase (minúsculas) automáticamente
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    });
 
 // REGISTRO DE MONGODB: 
 // Lo registramos como Singleton para que la conexión se abra una sola vez 
