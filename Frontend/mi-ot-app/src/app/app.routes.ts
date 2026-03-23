@@ -26,6 +26,14 @@ export const routes: Routes = [
         (m) => m.Creaccioncorrecta,
       ),
   },
+
+  {
+    path: 'creacionfallida',
+    loadComponent: () =>
+      import('./components/parte-registro/creacionfallida/creacionfallida').then(
+        (m) => m.Creacionfallida,
+      ),
+  },
   {
     path: 'login',
     loadComponent: () => import('./components/parte-login/login/login').then((m) => m.Login),
@@ -41,11 +49,9 @@ export const routes: Routes = [
       import('./components/parte-login/loginfallido/loginfallido').then((m) => m.Loginfallido),
   },
   {
-    path: 'creacionfallida',
+    path: 'loginespera',
     loadComponent: () =>
-      import('./components/parte-registro/creacionfallida/creacionfallida').then(
-        (m) => m.Creacionfallida,
-      ),
+      import('./components/parte-login/loginespera/loginespera').then((m) => m.Loginespera),
   },
   {
     path: '**',
