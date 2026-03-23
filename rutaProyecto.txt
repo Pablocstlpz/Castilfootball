@@ -1,0 +1,21 @@
+-Hacer Login
+
+-Cambiar todo a routerLink y no href
+
+-Revisar Registro
+
+-Funcion de login revisar que este logueado
+
+-Boton cerrar sesión
+
+-Añadir paginas que hay en landing page la info correspondiente
+
+-Dar funcionalidad a botones
+
+-Revisar todo lo hecho
+
+-Revisar registro
+
+-Revisar validaciones y mejorar errores
+
+-Comentar codigo
