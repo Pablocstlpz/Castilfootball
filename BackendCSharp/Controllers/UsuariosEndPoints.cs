@@ -36,6 +36,15 @@ public class UsuariosController : ControllerBase
         return Ok(usuario);
     }
 
+    // 2.5 OBTENER UNO POR EMAIL (Login)
+    [HttpGet("email/{email}")]
+    public async Task<ActionResult<Usuario>> GetByEmail(string email)
+    {
+        var usuario = await _usuarios.Find(u => u.Email == email).FirstOrDefaultAsync();
+        if (usuario == null) return NotFound("Usuario no encontrado");
+        return Ok(usuario);
+    }
+
     // 3. CREAR USUARIO (Registro)
     [HttpPost]
     public async Task<IActionResult> Post(Usuario nuevoUsuario)
