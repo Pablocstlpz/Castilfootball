@@ -12,10 +12,8 @@
 
 -Dar funcionalidad a botones
 
--Revisar todo lo hecho
-
--Revisar registro
-
 -Revisar validaciones y mejorar errores
 
--Comentar codigo
+-Comentar codigos
+
+-Hacer recuperar contraseña
