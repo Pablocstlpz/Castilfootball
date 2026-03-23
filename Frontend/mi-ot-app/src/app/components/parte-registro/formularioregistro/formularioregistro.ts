@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   FormBuilder,
   FormControl,
@@ -27,6 +28,7 @@ import { UsuariosServices } from '../../../services/usuarios';
     ReactiveFormsModule,
     MatOptionModule,
     MatSelectModule,
+    RouterLink
   ],
   templateUrl: './formularioregistro.html',
   styleUrl: './formularioregistro.css',
