@@ -350,3 +350,15 @@ th {
 tr:hover {
   background-color: #f9f9f9;
 }
+
+/* Sobrescribe el color de fondo por defecto de Bootstrap para que el degradado de tu tarjeta se vea a través de la tabla */
+.table-dark {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* Efecto hover en la fila del equipo (hace que el número de posición se ponga rojo) */
+tr:hover span.fst-italic {
+  color: #ff5b4c !important;
+  transition: color 0.3s ease;
+}
