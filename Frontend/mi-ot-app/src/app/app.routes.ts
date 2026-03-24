@@ -39,11 +39,6 @@ export const routes: Routes = [
     loadComponent: () => import('./components/parte-login/login/login').then((m) => m.Login),
   },
   {
-    path: 'logincorrecto',
-    loadComponent: () =>
-      import('./components/parte-login/logincorrecto/logincorrecto').then((m) => m.Logincorrecto),
-  },
-  {
     path: 'loginfallido',
     loadComponent: () =>
       import('./components/parte-login/loginfallido/loginfallido').then((m) => m.Loginfallido),
@@ -52,6 +47,39 @@ export const routes: Routes = [
     path: 'loginespera',
     loadComponent: () =>
       import('./components/parte-login/loginespera/loginespera').then((m) => m.Loginespera),
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./components/dashboard/dashboard').then((m) => m.Dashboard),
+  },
+  {
+    path: 'sobre-el-proyecto',
+    loadComponent: () =>
+      import('./components/partes-html/footer/sobre-el-proyecto/sobre-el-proyecto').then(
+        (m) => m.SobreElProyecto,
+      ),
+  },
+  {
+    path: 'reglas-de-puntuacion',
+    loadComponent: () =>
+      import('./components/partes-html/footer/reglas-de-puntuacion/reglas-de-puntuacion').then(
+        (m) => m.ReglasDePuntuacion,
+      ),
+  },
+  {
+    path: 'contacto',
+    loadComponent: () =>
+      import('./components/partes-html/footer/contacto/contacto').then((m) => m.Contacto),
+  },
+  {
+    path: 'perfil',
+    loadComponent: () =>
+      import('./components/partes-html/head/perfil/perfil').then((m) => m.Perfil),
+  },
+  {
+    path: 'clasificacion',
+    loadComponent: () =>
+      import('./components/clasificacion/clasificacion').then((m) => m.Clasificacion),
   },
   {
     path: '**',
