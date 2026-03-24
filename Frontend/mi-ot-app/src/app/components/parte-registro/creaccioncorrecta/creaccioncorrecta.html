@@ -1,46 +1,47 @@
-<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light px-4">
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center px-4">
   <div
-    class="card shadow-lg border-0 rounded-4 p-4 p-sm-5 text-center"
+    class="card card-login-custom shadow-lg border-0 rounded-4 p-4 p-sm-5 text-center"
     style="max-width: 500px; width: 100%"
   >
     <div
       class="mx-auto d-flex align-items-center justify-content-center rounded-circle border border-4 border-success border-opacity-25 mb-4"
-      style="width: 100px; height: 100px; background-color: #f6fff9"
+      style="width: 100px; height: 100px; background-color: rgba(40, 167, 69, 0.1)"
     >
       <i class="bi bi-check-lg text-success display-4 fw-bold"></i>
     </div>
 
-    <h2 class="fw-bold text-dark mb-3">¡Registro Completado!</h2>
+    <h2 class="fw-bold text-white mb-3">¡Registro Completado!</h2>
 
-    <p class="text-secondary mb-4">
-      Tu usuario ha sido creado correctamente en <strong>CastilFootball</strong>. Ya eres parte de
-      nuestra grada digital.
+    <p class="text-secondary-custom mb-4">
+      Tu usuario ha sido creado correctamente en <strong class="text-white">CastilFootball</strong>.
+      Ya eres parte de nuestra grada digital.
     </p>
 
-    <div class="bg-light rounded-3 p-4 mb-4 text-start border shadow-sm">
-      <div class="d-flex align-items-center gap-2 mb-2">
-        <i class="bi bi-info-circle-fill text-primary"></i>
-        <span class="fw-bold text-dark">Próximos pasos:</span>
+    <div
+      class="rounded-3 p-4 mb-4 text-start border border-secondary shadow-sm"
+      style="background-color: #0a0a0a"
+    >
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <i class="bi bi-info-circle-fill text-laliga"></i>
+        <span class="fw-bold text-white">Próximos pasos:</span>
       </div>
-      <ul class="list-unstyled mb-0 ms-4 text-secondary small">
-        <li class="mb-1"><i class="bi bi-1-circle me-2"></i>Inicia sesión con tu cuenta.</li>
-        <li class="mb-1"><i class="bi bi-2-circle me-2"></i>Configura tu equipo favorito.</li>
-        <li><i class="bi bi-3-circle me-2"></i>¡Haz tu primera porra!</li>
+      <ul class="list-unstyled mb-0 ms-1 text-secondary-custom small">
+        <li class="mb-2">
+          <i class="bi bi-1-circle text-laliga me-2"></i>Inicia sesión con tu cuenta.
+        </li>
+        <li class="mb-2">
+          <i class="bi bi-2-circle text-laliga me-2"></i>Configura tu equipo favorito.
+        </li>
+        <li><i class="bi bi-3-circle text-laliga me-2"></i>¡Haz tu primera porra!</li>
       </ul>
     </div>
 
     <div class="d-grid gap-2">
-      <a
-        routerLink="/login"
-        class="btn btn-laliga py-3 fw-bold rounded-3 shadow-sm text-decoration-none"
-      >
+      <a routerLink="/login" class="btn btn-laliga py-3 fw-bold text-decoration-none shadow-sm">
         Ir a Iniciar Sesión
       </a>
 
-      <a
-        routerLink="/"
-        class="btn btn-outline-secondary py-3 fw-bold rounded-3 border-2 text-decoration-none"
-      >
+      <a routerLink="/" class="btn btn-outline-custom py-3 fw-bold text-decoration-none">
         Volver al inicio
       </a>
     </div>
