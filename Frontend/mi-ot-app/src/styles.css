@@ -1,23 +1,28 @@
-/* ==========================================================================
-   CONFIGURACIÓN GLOBAL (ROOT)
-   ========================================================================== */
 :root {
   --laliga-red: #ff4b44;
+  --bg-black: #0a0a0a;
+  --bg-card: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #eeeeee;
+  --text-muted: #888888;
+  --border-color: #222222;
 }
 
-/* ==========================================================================
-   ELEMENTOS GENERALES DEL BODY
-   ========================================================================== */
+html,
+body,
+app-root {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
 body {
-  /* Compensación para el Navbar fijo en todas las páginas */
-  padding-top: 90px;
-  background-color: #f8f9fa; /* bg-light estándar */
+  padding-top: 100px;
 }
 
-/* ==========================================================================
-   UTILIDADES DE COLOR (GENERALES)
-   ========================================================================== */
-/* Clases de texto y fondo con el color oficial de LaLiga */
 .text-laliga {
   color: var(--laliga-red) !important;
 }
@@ -26,45 +31,322 @@ body {
   background-color: var(--laliga-red) !important;
 }
 
-/* ==========================================================================
-   BOTONES GENERALES (UI COMPONENTS)
-   ========================================================================== */
-/* Botón Sólido */
+.navbar-custom {
+  background-color: #0a0a0a !important;
+  border-bottom: 1px solid #222;
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff !important;
+}
+
+.nav-link {
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.5rem 1.2rem !important;
+  position: relative;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background-color: var(--laliga-red);
+}
+
 .btn-laliga {
   background-color: var(--laliga-red) !important;
   color: white !important;
   border: none;
+  border-radius: 4px !important;
+  font-weight: 700;
+  padding: 10px 24px;
 }
 
-.btn-laliga:hover {
-  background-color: #e03e38 !important;
+.btn-outline-custom {
+  background-color: transparent !important;
   color: white !important;
+  border: 1px solid #444 !important;
+  border-radius: 4px !important;
+  font-weight: 700;
+  padding: 10px 24px;
 }
 
-/* Botón Outline (Borde) */
-.btn-outline-laliga {
+.hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.text-secondary-custom {
+  color: #eeeeee !important;
+}
+
+.card-live {
+  background-color: #121212 !important;
+  border: 1px solid #222 !important;
+}
+
+.card-live-header {
+  background-color: #1a1a1a !important;
+  border-bottom: 1px solid #222 !important;
+}
+
+.card-live-footer {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.feature-card {
+  background-color: #121212 !important;
+  border: 1px solid #222 !important;
+  border-radius: 12px;
+}
+
+.feature-card .card-title {
+  color: #ffffff !important;
+}
+
+/* AQUÍ ESTÁ EL CAMBIO PARA QUE SE VEA EL TEXTO */
+.feature-card .footer-text-muted {
+  color: #eeeeee !important;
+  font-size: 0.9rem;
+}
+
+.icon-box {
+  background-color: #222 !important;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.icon-box i {
+  font-size: 2rem !important;
+  color: var(--laliga-red);
+}
+
+.section-stats {
+  background-color: #0d0d0d !important;
+  border-top: 1px solid #222;
+}
+
+.footer-custom {
+  background-color: #0a0a0a !important;
+  border-top: 1px solid #222;
+}
+
+.footer-link {
+  color: #888888 !important;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--laliga-red) !important;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   FIX PARA LOGIN: CONTRASTE Y MATERIAL INPUTS
+   ========================================================================== */
+
+/* 1. Hacemos que la tarjeta de login destaque más (un gris un pelín más claro y borde) */
+.card-login-custom {
+  background-color: #1a1a1a !important; /* Gris carbón */
+  border: 1px solid #333 !important; /* Borde para separar del fondo negro */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 2. FORZAR TEXTO BLANCO EN INPUTS DE MATERIAL */
+/* Texto que escribe el usuario */
+.custom-dark-form input.mat-mdc-input-element {
+  color: #ffffff !important;
+  caret-color: var(--laliga-red) !important;
+}
+
+/* Color del Label (Email, Contraseña) */
+.custom-dark-form .mat-mdc-form-field-label-wrapper label {
+  color: #aaaaaa !important;
+}
+
+/* Color del placeholder y texto de ayuda */
+.custom-dark-form .mat-mdc-form-field-placeholder {
+  color: #666666 !important;
+}
+
+/* Color de los bordes del input (Outline) */
+.custom-dark-form .mdc-notched-outline__leading,
+.custom-dark-form .mdc-notched-outline__notch,
+.custom-dark-form .mdc-notched-outline__trailing {
+  border-color: #444 !important;
+}
+
+/* Color del borde cuando el usuario hace clic (Focus) */
+.custom-dark-form.mat-focused .mdc-notched-outline__leading,
+.custom-dark-form.mat-focused .mdc-notched-outline__notch,
+.custom-dark-form.mat-focused .mdc-notched-outline__trailing {
   border-color: var(--laliga-red) !important;
+}
+
+/* Color del Label cuando está enfocado */
+.custom-dark-form.mat-focused .mat-mdc-form-field-label {
   color: var(--laliga-red) !important;
 }
 
-.btn-outline-laliga:hover {
-  background-color: var(--laliga-red) !important;
+/* ==========================================================================
+   FIX PARA LOGIN: CONTRASTE Y MATERIAL INPUTS
+   ========================================================================== */
+.card-login-custom {
+  background-color: #1a1a1a !important;
+  border: 1px solid #333 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Texto que escribe el usuario */
+.custom-dark-form input.mat-mdc-input-element {
+  color: #ffffff !important;
+}
+
+/* Color del Label (Email, Contraseña) */
+.custom-dark-form .mat-mdc-form-field-label-wrapper label {
+  color: #aaaaaa !important;
+}
+
+/* --- ESTA ES LA PARTE DE LOS ICONOS --- */
+.custom-dark-form mat-icon {
+  color: #bbbbbb !important;
+}
+
+.custom-dark-form.mat-focused mat-icon {
+  color: var(--laliga-red) !important;
+}
+/* -------------------------------------- */
+
+/* Bordes del input */
+.custom-dark-form .mdc-notched-outline__leading,
+.custom-dark-form .mdc-notched-outline__notch,
+.custom-dark-form .mdc-notched-outline__trailing {
+  border-color: #444 !important;
+}
+
+/* Borde en Focus */
+.custom-dark-form.mat-focused .mdc-notched-outline__leading,
+.custom-dark-form.mat-focused .mdc-notched-outline__notch,
+.custom-dark-form.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--laliga-red) !important;
+}
+
+/* ==========================================================================
+   FIX DE LEGIBILIDAD: FORMULARIOS DARK
+   ========================================================================== */
+
+/* 1. Forzamos que los Labels (Nombre, Email...) sean visibles */
+.custom-dark-form .mat-mdc-form-field-label-wrapper label {
+  color: #e0e0e0 !important; /* Gris casi blanco */
+  opacity: 1 !important;
+}
+
+/* 2. Forzamos que los Iconos de los inputs brillen */
+.custom-dark-form mat-icon {
+  color: #ffffff !important;
+  opacity: 0.9 !important;
+}
+
+/* 3. El texto "¿Ya tienes cuenta?" del footer */
+.footer-text-muted {
+  color: #bbbbbb !important; /* Gris claro, no oscuro */
+}
+
+/* 4. El texto que escribe el usuario */
+.custom-dark-form input.mat-mdc-input-element {
+  color: #ffffff !important;
+}
+
+/* 5. Los bordes de los campos para que se vea el límite */
+.custom-dark-form .mdc-notched-outline__leading,
+.custom-dark-form .mdc-notched-outline__notch,
+.custom-dark-form .mdc-notched-outline__trailing {
+  border-color: #555555 !important; /* Un gris más claro para el borde */
+}
+
+/* 6. Placeholder (el texto de ejemplo dentro del campo) */
+.custom-dark-form input::placeholder {
+  color: #777777 !important;
+}
+
+/* Estilo para inputs estándar de Bootstrap en modo oscuro */
+.form-control-dark {
+  background-color: #0a0a0a !important;
+  border: 1px solid #333 !important;
+  color: white !important;
+  border-radius: 4px;
+}
+
+.form-control-dark:focus {
+  border-color: var(--laliga-red) !important;
+  box-shadow: none;
+  background-color: #000 !important;
   color: white !important;
 }
 
-/*TARJETAS GENERALES*/
-/* Efecto hover: Sombra suave y elevación */
-.card-hover {
-  transition: 0.3s; /* Asegura que la transición sea fluida al entrar y salir */
+.form-control-dark::placeholder {
+  color: #555 !important;
 }
 
-.card-hover:hover {
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
-  transform: translateY(-5px); /* Añade un pequeño saltito hacia arriba */
+.tabla-contenedor {
+  overflow-x: auto;
+  padding: 1rem;
 }
 
-/*FOOTER*/
-footer .nav-link:hover {
-  color: white !important; /* Para que los enlaces del footer resalten al pasar el ratón */
-  text-decoration: underline;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #f4f4f4;
+}
+
+/* Alinea la imagen y el texto del equipo horizontalmente */
+.celda-equipo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.escudo {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.texto-centro {
+  text-align: center;
+}
+
+.puntos-destacados {
+  color: #0d6efd; /* Un azulito para destacar los puntos */
+  font-size: 1.1em;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
 }
