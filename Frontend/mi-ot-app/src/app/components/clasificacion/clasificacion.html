@@ -1,52 +1,67 @@
-<div class="tabla-contenedor">
-  <h2>Clasificación</h2>
+<div class="container mt-5 w-75">
+  
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <h2 class="fw-bold mb-0">Clasificación LaLiga</h2>
+    </div>
+    <span class="badge bg-danger">En vivo</span>
+  </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Pos</th>
-        <th>Equipo</th>
-        <th>Pts</th>
-        <th>PJ</th>
-        <th>V</th>
-        <th>E</th>
-        <th>D</th>
-        <th>GF</th>
-        <th>GC</th>
-        <th>DG</th>
-      </tr>
-    </thead>
+  <div class="table-responsive shadow-sm">
+    <table class="">
+      
+                <!-- DAR FORMATO A TABLA Y COLOR, APLICAR NGSTYLE SEHUN POSICION -->
 
-    <tbody>
-      @for (equipo of clasificacion(); track equipo.team.id) {
-        <tr>
-          <td class="texto-centro">
-            <strong>{{ equipo.position }}</strong>
-          </td>
-
-          <td class="celda-equipo">
-            <img [src]="equipo.team.crest" [alt]="'Escudo de ' + equipo.team.name" class="escudo" />
-            <span>{{ equipo.team.name }}</span>
-          </td>
-
-          <td class="texto-centro puntos-destacados">
-            <strong>{{ equipo.points }}</strong>
-          </td>
-
-          <td class="texto-centro">{{ equipo.playedGames }}</td>
-          <td class="texto-centro">{{ equipo.won }}</td>
-          <td class="texto-centro">{{ equipo.draw }}</td>
-          <td class="texto-centro">{{ equipo.lost }}</td>
-
-          <td class="texto-centro">{{ equipo.goalsFor }}</td>
-          <td class="texto-centro">{{ equipo.goalsAgainst }}</td>
-          <td class="texto-centro">{{ equipo.goalDifference }}</td>
+      <thead>
+        <tr class="text-uppercase text-muted">
+          <th>Pos</th>
+          <th class="text-start">Equipo</th>
+          <th>PJ</th>
+          <th>V</th>
+          <th>E</th>
+          <th>D</th>
+          <th>GF</th>
+          <th>GC</th>
+          <th>DG</th>
+          <th class="text-end">PTS</th>
         </tr>
-      } @empty {
-        <tr>
-          <td colspan="10" class="texto-centro">Cargando clasificación...</td>
-        </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+
+      <tbody>
+        @for (equipo of clasificacion(); track equipo.team.id) {
+          <tr [ngStyle]="{'background-color': equipo.position >= 18 ? '#dc3545' : ''}">
+            
+            <td class="fw-bold">{{ equipo.position }}</td>
+            
+            <td class="text-start">
+              <img [src]="equipo.team.crest" [alt]="equipo.team.name" width="25" height="25" class="me-2">
+              <span>{{ equipo.team.name }}</span>
+            </td>
+            
+            <td>{{ equipo.playedGames }}</td>
+            <td>{{ equipo.won }}</td>
+            <td>{{ equipo.draw }}</td>
+            <td>{{ equipo.lost }}</td>
+            <td>{{ equipo.goalsFor }}</td>
+            <td>{{ equipo.goalsAgainst }}</td>
+            <td>{{ equipo.goalDifference > 0 ? '+' + equipo.goalDifference : equipo.goalDifference }}</td>
+            
+            <td class="text-end fw-bold text-primary fs-5">{{ equipo.points }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="10" class="py-4 text-muted">Cargando clasificación...</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bg-dark p-3 mt-1 rounded-bottom d-flex gap-4 justify-content-center text-white" style="font-size: 0.8rem;">
+    <span><span class="badge bg-primary me-1">&nbsp;</span> Champions</span>
+    <span><span class="badge bg-warning me-1">&nbsp;</span> Europa League</span>
+    <span><span class="badge bg-success me-1">&nbsp;</span> Conference</span>
+    <span><span class="badge bg-danger me-1">&nbsp;</span> Descenso</span>
+  </div>
+
 </div>
