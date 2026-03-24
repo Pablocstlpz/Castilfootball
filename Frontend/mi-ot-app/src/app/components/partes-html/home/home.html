@@ -1,38 +1,38 @@
 <header class="container my-5 py-5">
   <div class="row align-items-center g-5">
     <div class="col-lg-6 text-center text-lg-start">
-      <h1 class="display-3 fw-bold mb-4" style="line-height: 1.1">
+      <h1 class="hero-title fw-bold mb-4 text-white">
         Tu Liga,<br />
         <span class="text-laliga fst-italic">Tus Reglas</span>,<br />
         Tu Grada.
       </h1>
-      <p class="lead text-muted mb-5 fs-4">
+      <p class="text-secondary-custom mb-5 fs-4">
         Adéntrate en CastilFootball: la comunidad donde tus predicciones tienen premio y cada
         partido se vive intensamente.
       </p>
       <div class="d-flex justify-content-center justify-content-lg-start gap-3">
-        <button routerLink="/registro" class="btn btn-laliga btn-lg px-5 py-3 fw-bold rounded-3 shadow">
+        <button routerLink="/dashboard" class="btn btn-laliga px-5 py-3 shadow">
           Empezar a Jugar
         </button>
-        <button routerLink="/clasificacion" class="btn btn-outline-dark btn-lg px-5 py-3 fw-bold rounded-3">
+        <button routerLink="/clasificacion" class="btn btn-outline-custom px-5 py-3">
           Ver Clasificación
         </button>
       </div>
     </div>
 
     <div class="col-lg-6">
-      <div class="card bg-dark text-white text-center border-0 shadow-lg rounded-4 overflow-hidden">
-        <div class="card-header border-secondary py-3 bg-transparent text-success fw-bold">
-          🔴 EN VIVO - MIN 74'
+      <div class="card card-live shadow-lg rounded-4">
+        <div class="card-header card-live-header py-3 text-success fw-bold">
+          <span class="pulse-red">●</span> EN VIVO - MIN 74'
         </div>
-        <div class="card-body py-5">
+        <div class="card-body py-5 text-white">
           <div class="row align-items-center">
             <div class="col-4"><h5>R. Madrid</h5></div>
             <div class="col-4"><h1 class="display-2 fw-bold fst-italic m-0">2 - 1</h1></div>
             <div class="col-4"><h5>Barcelona</h5></div>
           </div>
         </div>
-        <div class="card-footer bg-light text-dark py-3 border-0">
+        <div class="card-footer card-live-footer py-3 text-center">
           <p class="m-0 fw-bold">
             Tus Puntos Estimados: <span class="text-success fs-5">+150 PTS</span>
           </p>
@@ -45,53 +45,54 @@
 <section class="container my-5 py-5">
   <div class="text-center mb-5">
     <span
-      class="badge bg-danger bg-opacity-10 text-laliga px-3 py-2 rounded-pill fw-bold text-uppercase mb-2"
-      >Experiencia Premium</span
+      class="badge bg-danger bg-opacity-10 text-laliga px-3 py-2 rounded-2 fw-bold text-uppercase mb-2"
     >
-    <h2 class="display-5 fw-bold mt-2">Todo lo que necesitas para vivir LaLiga</h2>
+      Experiencia Premium
+    </span>
+    <h2 class="display-5 fw-bold mt-2 text-white">Todo lo que necesitas para vivir LaLiga</h2>
   </div>
 
   <div class="row g-4 text-start">
     <div class="col-md-4">
-      <div class="card h-100 border-0 shadow-sm p-4 card-hover rounded-4">
+      <div class="card h-100 feature-card p-4 rounded-4">
         <div class="card-body">
-          <div class="mb-4 d-inline-block bg-danger bg-opacity-10 p-3 rounded-3">
+          <div class="mb-4 icon-box">
             <i class="bi bi-bullseye fs-1 text-laliga"></i>
           </div>
-          <h4 class="card-title fw-bold mb-3">Adivina el Resultado</h4>
-          <p class="card-text text-muted">
-            Demuestra tu instinto futbolístico en cada jornada. Crea tu porra para los partidos de
-            LaLiga y acumula puntos acertando ganadores y marcadores exactos.
+          <h4 class="card-title fw-bold mb-3 text-white">Adivina el Resultado</h4>
+          <p class="footer-text-muted small">
+            Demuestra tu instinto futbolístico en cada jornada. Crea tu porra para los partidos y
+            acumula puntos.
           </p>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="card h-100 border-0 shadow-sm p-4 card-hover rounded-4">
+      <div class="card h-100 feature-card p-4 rounded-4">
         <div class="card-body">
-          <div class="mb-4 d-inline-block bg-danger bg-opacity-10 p-3 rounded-3">
+          <div class="mb-4 icon-box">
             <i class="bi bi-trophy fs-1 text-laliga"></i>
           </div>
-          <h4 class="card-title fw-bold mb-3">Sube en la Clasificación</h4>
-          <p class="card-text text-muted">
+          <h4 class="card-title fw-bold mb-3 text-white">Sube en el Ranking</h4>
+          <p class="footer-text-muted small">
             Compite contra otros usuarios de CastilFootball. Cada acierto te acerca a la cima de
-            nuestro Ranking Global. ¿Serás el campeón de la temporada?
+            nuestro Ranking Global.
           </p>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="card h-100 border-0 shadow-sm p-4 card-hover rounded-4">
+      <div class="card h-100 feature-card p-4 rounded-4">
         <div class="card-body">
-          <div class="mb-4 d-inline-block bg-danger bg-opacity-10 p-3 rounded-3">
+          <div class="mb-4 icon-box">
             <i class="bi bi-chat-dots fs-1 text-laliga"></i>
           </div>
-          <h4 class="card-title fw-bold mb-3">La Grada Virtual</h4>
-          <p class="card-text text-muted">
-            No vivas el fútbol solo. Comenta los partidos antes, durante y después del pitido final.
-            Debate tácticas, celebra goles y comparte tu pasión en tiempo real.
+          <h4 class="card-title fw-bold mb-3 text-white">La Grada Virtual</h4>
+          <p class="footer-text-muted small">
+            Comenta los partidos en tiempo real. Debate tácticas, celebra goles y comparte tu pasión
+            con la comunidad.
           </p>
         </div>
       </div>
@@ -99,37 +100,38 @@
   </div>
 </section>
 
-<section class="bg-dark text-white py-5">
-  <div class="container py-4">
+<section class="section-stats py-5">
+  <div class="container py-4 text-white">
     <div class="row text-center g-4">
       <div class="col-6 col-md-3">
         <h2 class="text-laliga fw-bold display-5 mb-2">+50K</h2>
-        <p class="text-uppercase text-secondary small fw-bold">Fans Activos</p>
+        <p class="text-uppercase text-secondary-custom small fw-bold">Fans Activos</p>
       </div>
       <div class="col-6 col-md-3">
         <h2 class="text-laliga fw-bold display-5 mb-2">38</h2>
-        <p class="text-uppercase text-secondary small fw-bold">Jornadas</p>
+        <p class="text-uppercase text-secondary-custom small fw-bold">Jornadas</p>
       </div>
       <div class="col-6 col-md-3">
         <h2 class="text-laliga fw-bold display-5 mb-2">98%</h2>
-        <p class="text-uppercase text-secondary small fw-bold">Aciertos</p>
+        <p class="text-uppercase text-secondary-custom small fw-bold">Aciertos</p>
       </div>
       <div class="col-6 col-md-3">
         <h2 class="text-laliga fw-bold display-5 mb-2">24/7</h2>
-        <p class="text-uppercase text-secondary small fw-bold">Comunidad</p>
+        <p class="text-uppercase text-secondary-custom small fw-bold">Comunidad</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="py-5" style="background-color: #1a1a1a">
-  <div class="container text-center py-5">
-    <h2 class="display-4 fw-bold text-white mb-5">
-      ¿Listo para demostrar quién<br />manda en LaLiga?
-    </h2>
-    <button routerLink="/registro" class="btn btn-laliga btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg">
-      Registrate Gratis Ahora
+<section class="section-final-cta py-5">
+  <div class="container text-center py-5 text-white">
+    <h2 class="display-4 fw-bold mb-5">¿Listo para demostrar quién<br />manda en LaLiga?</h2>
+    <button
+      routerLink="/registro"
+      class="btn btn-laliga btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg"
+    >
+      Regístrate Gratis Ahora
     </button>
-    <p class="text-secondary small mt-4">Únete a más de 50.000 aficionados hoy mismo.</p>
+    <p class="text-secondary-custom small mt-4">Únete a más de 50.000 aficionados hoy mismo.</p>
   </div>
 </section>
