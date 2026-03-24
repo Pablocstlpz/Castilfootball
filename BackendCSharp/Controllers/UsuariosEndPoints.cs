@@ -79,9 +79,16 @@ public class UsuariosController : ControllerBase
         }
 
         //si existe, devuelvo el nombre del usuario
-        return Ok(new { 
+        return Ok(new {
+            id = usuario.Id,
             nombre = usuario.Nombre,
-            id = usuario.Id
+            puntos = usuario.Puntos,
+            porras = usuario.Porras,
+            acertadas = usuario.Acertadas,
+            falladas = usuario.Falladas,
+            nulas = usuario.Nulas,
+            posicionSemanal = usuario.PosicionSemanal,
+            posicionGeneral = usuario.PosicionGeneral
         });
     }
 
