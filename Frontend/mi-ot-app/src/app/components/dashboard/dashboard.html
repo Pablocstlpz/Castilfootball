@@ -1,0 +1,258 @@
+<div class="container py-5 mt-4">
+  <section class="row align-items-end mb-5 g-4">
+    <div class="col-xl-5">
+      <h1 class="display-5 fw-bold text-white mb-2">¡Hola, {{ usuario()!.nombre }}! 👋</h1>
+      <p class="text-secondary-custom fs-5 mb-0">Tu resumen de la jornada está listo.</p>
+    </div>
+
+    <div class="col-xl-7">
+      <div class="row g-3 justify-content-xl-end">
+        <div class="col-sm-4">
+          <div
+            class="card card-live p-4 rounded-4 border-0 border-bottom border-danger border-4 h-100 shadow-sm"
+          >
+            <p
+              class="small text-secondary-custom text-uppercase fw-bold tracking-widest mb-1"
+              style="font-size: 0.7rem"
+            >
+              Puntos Totales
+            </p>
+            <p class="fs-3 fw-black text-white mb-0">{{ usuario()!.puntos }}</p>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div
+            class="card card-live p-4 rounded-4 border-0 border-bottom border-light border-4 h-100 shadow-sm"
+          >
+            <p
+              class="small text-secondary-custom text-uppercase fw-bold tracking-widest mb-1"
+              style="font-size: 0.7rem"
+            >
+              Ranking General
+            </p>
+            <p class="fs-3 fw-black text-white mb-0">#1,240</p>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div
+            class="card card-live p-4 rounded-4 border-0 border-bottom border-primary border-4 h-100 shadow-sm"
+          >
+            <p
+              class="small text-secondary-custom text-uppercase fw-bold tracking-widest mb-1"
+              style="font-size: 0.7rem"
+            >
+              Ranking Semanal
+            </p>
+            <p class="fs-3 fw-black text-white mb-0">#84</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="row g-5">
+    <div class="col-lg-8">
+      <div
+        class="card bg-dark text-white border-0 rounded-4 overflow-hidden position-relative mb-5 shadow-lg"
+        style="min-height: 340px"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1518605368461-1ee7c5108fb4?auto=format&fit=crop&q=80&w=1000"
+          class="position-absolute w-100 h-100 opacity-50"
+          style="object-fit: cover"
+          alt="Estadio"
+        />
+        <div
+          class="position-absolute w-100 h-100"
+          style="background: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent)"
+        ></div>
+
+        <div class="card-img-overlay d-flex flex-column justify-content-center p-4 p-md-5 z-1">
+          <div
+            class="bg-laliga d-inline-flex rounded-3 p-3 mb-4 shadow"
+            style="width: 55px; height: 55px"
+          >
+            <i
+              class="bi bi-controller text-white fs-3 d-flex align-items-center justify-content-center w-100"
+            ></i>
+          </div>
+          <h2 class="display-6 fw-black fst-italic text-uppercase mb-3">La Jornada en Juego</h2>
+          <p class="text-light fs-6 mb-4" style="max-width: 500px">
+            Predice resultados, desafía a tus amigos en el chat global y escala posiciones en la
+            clasificación de la jornada actual.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-2">
+            <button class="btn btn-laliga px-4 py-2 fw-bold text-uppercase rounded-pill shadow">
+              Apostar Ahora
+            </button>
+            <button class="btn btn-outline-light px-4 py-2 fw-bold text-uppercase rounded-pill">
+              Abrir Chat
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 mb-4">
+        <i class="bi bi-newspaper text-laliga fs-4"></i>
+        <h3 class="h6 fw-bold text-white text-uppercase mb-0">Actualidad de la Grada</h3>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card feature-card border-0 rounded-4 h-100 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80&w=500"
+              class="card-img-top"
+              style="height: 180px; object-fit: cover"
+              alt="Noticia"
+            />
+            <div class="card-body p-4 bg-dark">
+              <h4 class="h6 fw-bold text-white mb-3">
+                Nuevos fichajes de invierno: El mercado arde en LaLiga
+              </h4>
+              <a
+                href="#"
+                class="text-laliga fw-bold text-uppercase small text-decoration-none d-flex align-items-center gap-1 mt-auto"
+              >
+                Leer más <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card feature-card border-0 rounded-4 h-100 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&q=80&w=500"
+              class="card-img-top"
+              style="height: 180px; object-fit: cover"
+              alt="Tacticas"
+            />
+            <div class="card-body p-4 bg-dark">
+              <h4 class="h6 fw-bold text-white mb-3">
+                Análisis Táctico: Cómo el líder está dominando la posesión
+              </h4>
+              <a
+                href="#"
+                class="text-laliga fw-bold text-uppercase small text-decoration-none d-flex align-items-center gap-1 mt-auto"
+              >
+                Leer más <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card bg-white p-4 rounded-4 border-0 shadow-sm mb-5">
+        <h3 class="h6 fw-bold text-dark mb-4 d-flex justify-content-between align-items-center">
+          Clasificación Real
+          <span
+            class="badge bg-danger rounded-pill px-2 py-1"
+            style="font-size: 0.6rem; letter-spacing: 1px"
+            >LIVE</span
+          >
+        </h3>
+
+        <div class="table-responsive">
+          <table class="table table-borderless align-middle mb-0">
+            <thead>
+              <tr class="border-bottom text-muted text-uppercase" style="font-size: 0.7rem">
+                <th class="fw-normal pb-2 px-0">Pos</th>
+                <th class="fw-normal pb-2 px-0">Equipo</th>
+                <th class="fw-normal pb-2 px-0 text-end">Pts</th>
+              </tr>
+            </thead>
+            <tbody class="text-dark fw-bold fs-6">
+              <tr class="border-bottom">
+                <td class="py-3 px-0">1</td>
+                <td class="py-3 px-0 d-flex align-items-center gap-2">
+                  <div class="bg-light rounded-circle" style="width: 20px; height: 20px"></div>
+                  FC Barcelona
+                </td>
+                <td class="py-3 px-0 text-end">33</td>
+              </tr>
+              <tr class="border-bottom">
+                <td class="py-3 px-0">2</td>
+                <td class="py-3 px-0 d-flex align-items-center gap-2">
+                  <div class="bg-light rounded-circle" style="width: 20px; height: 20px"></div>
+                  Real Madrid
+                </td>
+                <td class="py-3 px-0 text-end">27</td>
+              </tr>
+              <tr class="border-bottom">
+                <td class="py-3 px-0">3</td>
+                <td class="py-3 px-0 d-flex align-items-center gap-2">
+                  <div class="bg-light rounded-circle" style="width: 20px; height: 20px"></div>
+                  Atlético Madrid
+                </td>
+                <td class="py-3 px-0 text-end">26</td>
+              </tr>
+              <tr class="border-bottom">
+                <td class="py-3 px-0">4</td>
+                <td class="py-3 px-0 d-flex align-items-center gap-2">
+                  <div class="bg-light rounded-circle" style="width: 20px; height: 20px"></div>
+                  Villarreal
+                </td>
+                <td class="py-3 px-0 text-end">24</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-0">5</td>
+                <td class="py-3 px-0 d-flex align-items-center gap-2">
+                  <div class="bg-light rounded-circle" style="width: 20px; height: 20px"></div>
+                  Osasuna
+                </td>
+                <td class="py-3 px-0 text-end">21</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card bg-white p-4 rounded-4 border-0 shadow-sm">
+        <h3 class="h6 fw-bold text-dark mb-4">Mis Porras</h3>
+
+        <div class="d-flex flex-column gap-3">
+          <div
+            class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-light"
+            style="border-left: 5px solid #198754"
+          >
+            <div>
+              <p class="text-muted fw-bold mb-0 text-uppercase" style="font-size: 0.7rem">
+                RMA vs ATM
+              </p>
+              <p class="text-dark fw-black mb-0 fs-5">2 - 1</p>
+            </div>
+            <i class="bi bi-check-circle-fill text-success fs-5"></i>
+          </div>
+
+          <div
+            class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-light"
+            style="border-left: 5px solid #ffc107"
+          >
+            <div>
+              <p class="text-muted fw-bold mb-0 text-uppercase" style="font-size: 0.7rem">
+                VIL vs FCB
+              </p>
+              <p class="text-dark fw-black mb-0 fs-5">0 - 3</p>
+            </div>
+            <i class="bi bi-clock-fill text-warning fs-5"></i>
+          </div>
+
+          <div
+            class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-light"
+            style="border-left: 5px solid #dc3545"
+          >
+            <div>
+              <p class="text-muted fw-bold mb-0 text-uppercase" style="font-size: 0.7rem">
+                SEV vs BET
+              </p>
+              <p class="text-dark fw-black mb-0 fs-5">1 - 1</p>
+            </div>
+            <i class="bi bi-x-circle-fill text-danger fs-5"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
