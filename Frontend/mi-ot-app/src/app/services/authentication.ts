@@ -4,19 +4,48 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class Authentication {
-  
   //guardar usuario en la sesionStorage
-  guardarUsuarioSesion(nombre: string, id: string): void {
+  guardarUsuarioSesion(
+    nombre: string,
+    id: string,
+    puntos: number,
+    porras: number,
+    acertadas: number,
+    falladas: number,
+    nulas: number,
+    posicionSemanal: number,
+    posicionGeneral: number,
+  ): void {
     //hacemos stringfy del objeto usario que pasemos para guardarlo en la sesionStorage
-    const nombreTexto = JSON.stringify({ nombre, id });
-    sessionStorage.setItem('usuario_castilfootball', nombreTexto);
+    const datosSesion = JSON.stringify({
+      nombre,
+      id,
+      puntos,
+      porras,
+      acertadas,
+      falladas,
+      nulas,
+      posicionSemanal,
+      posicionGeneral,
+    });
+    sessionStorage.setItem('usuario_castilfootball', datosSesion);
   }
 
   //obtener usuario de la sesionStorage, puede devolver un string o null
-  obtenerUsuarioSesion(): { nombre: string, id: string } | null {
+  obtenerUsuarioSesion(): {
+    nombre: string;
+    id: string;
+    puntos: number;
+    porras: number;
+    acertadas: number;
+    falladas: number;
+    nulas: number;
+    posicionSemanal: number;
+    posicionGeneral: number;
+  } | null {
     //obtenemos el usuario de la sesionStorage
     const datosSesion = sessionStorage.getItem('usuario_castilfootball');
-    
+
     //si hay algo en datosSesion
     if (datosSesion) {
       //lo parseo a json para poder usarlo como objeto
@@ -32,5 +61,4 @@ export class Authentication {
     //elimino el usuario de la sesionStorage
     sessionStorage.removeItem('usuario_castilfootball');
   }
-  
 }
