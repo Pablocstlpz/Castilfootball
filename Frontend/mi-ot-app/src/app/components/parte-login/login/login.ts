@@ -17,7 +17,6 @@ import { Router, RouterLink } from '@angular/router';
 import { UsuariosServices } from '../../../services/usuarios';
 import { Authentication } from '../../../services/authentication';
 
-
 @Component({
   selector: 'app-formulario',
   imports: [
@@ -28,8 +27,8 @@ import { Authentication } from '../../../services/authentication';
     ReactiveFormsModule,
     MatOptionModule,
     MatSelectModule,
-    RouterLink
-],
+    RouterLink,
+  ],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -41,7 +40,7 @@ export class Login {
   private router = inject(Router); // Inyectamos el servicio Router para poder redirigir al usuario a la página de creación de un nuevo usuario cuando haga clic en el botón "Nuevo Usuario"
   private usuarioServicios = inject(UsuariosServices); // Inyectamos el servicio UsuariosServices para poder utilizar sus métodos y gestionar los usuarios desde este componente, como crear, actualizar o eliminar usuarios.
   private authentication = inject(Authentication); // Inyectamos el servicio Authentication para poder utilizar sus métodos y gestionar la sesión del usuario desde este componente, como guardar, recuperar o cerrar la sesión.
-  
+
   //Formulario
   constructor(private fb: FormBuilder) {
     this.userForm = this.fb.group({
@@ -69,7 +68,6 @@ export class Login {
 
   //cuando se da click a registrar:
   onSubmit(): void {
-
     this.router.navigate(['/loginespera']);
 
     //guardo el correo
@@ -80,22 +78,43 @@ export class Login {
     //hago la peticion al backend para obtener el usuario por correo y contraseña
     this.usuarioServicios.getUsuarioCorreo(email, password).subscribe({
       next: (response) => {
-
-
         console.log(response);
-
 
         //cojo el nombre de usuario de la respuesta del backend
         const nombreUsuario = response.nombre;
         //cojo el id de usuario de la respuesta del backend
         const idUsuario = response.id;
+        //cojo las estadisticas del usuario de la respuesta del backend
+        const puntosUsuario = response.puntos;
+        //cojo las porras del usuario de la respuesta del backend
+        const porrasUsuario = response.porras;
+        //cojo las porras acertadas del usuario de la respuesta del backend
+        const acertadasUsuario = response.acertadas;
+        //cojo las porras falladas del usuario de la respuesta del backend
+        const falladasUsuario = response.falladas;
+        //cojo las porras nulas del usuario de la respuesta del backend
+        const nulasUsuario = response.nulas;
+        //cojo la posicion semanal del usuario de la respuesta del backend
+        const posicionSemanalUsuario = response.posicionSemanal;
+        //cojo la posicion general del usuario de la respuesta del backend
+        const posicionGeneralUsuario = response.posicionGeneral;
 
         //guardo el usuario en la sesionStorage para poder usarlo en otros componentes
-        this.authentication.guardarUsuarioSesion(nombreUsuario, idUsuario);
-        //temporizo la redireccion 
+        this.authentication.guardarUsuarioSesion(
+          nombreUsuario,
+          idUsuario,
+          puntosUsuario,
+          porrasUsuario,
+          acertadasUsuario,
+          falladasUsuario,
+          nulasUsuario,
+          posicionSemanalUsuario,
+          posicionGeneralUsuario,
+        );
+        //temporizo la redireccion
         setTimeout(() => {
           //redirecciono a la pagina de inicio del operario
-          this.router.navigate(['/logincorrecto']);
+          this.router.navigate(['/dashboard']);
         }, 700); // Redirige después de 0,7 segundos
       },
       error: (error) => {
@@ -106,7 +125,6 @@ export class Login {
           //redirecciono a la pagina de login de nuevo para que el usuario pueda intentarlo de nuevo
           this.router.navigate(['/loginfallido']);
         }, 700); // Redirige después de 0,7 segundos
-
       },
     });
   }

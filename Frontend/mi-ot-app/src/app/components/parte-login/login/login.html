@@ -1,21 +1,22 @@
-<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light px-4">
-  
-  <div class="card shadow-lg border-0 rounded-4 overflow-hidden" style="max-width: 450px; width: 100%;">
-    
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center px-4">
+  <div
+    class="card card-login-custom rounded-3 overflow-hidden"
+    style="max-width: 450px; width: 100%"
+  >
     <div class="bg-laliga p-4 text-center">
-      <div class="bg-white bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
-        <mat-icon class="text-white" style="font-size: 32px; height: 32px; width: 32px;">lock</mat-icon>
+      <div class="bg-black bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
+        <mat-icon class="text-white" style="font-size: 32px; height: 32px; width: 32px"
+          >lock</mat-icon
+        >
       </div>
-      <h1 class="h4 fw-bold text-white mb-1">Bienvenido a CastilFootball</h1>
+      <h1 class="h4 fw-bold text-white mb-1 text-uppercase tracking-wider">CastilFootball</h1>
       <p class="text-white-50 small mb-0">Inicia sesión para saltar al campo</p>
     </div>
 
     <div class="card-body p-4 p-md-5">
       <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
-        
-        <div class="bg-light p-4 rounded-3 border mb-4">
-          
-          <mat-form-field appearance="outline" class="w-100 mb-3">
+        <div class="p-4 rounded-3 border border-secondary mb-4" style="background-color: #0a0a0a">
+          <mat-form-field appearance="outline" class="w-100 mb-3 custom-dark-form">
             <mat-label>Email de acceso</mat-label>
             <span matTextPrefix>
               <mat-icon class="text-muted me-2">alternate_email</mat-icon>
@@ -26,32 +27,21 @@
               placeholder="usuario@ejemplo.com"
               type="email"
             />
-            @if (userForm.get('email')?.hasError('required') && userForm.get('email')?.touched) {
-              <mat-error>El email es requerido</mat-error>
-            }
-            @if (userForm.get('email')?.hasError('email')) {
-              <mat-error>Email no válido</mat-error>
-            }
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="w-100 mb-2">
+          <mat-form-field appearance="outline" class="w-100 mb-2 custom-dark-form">
             <mat-label>Contraseña</mat-label>
             <span matTextPrefix>
               <mat-icon class="text-muted me-2">key</mat-icon>
             </span>
-            <input
-              type="password"
-              matInput
-              formControlName="password"
-              placeholder="••••••••"
-            />
-            @if (userForm.get('password')?.hasError('required') && userForm.get('password')?.touched) {
-              <mat-error>La contraseña es requerida</mat-error>
-            }
+            <input type="password" matInput formControlName="password" placeholder="••••••••" />
           </mat-form-field>
 
-          <div class="text-end">
-            <a routerLink="/recuperar-contrasena" class="small text-decoration-none text-laliga fw-medium">
+          <div class="text-end mt-2">
+            <a
+              routerLink="/recuperar-contrasena"
+              class="small text-decoration-none text-laliga fw-medium"
+            >
               ¿Has olvidado tu contraseña?
             </a>
           </div>
@@ -62,14 +52,14 @@
             mat-flat-button
             type="submit"
             [disabled]="userForm.invalid"
-            class="btn-laliga py-3 fs-6 fw-bold shadow-sm rounded-3"
+            class="btn-laliga py-3 fs-6 fw-bold shadow-sm"
           >
             Iniciar Sesión
           </button>
         </div>
 
-        <div class="text-center mt-4 pt-4 border-top">
-          <p class="text-muted small">
+        <div class="text-center mt-4 pt-4 border-top border-secondary">
+          <p class="text-secondary small">
             ¿Aún no tienes cuenta?
             <a routerLink="/registro" class="fw-bold text-laliga text-decoration-none ms-1">
               Regístrate aquí
