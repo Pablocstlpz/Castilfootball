@@ -1,27 +1,35 @@
-<footer class="bg-dark text-light border-top border-secondary py-5">
-  <div class="container">
-    <div class="row align-items-center text-center text-md-start">
+<footer class="footer-custom pt-5 pb-4 mt-5">
+  <div class="container text-center text-md-start">
+    <div class="row">
       <div class="col-md-4 mb-4 mb-md-0">
-        <h5 class="fw-bold mb-1">CastilFootball</h5>
-        <small class="text-secondary">© 2026 CastilFootball - Proyecto DAW</small>
+        <h5 class="text-uppercase fw-bold text-laliga fst-italic">CastilFootball</h5>
+        <p class="footer-text-muted small">
+          La plataforma definitiva para vivir LaLiga con tus amigos. Haz tus porras, compite y
+          demuestra quién sabe más de fútbol.
+        </p>
       </div>
-      <div class="col-md-4 mb-4 mb-md-0">
-        <ul class="nav justify-content-center justify-content-md-start">
-          <li class="nav-item"><a routerLink="#" class="nav-link text-secondary px-2">Privacidad</a></li>
-          <li class="nav-item"><a routerLink="#" class="nav-link text-secondary px-2">Contacto</a></li>
-          <li class="nav-item"><a routerLink="#" class="nav-link text-secondary px-2">Soporte</a></li>
+
+      <div class="col-md-4 mb-4 mb-md-0 ps-md-5">
+        <h6 class="text-uppercase fw-bold text-white">Mapa de la Grada</h6>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2">
+            <a routerLink="/sobre-el-proyecto" class="footer-link">Sobre el proyecto</a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="/reglas-de-puntuacion" class="footer-link">Reglas de puntuación</a>
+          </li>
+          <li>
+            <a routerLink="/contacto" class="footer-link">Contacto</a>
+          </li>
         </ul>
       </div>
-      <div class="col-md-3 text-md-end ms-auto">
-        <button
-          class="btn btn-outline-secondary rounded-circle me-2"
-          style="width: 45px; height: 45px"
-        >
-          <i class="bi bi-share"></i>
-        </button>
-        <button class="btn btn-outline-secondary rounded-circle" style="width: 45px; height: 45px">
-          <i class="bi bi-person"></i>
-        </button>
+
+      <div class="col-md-4">
+        <h6 class="text-uppercase fw-bold text-white">Proyecto Final DAW</h6>
+        <p class="footer-text-muted small mb-1">
+          Desarrollado con Angular, .NET Core, MongoDB y Bootstrap.
+        </p>
+        <p class="footer-bottom-text mb-0">© 2026 Pablo Castillo</p>
       </div>
     </div>
   </div>
