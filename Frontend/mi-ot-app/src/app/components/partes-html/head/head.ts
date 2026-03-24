@@ -1,5 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink, Router } from '@angular/router';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink, Router, NavigationEnd } from '@angular/router';
+import { Authentication } from '../../../services/authentication';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-head',
@@ -7,14 +9,33 @@ import { RouterLink, Router } from '@angular/router';
   templateUrl: './head.html',
   styleUrl: './head.css',
 })
-export class Head {
+export class Head implements OnInit {
+  //inyectamos el servicio de autenticación para poder acceder a los datos del usuario logueado y mostrar su nombre en el header
+  private authService = inject(Authentication);
+
+  //inyectamos el servicio Router para poder redirigir al usuario a la página de login si no hay un usuario logueado o para cerrar sesión y redirigir al login
   private router = inject(Router);
 
-  redirigirLogin() {
-    this.router.navigate(['/login']);
+  //estado local del usuario en sesión
+  usuario = signal<{ id: string; nombre: string } | null>(null);
+
+  ngOnInit(): void {
+    this.actualizarUsuarioSesion();
+
+    //el header no se destruye entre rutas; refrescamos sesión en cada navegación
+    this.router.events
+      .pipe(filter((evento) => evento instanceof NavigationEnd))
+      .subscribe(() => this.actualizarUsuarioSesion());
   }
 
-  redirigirRegistro() {
-    this.router.navigate(['/registro']);
+  private actualizarUsuarioSesion(): void {
+    this.usuario.set(this.authService.obtenerUsuarioSesion());
+  }
+
+  //método para cerrar sesión, que borra el usuario de la sesión y redirige al login
+  logout() {
+    this.authService.cerrarSesion();
+    this.usuario.set(null);
+    this.router.navigate(['/']);
   }
 }
