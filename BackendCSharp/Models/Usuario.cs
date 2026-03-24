@@ -26,6 +26,26 @@ public class Usuario
     [Required(ErrorMessage = "Debes introducir una contraseña")]
     public string Password { get; set; } = null!;
 
+    //puntos
+    public int Puntos { get; set; } = 0;
+
+    //porras
+    public int Porras { get; set; } = 0;
+
+    //acertadas
+    public int Acertadas { get; set; } = 0;
+
+    //falladas
+    public int Falladas { get; set; } = 0;
+
+    //nulas
+    public int Nulas { get; set; } = 0;
+
+    //posicion general
+    public int PosicionGeneral { get; set; } = 0;
+
+    //posicion semanal
+    public int PosicionSemanal { get; set; } = 0;
 
     // --- DATOS QUE SE SUELEN AÑADIR EN PROYECTOS REALES (Comentados) ---
 
