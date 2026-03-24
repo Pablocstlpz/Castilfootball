@@ -13,6 +13,9 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
 
+// Añade esta línea para que .NET sepa darle el HttpClient a tu controlador
+builder.Services.AddHttpClient<Backend_CSharp.Controllers.ClasificacionController>();
+
 // REGISTRO DE MONGODB: 
 // Lo registramos como Singleton para que la conexión se abra una sola vez 
 // y se comparta en todos los controladores.
@@ -28,6 +31,9 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod();  // Permite GET, POST, PUT, DELETE
     });
 });
+
+// Habilitar la caché en memoria (IMemoryCache)
+builder.Services.AddMemoryCache();
 
 var app = builder.Build();
 
