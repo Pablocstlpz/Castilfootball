@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { ClasificacionServices } from '../../services/clasificacion';
 import { Equipo } from '../../interfaces/equipo';
+import { NgStyle } from '@angular/common';
 
 @Component({
   selector: 'app-clasificacion',
-  imports: [],
+  imports: [NgStyle],
   templateUrl: './clasificacion.html',
   styleUrl: './clasificacion.css',
 })
