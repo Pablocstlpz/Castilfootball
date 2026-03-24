@@ -28,7 +28,7 @@ import { UsuariosServices } from '../../../services/usuarios';
     ReactiveFormsModule,
     MatOptionModule,
     MatSelectModule,
-    RouterLink
+    RouterLink,
   ],
   templateUrl: './formularioregistro.html',
   styleUrl: './formularioregistro.css',
@@ -90,6 +90,13 @@ export class Registro {
       nombre: this.nombre.value,
       email: this.email.value,
       password: this.password.value,
+      puntos: 0, //inicializamos los puntos a 0 para un nuevo usuario
+      porras: 0, //inicializamos las porras a 0 para un nuevo usuario
+      acertadas: 0, //inicializamos las porras acertadas a 0 para un nuevo usuario
+      falladas: 0, //inicializamos las porras falladas a 0 para un nuevo usuario
+      nulas: 0, //inicializamos las porras nulas a 0 para un nuevo usuario
+      posicionGeneral: 0, //inicializamos la posición general a 0 para un nuevo usuario
+      posicionSemanal: 0, //inicializamos la posición semanal a 0 para un nuevo usuario
     };
 
     //llamo al servicio para crear el usuario
