@@ -1,0 +1,99 @@
+<div class="container mt-5 mb-5 text-white">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <h2 class="fw-bold fst-italic text-decoration-underline mb-0">Clasificación LaLiga</h2>
+    <span class="badge btn-laliga rounded-5">En vivo</span>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded-top">
+    <table class="table table-dark table-borderless table-hover align-middle text-center mb-0">
+      <thead>
+        <tr class="text-uppercase opacity-75">
+          <th class="py-3">Pos</th>
+          <th class="py-3 text-start">Equipo</th>
+          <th class="py-3">PJ</th>
+          <th class="py-3">V</th>
+          <th class="py-3">E</th>
+          <th class="py-3">D</th>
+          <th class="py-3">GF</th>
+          <th class="py-3">GC</th>
+          <th class="py-3">DG</th>
+          <th class="py-3">Pts</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (equipo of clasificacion(); track equipo.team.id) {
+          <tr
+            [ngClass]="{
+              'table-primary': equipo.position <= 4,
+              'table-warning': equipo.position === 5,
+              'table-success': equipo.position === 6,
+              'table-danger': equipo.position >= 18,
+            }"
+            [routerLink]="['/clasificacion', equipo.team.id]"
+            style="cursor: pointer"
+          >
+            <td class="fw-bold">{{ equipo.position }}</td>
+
+            <td class="text-start">
+              <div class="d-flex align-items-center gap-2">
+                <img
+                  [src]="equipo.team.crest"
+                  [alt]="equipo.team.name"
+                  width="25"
+                  height="25"
+                  class="object-fit-contain"
+                />
+                <span class="fw-semibold">{{ equipo.team.name }}</span>
+              </div>
+            </td>
+
+            <td class="fw-bold">{{ equipo.playedGames }}</td>
+            <td>{{ equipo.won }}</td>
+            <td>{{ equipo.draw }}</td>
+            <td>{{ equipo.lost }}</td>
+            <td>{{ equipo.goalsFor }}</td>
+            <td>{{ equipo.goalsAgainst }}</td>
+
+            <td
+              class="fw-bold"
+              [ngClass]="{
+                'text-success': equipo.goalDifference > 0,
+                'text-danger': equipo.goalDifference < 0,
+              }"
+            >
+              {{ equipo.goalDifference > 0 ? '+' + equipo.goalDifference : equipo.goalDifference }}
+            </td>
+
+            <td class="fw-bold fs-5">{{ equipo.points }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="10" class="py-5 text-center">
+              <div class="spinner-border text-danger mb-2" role="status"></div>
+              <p class="opacity-75 mb-0">Cargando clasificación...</p>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bg-dark p-3 rounded-bottom d-flex flex-wrap gap-4 justify-content-center text-white">
+    <span class="d-flex align-items-center gap-2">
+      <span class="bg-primary rounded-1" style="width: 12px; height: 12px"></span> Champions
+    </span>
+
+    <span class="d-flex align-items-center gap-2">
+      <span class="bg-warning rounded-1" style="width: 12px; height: 12px"></span> Europa League
+    </span>
+
+    <span class="d-flex align-items-center gap-2">
+      <span class="bg-success rounded-1" style="width: 12px; height: 12px"></span> Conference
+    </span>
+
+    <span class="d-flex align-items-center gap-2">
+      <span class="bg-danger rounded-1" style="width: 12px; height: 12px"></span> Descenso
+    </span>
+  </div>
+</div>
