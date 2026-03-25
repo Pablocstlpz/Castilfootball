@@ -21,3 +21,5 @@
 -Boton de visibilidad contraseñas
 
 -Echar vistazo general a todo
+
+-Ordenar los TS, hacer funciones y llamarlas en ngOnInit para que este mas limpio
