@@ -2,10 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, Router, NavigationEnd } from '@angular/router';
 import { Authentication } from '../../../services/authentication';
 import { filter } from 'rxjs/operators';
+import { RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-head',
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './head.html',
   styleUrl: './head.css',
 })
