@@ -50,7 +50,8 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    loadComponent: () => import('./components/dashboard/dashboard').then((m) => m.Dashboard),
+    loadComponent: () =>
+      import('./components/partes-html/home/dashboard/dashboard').then((m) => m.Dashboard),
   },
   {
     path: 'sobre-el-proyecto',
@@ -79,7 +80,26 @@ export const routes: Routes = [
   {
     path: 'clasificacion',
     loadComponent: () =>
-      import('./components/clasificacion/clasificacion').then((m) => m.Clasificacion),
+      import('./components/partes-html/head/clasificacion/clasificacion').then(
+        (m) => m.Clasificacion,
+      ),
+  },
+  {
+    path: 'clasificacion/:id',
+    loadComponent: () =>
+      import('./components/partes-html/head/clasificacion/equipo/equipo').then((m) => m.Equipo),
+  },
+  {
+    path: 'noticias',
+    loadComponent: () =>
+      import('./components/partes-html/head/noticias/noticias').then((m) => m.Noticias),
+  },
+  {
+    path: 'noticias/:id',
+    loadComponent: () =>
+      import('./components/partes-html/head/noticias/noticia-concreta/noticia-concreta').then(
+        (m) => m.NoticiaConcreta,
+      ),
   },
   {
     path: '**',
