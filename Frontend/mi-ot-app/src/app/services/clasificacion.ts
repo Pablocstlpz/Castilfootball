@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { environment } from '../../environments/enviroments';
 import { Equipo } from '../interfaces/equipo';
+import { Club } from '../interfaces/club';
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +27,12 @@ export class ClasificacionServices {
       map((response) => response), // Aseguramos que la respuesta se trate como un array de Usuario
       catchError(this.handleError),
     );
+  }
+
+  getClub(id: string): Observable<Club> {
+    return this.http
+      .get<Club>(`${this.URL}/clasificacion/${id}`)
+      .pipe(catchError(this.handleError));
   }
 
   private handleError(error: HttpErrorResponse) {
