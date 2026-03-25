@@ -4,12 +4,6 @@
 
 -Revisar Registro
 
--Funcion de login revisar que este logueado
-
--Boton cerrar sesión
-
--Añadir paginas que hay en landing page la info correspondiente
-
 -Dar funcionalidad a botones
 
 -Revisar validaciones y mejorar errores
@@ -17,3 +11,13 @@
 -Comentar codigos
 
 -Hacer recuperar contraseña
+
+-Imágenes de noticias que se vean bien
+
+-Hacer ranking
+
+-Revisar perfil de usuario
+
+-Boton de visibilidad contraseñas
+
+-Echar vistazo general a todo
