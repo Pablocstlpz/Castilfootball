@@ -1,0 +1,40 @@
+import { Component, inject, signal } from '@angular/core';
+import { Club } from '../../../../../interfaces/club';
+import { ClasificacionServices } from '../../../../../services/clasificacion';
+import { ActivatedRoute } from '@angular/router';
+
+@Component({
+  selector: 'app-equipo',
+  imports: [],
+  templateUrl: './equipo.html',
+  styleUrl: './equipo.css',
+})
+export class Equipo {
+  //inyecto el servicio de clasificación para poder obtener los datos del club y mostrarlos en el componente
+  serviciosClasificacion = inject(ClasificacionServices);
+
+  //creo signal de club
+  club = signal<Club | null>(null);
+
+  //inyecto el servicio ActivatedRoute para poder obtener el id del club de la ruta y usarlo para obtener los datos del club
+  private route = inject(ActivatedRoute);
+
+  //obtengo el id del club de la ruta, si no hay id se asigna una cadena vacía
+  id = this.route.snapshot.paramMap.get('id') || '';
+
+  //al cargar
+  ngOnInit(): void {
+    //llamo al método getClub para obtener los datos del club y mostrarlos en el componente
+    this.serviciosClasificacion.getClub(this.id).subscribe({
+      next: (data) => {
+        //guardo en el signal la noticia recibida
+        this.club.set(data);
+      },
+      //si falla
+      error: (error) => {
+        //muestro mensaje por consola de error
+        console.error('Error al obtener los datos del club:', error);
+      },
+    });
+  }
+}

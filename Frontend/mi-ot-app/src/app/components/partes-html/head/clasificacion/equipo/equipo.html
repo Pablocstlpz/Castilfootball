@@ -1,0 +1,93 @@
+<div class="container mt-5 mb-5 text-white">
+  @if (club()) {
+    <div class="card bg-dark text-white border-secondary p-4 mb-5">
+      <div class="row align-items-center">
+        <div class="col-md-4 text-center mb-3 mb-md-0">
+          <img
+            [src]="club()!.crest"
+            [alt]="club()!.name"
+            class="img-fluid"
+            style="max-height: 180px"
+          />
+        </div>
+
+        <div class="col-md-8 text-center text-md-start">
+          <div
+            class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-2"
+          >
+            <img [src]="club()!.area.flag" [alt]="club()!.area.name" width="24" class="rounded-1" />
+            <span class="fw-bold text-uppercase">{{ club()!.area.name }}</span>
+          </div>
+
+          <h1 class="display-4 fw-bold text-uppercase mb-3">{{ club()!.name }}</h1>
+
+          <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-4">
+            <span><i class="bi bi-geo-alt-fill text-danger me-1"></i> {{ club()!.venue }}</span>
+            <span
+              ><i class="bi bi-person-badge-fill text-danger me-1"></i>
+              {{ club()!.coach!.name }}</span
+            >
+            <span
+              ><i class="bi bi-calendar-event-fill text-danger me-1"></i> Est.
+              {{ club()!.founded }}</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fw-bold text-uppercase border-bottom border-secondary pb-2 mb-4">
+      Competiciones Activas
+    </h3>
+
+    <div class="row g-3 mb-5">
+      @for (comp of club()!.runningCompetitions; track comp.id) {
+        <div class="col-md-4">
+          <div
+            class="card bg-dark text-white border-secondary p-3 d-flex flex-row align-items-center gap-3"
+          >
+            <img
+              [src]="comp.emblem"
+              [alt]="comp.name"
+              width="40"
+              height="40"
+              class="object-fit-contain"
+            />
+            <div>
+              <h6 class="fw-bold text-uppercase mb-0">{{ comp.name }}</h6>
+              <small class="text-uppercase opacity-75">{{ comp.type }}</small>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <h3 class="fw-bold text-uppercase border-bottom border-secondary pb-2 mb-4">La Plantilla</h3>
+
+    <div class="row g-3">
+      @for (jugador of club()!.squad; track jugador.id) {
+        <div class="col-sm-6 col-md-3">
+          <div class="card bg-dark text-white border-secondary p-3 h-100">
+            <span
+              class="badge border border-danger text-danger bg-danger bg-opacity-25 mb-3 align-self-start"
+            >
+              {{ jugador.position || 'Jugador' }}
+            </span>
+
+            <h5 class="fw-bold text-uppercase mb-3">{{ jugador.name }}</h5>
+
+            <div>
+              <i class="bi bi-globe2 text-danger me-2"></i>
+              <span>{{ jugador.nationality }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="text-center py-5">
+      <div class="spinner-border text-danger mb-3" role="status"></div>
+      <h4>Cargando datos del equipo...</h4>
+    </div>
+  }
+</div>
