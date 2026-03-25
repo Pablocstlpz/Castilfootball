@@ -28,5 +28,35 @@ namespace Backend_CSharp.Controllers
             // 2. Devolvemos TODO el JSON para comprobar que funciona
             return Ok(tablaClasificacion);
         }
+
+        //OBTENER DATOS EQUIPO
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetEquipo(int id)
+        {
+            // 1. Pedimos todo el JSON como un objeto dinámico
+            var data = await _http.GetFromJsonAsync<dynamic>($"teams/{id}");
+            // 2. Devolvemos TODO el JSON para comprobar que funciona
+            return Ok(data);
+        }
+
+        //OBTENER DATOS PERSONA
+        [HttpGet("persona/{id}")]
+        public async Task<IActionResult> GetPersona(int id)
+        {
+            // 1. Pedimos todo el JSON como un objeto dinámico
+            var data = await _http.GetFromJsonAsync<dynamic>($"persons/{id}");
+            // 2. Devolvemos TODO el JSON para comprobar que funciona
+            return Ok(data);
+        }
+
+        //OBTENER DATOS JUGADOR
+        [HttpGet("jugador/{id}")]
+        public async Task<IActionResult> GetJugador(int id)
+        {
+            // 1. Pedimos todo el JSON como un objeto dinámico
+            var data = await _http.GetFromJsonAsync<dynamic>($"matches/{id}");
+            // 2. Devolvemos TODO el JSON para comprobar que funciona
+            return Ok(data);
+        }
     }
 }
