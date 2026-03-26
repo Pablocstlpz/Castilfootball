@@ -140,8 +140,6 @@ export class Login {
         const falladasUsuario = response.falladas;
         //cojo las porras nulas del usuario de la respuesta del backend
         const nulasUsuario = response.nulas;
-        //cojo la posicion semanal del usuario de la respuesta del backend
-        const posicionSemanalUsuario = response.posicionSemanal;
         //cojo la posicion general del usuario de la respuesta del backend
         const posicionGeneralUsuario = response.posicionGeneral;
 
@@ -154,7 +152,6 @@ export class Login {
           acertadasUsuario,
           falladasUsuario,
           nulasUsuario,
-          posicionSemanalUsuario,
           posicionGeneralUsuario,
         );
         //temporizo la redireccion
