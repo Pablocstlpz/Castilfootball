@@ -33,13 +33,22 @@ import { Authentication } from '../../../services/authentication';
   styleUrl: './login.css',
 })
 export class Login {
+  //defino el formulario de login
   public userForm!: FormGroup;
-  public hidePassword: boolean = true; // Variable para controlar la visibilidad de la contraseña
+  //defino la variable para mostrar o ocultar la contraseña
+  public hidePassword: boolean = true;
 
-  // Inyectamos el servicio Router para poder redirigir al usuario a la página de creación de un nuevo usuario cuando haga clic en el botón "Nuevo Usuario"
-  private router = inject(Router); // Inyectamos el servicio Router para poder redirigir al usuario a la página de creación de un nuevo usuario cuando haga clic en el botón "Nuevo Usuario"
-  private usuarioServicios = inject(UsuariosServices); // Inyectamos el servicio UsuariosServices para poder utilizar sus métodos y gestionar los usuarios desde este componente, como crear, actualizar o eliminar usuarios.
-  private authentication = inject(Authentication); // Inyectamos el servicio Authentication para poder utilizar sus métodos y gestionar la sesión del usuario desde este componente, como guardar, recuperar o cerrar la sesión.
+  //inyectamos el servicio Router para poder redirigir al usuario a la página
+  //de creación de un nuevo usuario cuando haga clic en el botón "Nuevo Usuario"
+  private router = inject(Router);
+  //Inyectamos el servicio UsuariosServices para poder utilizar sus métodos y
+  //gestionar los usuarios desde este componente, como crear, actualizar o
+  //eliminar usuarios.
+  private usuarioServicios = inject(UsuariosServices);
+  //Inyectamos el servicio Authentication para poder utilizar sus métodos y
+  //gestionar la sesión del usuario desde este componente, como guardar,
+  //recuperar o cerrar la sesión.
+  private authentication = inject(Authentication);
 
   //Formulario
   constructor(private fb: FormBuilder) {
@@ -59,15 +68,15 @@ export class Login {
     return this.userForm.get('password') as FormControl;
   }
 
+  //al cargar el componente
   ngOnInit(): void {
-    const usuarioLocal = this.authentication.obtenerUsuarioSesion();
-    if (usuarioLocal) {
-      this.router.navigate(['/logincorrecto']);
-    }
+    //llamo a la funcion de comprobarUsuarioLogueado
+    this.comprobarUsuarioLogueado();
   }
 
   //cuando se da click a registrar:
   onSubmit(): void {
+    //se redirecciona al componente de login espera
     this.router.navigate(['/loginespera']);
 
     //guardo el correo
@@ -75,11 +84,48 @@ export class Login {
     //guardo la contraseña
     const password = this.userForm.value.password;
 
+    //llamo a la función para buscar el usuario por correo y contraseña
+    this.buscarUsuarioCorreo(email, password);
+  }
+
+  //FUNCIONES DEL LOGIN
+
+  //funcion de comprobacion de usuario logueado
+  /**
+   * @function comprobarUsuarioLogueado
+   * @description Comprueba si existe un usuario en la sesión actual. Si hay un
+   * usuario autenticado en sessionStorage, redirige a la ruta de acceso correcto
+   * para evitar que vuelva a la pantalla de login.
+   *
+   * @returns {void} No devuelve ningún valor.
+   */
+  comprobarUsuarioLogueado() {
+    //recojo de la sesion el usuario
+    const usuarioLocal = this.authentication.obtenerUsuarioSesion();
+    //si hay usuario (no es null)
+    if (usuarioLocal) {
+      //redirijo a login correcto si hay usuario logueado
+      this.router.navigate(['/logincorrecto']);
+    }
+  }
+
+  //funcion de busqueda de usuario por correo y contraseña
+  /**
+   * @function buscarUsuarioCorreo
+   * @description Busca un usuario en el backend por su correo y contraseña.
+   * Si el usuario existe y las credenciales son correctas, guarda la información del
+   * usuario en sessionStorage y redirige a la página de inicio del operario.
+   * Si las credenciales son incorrectas o el usuario no existe,
+   * redirige a la página de login fallido.
+   *
+   * @param {string} email - El correo del usuario.
+   * @param {string} password - La contraseña del usuario.
+   * @returns {void} No devuelve ningún valor.
+   */
+  buscarUsuarioCorreo(email: string, password: string) {
     //hago la peticion al backend para obtener el usuario por correo y contraseña
     this.usuarioServicios.getUsuarioCorreo(email, password).subscribe({
       next: (response) => {
-        console.log(response);
-
         //cojo el nombre de usuario de la respuesta del backend
         const nombreUsuario = response.nombre;
         //cojo el id de usuario de la respuesta del backend
@@ -117,8 +163,9 @@ export class Login {
           this.router.navigate(['/dashboard']);
         }, 700); // Redirige después de 0,7 segundos
       },
+      //si hay un error
       error: (error) => {
-        //si hay un error, lo muestro por consola
+        //lo muestro por consola
         console.log(error);
         //temporizo la redireccion
         setTimeout(() => {
@@ -127,10 +174,5 @@ export class Login {
         }, 700); // Redirige después de 0,7 segundos
       },
     });
-  }
-
-  //resetea formulario
-  onReset(): void {
-    this.userForm.reset();
   }
 }
