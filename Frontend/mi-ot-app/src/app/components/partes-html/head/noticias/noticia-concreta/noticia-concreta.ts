@@ -19,16 +19,35 @@ export class NoticiaConcreta {
   //inyecto el servicio ActivatedRoute para obtener el ID de la URL
   private route = inject(ActivatedRoute);
 
-  //cogo el ID de la URL para mostrar la noticia
+  //guardo el ID de la URL para mostrar la noticia
   private id = this.route.snapshot.paramMap.get('id') || '';
 
+  //al iniciar el componente
   ngOnInit() {
-    //cuando el componente se inicializa, llamamos al servicio para obtener la noticia concreta y la almacenamos en el signal
-    this.noticiasServices.getNoticia(this.id).subscribe({
+    //llamo a la funcion para buscar una noticia en concreto y le paso el id
+    this.obtenerNoticiaConcreta(this.id);
+  }
+
+  //FUNCIONES DE NOTICIA CONCRETA
+
+  /**
+   * @function obtenerNoticiaConcreta
+   * @description Obtiene una noticia especifica desde NoticiasServices usando
+   * su identificador y actualiza el signal noticia con el resultado.
+   * @param {string} id Identificador de la noticia que se quiere consultar.
+   * @returns {void} No devuelve ningun valor.
+   */
+  //funcion para buscar una noticia en concreto por su id
+  obtenerNoticiaConcreta(id: string) {
+    //llamo al servicio para obtener la noticia por su ID
+    this.noticiasServices.getNoticia(id).subscribe({
       next: (data) => {
+        //guardo la noticia concreta en el signal
         this.noticia.set(data);
       },
+      //si hay error
       error: (error) => {
+        //muestro el error por consola
         console.error('Error al obtener la noticia concreta:', error);
       },
     });
