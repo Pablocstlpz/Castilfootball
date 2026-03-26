@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations; //importar para validaciones
 
 namespace Backend_CSharp.Models; // Esto indica que el archivo vive en la carpeta Models
 
+[BsonIgnoreExtraElements]
 public class Usuario
 {
     // --- IDENTIFICADOR ÚNICO ---
@@ -44,8 +45,6 @@ public class Usuario
     //posicion general
     public int PosicionGeneral { get; set; } = 0;
 
-    //posicion semanal
-    public int PosicionSemanal { get; set; } = 0;
 
     // --- DATOS QUE SE SUELEN AÑADIR EN PROYECTOS REALES (Comentados) ---
 
