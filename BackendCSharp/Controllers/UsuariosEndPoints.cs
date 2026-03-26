@@ -36,6 +36,29 @@ public class UsuariosController : ControllerBase
 
     }
 
+    //LISTAR TODOS ORDENADOS POR PUNTOS (RANKING)
+    // GET: /api/usuarios/ranking
+    [HttpGet("ranking")]
+    public async Task<ActionResult> GetRanking()
+    {
+        // Buscamos, ordenamos, limitamos a 50 y PROYECTAMOS solo lo que nos interesa
+        var top100 = await _usuarios.Find(_ => true)
+            .SortByDescending(u => u.Puntos)
+            .ThenByDescending(u => u.Acertadas)
+            .Limit(100)
+            .Project(u => new
+            {
+                Id = u.Id,
+                Nombre = u.Nombre,
+                Puntos = u.Puntos,
+                Acertadas = u.Acertadas,
+                Porras = u.Porras,
+            })
+            .ToListAsync();
+
+        return Ok(top100);
+    }
+
     // 2. OBTENER UNO POR ID
     //la ruta para acceder sera /api/usuarios/{id}
     [HttpGet("{id}")]
@@ -56,30 +79,44 @@ public class UsuariosController : ControllerBase
     [HttpPost("login")]
     public async Task<ActionResult<Usuario>> Login([FromBody] LoginRequest request)
     {
-        //valido que email y password no vengan vacios
+        // valido que email y password no vengan vacios
         if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
         {
-            //si estan vacios devuelven error
+            // si estan vacios devuelven error
             return BadRequest(new { error = "Email y contraseña son obligatorios." });
         }
 
-        //busco al usuario
+        // busco al usuario
         var usuario = await _usuarios.Find(
-            //si tiene el mismo email y password que el formulario, lo guardo, sino guardo null
+            // si tiene el mismo email y password que el formulario, lo guardo, sino guardo null
             u => u.Email == request.Email && u.Password == request.Password
-            //especifico que es el primero que se encuentre, solamente hay uno
-            //ya que el email es unico, pero es para que no siga buscando
+        // especifico que es el primero que se encuentre, solamente hay uno
+        // ya que el email es unico, pero es para que no siga buscando
         ).FirstOrDefaultAsync();
 
-        //si el usuario es null
+        // si el usuario es null
         if (usuario == null)
         {
-            //devuelvo que es incorrecto el login
+            // devuelvo que es incorrecto el login
             return Unauthorized(new { error = "Email o contraseña incorrectas." });
         }
 
-        //si existe, devuelvo el nombre del usuario
-        return Ok(new {
+        // --- MAGIA DEL RANKING: CALCULAMOS SU POSICIÓN EN TIEMPO REAL ---
+        // Contamos cuánta gente está estrictamente por encima de él en la tabla.
+        // Condición 1: Que tengan más puntos.
+        // Condición 2: Que tengan los mismos puntos, pero MÁS porras acertadas (desempate).
+        long usuariosPorEncima = await _usuarios.CountDocumentsAsync(u =>
+            u.Puntos > usuario.Puntos ||
+            (u.Puntos == usuario.Puntos && u.Acertadas > usuario.Acertadas)
+        );
+
+        // Si hay 15 personas mejores que él, él es el número 16.
+        int posicionCalculada = (int)usuariosPorEncima + 1;
+
+
+        // si existe, devuelvo los datos del usuario
+        return Ok(new
+        {
             id = usuario.Id,
             nombre = usuario.Nombre,
             puntos = usuario.Puntos,
@@ -87,14 +124,13 @@ public class UsuariosController : ControllerBase
             acertadas = usuario.Acertadas,
             falladas = usuario.Falladas,
             nulas = usuario.Nulas,
-            posicionSemanal = usuario.PosicionSemanal,
-            posicionGeneral = usuario.PosicionGeneral
+            posicionGeneral = posicionCalculada // <-- ¡Aquí inyectamos la posición calculada!
         });
     }
-
-    // 3. CREAR USUARIO (Registro)
-    //la ruta para acceder sera /api/usuarios con metodo POST y se envia por body
-    [HttpPost]
+    
+        // 3. CREAR USUARIO (Registro)
+        //la ruta para acceder sera /api/usuarios con metodo POST y se envia por body
+        [HttpPost]
     public async Task<IActionResult> Post(Usuario nuevoUsuario)
     {
         //valido que cumpla las validaciones del modelo Usuario
