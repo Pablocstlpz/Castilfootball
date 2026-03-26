@@ -14,10 +14,10 @@ import { Noticia } from '../../../../interfaces/noticia';
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
-  // Inyectamos el servicio de autenticación para poder acceder a los datos del usuario logueado y mostrar su nombre y puntuación en el dashboard
+  //inyecto el servicio de autenticación para poder acceder a los datos del usuario logueado y mostrar su nombre y puntuación en el dashboard
   private authService = inject(Authentication);
 
-  // Inyectamos el servicio Router para poder redirigir al usuario a la página de login si no hay un usuario logueado
+  //inyecto el servicio Router
   private router = inject(Router);
 
   //creo usuario signal
@@ -50,31 +50,65 @@ export class Dashboard {
       this.router.navigate(['/login']);
     }
 
-    //llamo al método getLiga para obtener la clasificación de la liga y mostrarla en el componente
+    //llamo a la funcion de obtener la clasificacion
+    this.obtenerEquiposLiga();
+
+    //llamo a la funcion de obtener las noticias
+    this.obtenerNoticias();
+  }
+
+  //FUNCIONES DEL DASHBOARD
+
+  /**
+   * @function obtenerEquiposLiga
+   * @description Obtiene la clasificacion de la liga desde ClasificacionServices,
+   * selecciona los primeros 5 equipos y actualiza el signal clasificacion para
+   * mostrarlos en el dashboard. Si ocurre un error, lo registra en consola.
+   * @returns {void} No devuelve ningun valor.
+   */
+  //funcion para obtener los primeros 5 equipos de la clasificacion
+  obtenerEquiposLiga() {
+    //llamo al servcio y uso el metodo de obtener  la clasificacion
     this.serviciosClasificacion.getLiga().subscribe({
       next: (data) => {
         //guardo en data solo los primeros 5 equipos de la clasificacion para mostrar los en el dashboard
         data = data.slice(0, 5);
 
+        //inserto en el signal de la clasificacion los datos obtenidos
         this.clasificacion.set(data);
-
-        console.log(this.clasificacion());
       },
+      //si hay un error
       error: (error) => {
+        //lo muestro por consola
         console.error('Error al obtener la clasificación de la liga:', error);
       },
     });
+  }
 
+  /**
+   * @function obtenerNoticias
+   * @description Obtiene las noticias desde NoticiasServices, selecciona las
+   * 2 mas recientes y actualiza el signal noticias para mostrarlas en el
+   * dashboard. Si ocurre un error, lo registra en consola.
+   * @returns {void} No devuelve ningun valor.
+   */
+  //funcion que obtiene 2 noticias para mostrarlas en el dashboard
+  obtenerNoticias() {
     //cuando el componente se inicializa, llamamos al servicio para obtener las noticias y las almacenamos en el signal
     this.noticiasServices.getNoticias().subscribe({
       next: (data) => {
+        //guardamos solo las 2 primeras noticias para mostrarlas en el dashboard
+        data = data.slice(0, 2);
+        //ordenamos las noticias por fecha de publicación
         data.sort(
           (a, b) => new Date(b.fechaPublicacion).getTime() - new Date(a.fechaPublicacion).getTime(),
         );
-        data = data.slice(0, 2);
+        //las inserto en el signal
         this.noticias.set(data);
       },
+      //si hay un error
       error: (error) => {
+        //lo muestro por consola
         console.error('Error al obtener las noticias:', error);
       },
     });
