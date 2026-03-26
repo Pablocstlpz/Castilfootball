@@ -10,5 +10,4 @@ export interface Usuario {
   falladas: number;
   nulas: number;
   posicionGeneral: number;
-  posicionSemanal: number;
 }
