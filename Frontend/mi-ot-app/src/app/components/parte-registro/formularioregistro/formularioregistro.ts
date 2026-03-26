@@ -101,7 +101,6 @@ export class Registro {
       falladas: 0, //inicializamos las porras falladas a 0 para un nuevo usuario
       nulas: 0, //inicializamos las porras nulas a 0 para un nuevo usuario
       posicionGeneral: 0, //inicializamos la posición general a 0 para un nuevo usuario
-      posicionSemanal: 0, //inicializamos la posición semanal a 0 para un nuevo usuario
     };
 
     //llamo a la función para crear el usuario
