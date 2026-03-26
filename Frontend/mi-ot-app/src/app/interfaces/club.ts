@@ -1,3 +1,4 @@
+//INTERFAZ PARA LOS DATOS DE UN CLUB
 export interface Club {
   id: number;
   name: string;
@@ -11,6 +12,7 @@ export interface Club {
   venue: string;
   lastUpdated: string;
 
+  //apartado area que contiene datos
   area: {
     id: number;
     name: string;
@@ -18,14 +20,17 @@ export interface Club {
     flag: string;
   };
 
+  //apartado de competiciones activas, que es un array de objetos
+  //con datos de cada competicion
   runningCompetitions: {
     id: number;
     name: string;
     code: string;
     type: string;
     emblem: string;
-  }[]; // Fíjate en los corchetes [] al final, indican que es un array (una lista)
+  }[];
 
+  //apartado de entrenador, que es un objeto con datos del entrenador del club
   coach: {
     id: number;
     firstName: string;

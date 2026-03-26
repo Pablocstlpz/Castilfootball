@@ -1,3 +1,4 @@
+//INTERFAZ PARA LOS DATOS DE UN EQUIPO EN LA CLASIFICACION
 export interface Equipo {
   position: number;
   playedGames: number;
@@ -8,6 +9,8 @@ export interface Equipo {
   goalsFor: number;
   goalsAgainst: number;
   goalDifference: number;
+
+  //apartado de team que contiene datos del equipo
   team: {
     id: number;
     name: string;

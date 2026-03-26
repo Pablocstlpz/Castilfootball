@@ -1,3 +1,4 @@
+//INTERFAZ PARA LOS DATOS DE UN USUARIO
 export interface Usuario {
   id: string;
   nombre: string;
@@ -10,5 +11,4 @@ export interface Usuario {
   nulas: number;
   posicionGeneral: number;
   posicionSemanal: number;
-  // rol: string;
 }
