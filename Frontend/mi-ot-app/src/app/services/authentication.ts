@@ -13,7 +13,6 @@ export class Authentication {
     acertadas: number,
     falladas: number,
     nulas: number,
-    posicionSemanal: number,
     posicionGeneral: number,
   ): void {
     //hacemos stringfy del objeto usario que pasemos para guardarlo en la sesionStorage
@@ -25,7 +24,6 @@ export class Authentication {
       acertadas,
       falladas,
       nulas,
-      posicionSemanal,
       posicionGeneral,
     });
     sessionStorage.setItem('usuario_castilfootball', datosSesion);
@@ -40,7 +38,6 @@ export class Authentication {
     acertadas: number;
     falladas: number;
     nulas: number;
-    posicionSemanal: number;
     posicionGeneral: number;
   } | null {
     //obtenemos el usuario de la sesionStorage
