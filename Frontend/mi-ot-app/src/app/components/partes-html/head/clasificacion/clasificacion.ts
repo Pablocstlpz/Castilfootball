@@ -18,7 +18,10 @@ export class Clasificacion {
   clasificacion = signal<Equipo[]>([]);
 
   //al cargar el documento
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    //llamo a la función para obtener la clasificación de la liga
+    this.obtenerEquiposClasificacion();
+  }
 
   //FUNCIONES DE CLASIFICACION
 
