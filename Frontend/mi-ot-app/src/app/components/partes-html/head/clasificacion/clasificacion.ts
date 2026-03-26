@@ -14,16 +14,33 @@ export class Clasificacion {
   //inyecto los servicios necesarios para obtener la clasificación de la liga
   serviciosClasificacion = inject(ClasificacionServices);
 
+  //creo signal de array de equipos para almacenarlos
   clasificacion = signal<Equipo[]>([]);
 
-  ngOnInit(): void {
+  //al cargar el documento
+  ngOnInit(): void {}
+
+  //FUNCIONES DE CLASIFICACION
+
+  /**
+   * @function obtenerEquiposClasificacion
+   * @description Obtiene la clasificacion completa de la liga desde
+   * ClasificacionServices y actualiza el signal clasificacion para mostrarla
+   * en el componente.
+   * @returns {void} No devuelve ningun valor.
+   */
+  //funcion para obtener la clasificación de la liga
+  obtenerEquiposClasificacion() {
     //llamo al método getLiga para obtener la clasificación de la liga y mostrarla en el componente
     this.serviciosClasificacion.getLiga().subscribe({
       next: (data) => {
+        //guardo la clasificación de la liga en el signal,
+        //viene ordenada ya por puntos
         this.clasificacion.set(data);
-        console.log(this.clasificacion());
       },
+      //si hay error
       error: (error) => {
+        //muestro el error por consola
         console.error('Error al obtener la clasificación de la liga:', error);
       },
     });

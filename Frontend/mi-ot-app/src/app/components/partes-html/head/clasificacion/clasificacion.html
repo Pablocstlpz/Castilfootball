@@ -1,12 +1,20 @@
+<!-- DIV GENERAL -->
 <div class="container mt-5 mb-5 text-white">
+  <!-- DIV SUPERIOR -->
   <div class="d-flex justify-content-between align-items-end mb-4">
+    <!-- TITULO -->
     <h2 class="fw-bold fst-italic text-decoration-underline mb-0">Clasificación LaLiga</h2>
+    <!-- BADGE EN VIVO -->
     <span class="badge btn-laliga rounded-5">En vivo</span>
   </div>
 
+  <!-- DIV TABLA -->
   <div class="table-responsive shadow-sm rounded-top">
+    <!-- TABLA DE CLASIFICACIÓN -->
     <table class="table table-dark table-borderless table-hover align-middle text-center mb-0">
+      <!-- CABECERA TABLA -->
       <thead>
+        <!-- TR -->
         <tr class="text-uppercase opacity-75">
           <th class="py-3">Pos</th>
           <th class="py-3 text-start">Equipo</th>
@@ -21,8 +29,11 @@
         </tr>
       </thead>
 
+      <!-- CUERPO TABLA -->
       <tbody>
+        <!-- FOR PARA RECORRER LOS EQUIPOS OBENIDOS EN EL TS -->
         @for (equipo of clasificacion(); track equipo.team.id) {
+          <!-- TR CON NGCLASS PARA DETERMINAR LOS COLORES Y CON REDIRECCION A DATOS DE UN EQUIPO CONCRETO -->
           <tr
             [ngClass]="{
               'table-primary': equipo.position <= 4,
@@ -33,10 +44,14 @@
             [routerLink]="['/clasificacion', equipo.team.id]"
             style="cursor: pointer"
           >
+            <!-- TD POSICION -->
             <td class="fw-bold">{{ equipo.position }}</td>
 
+            <!-- TD ESCUDO Y NOMBRE DEL EQUIPO -->
             <td class="text-start">
+              <!-- ESTRUCTURA TD -->
               <div class="d-flex align-items-center gap-2">
+                <!-- ESCUDO DEL EQUIPO -->
                 <img
                   [src]="equipo.team.crest"
                   [alt]="equipo.team.name"
@@ -44,10 +59,12 @@
                   height="25"
                   class="object-fit-contain"
                 />
+                <!-- NOMBRE DEL EQUIPO -->
                 <span class="fw-semibold">{{ equipo.team.name }}</span>
               </div>
             </td>
 
+            <!-- DATOS DE LA TEMPORADA -->
             <td class="fw-bold">{{ equipo.playedGames }}</td>
             <td>{{ equipo.won }}</td>
             <td>{{ equipo.draw }}</td>
@@ -55,6 +72,7 @@
             <td>{{ equipo.goalsFor }}</td>
             <td>{{ equipo.goalsAgainst }}</td>
 
+            <!-- TD DIFERENCIA DE GOLES Y COLORES SEGUN POSITIVO O NEGATIVO -->
             <td
               class="fw-bold"
               [ngClass]="{
@@ -65,9 +83,12 @@
               {{ equipo.goalDifference > 0 ? '+' + equipo.goalDifference : equipo.goalDifference }}
             </td>
 
+            <!-- TD PUNTOS -->
             <td class="fw-bold fs-5">{{ equipo.points }}</td>
           </tr>
+          <!-- SI ESTA VACIO -->
         } @empty {
+          <!-- MOSTRAR MENSAJE CARGANDO CLASIFICACION -->
           <tr>
             <td colspan="10" class="py-5 text-center">
               <div class="spinner-border text-danger mb-2" role="status"></div>
