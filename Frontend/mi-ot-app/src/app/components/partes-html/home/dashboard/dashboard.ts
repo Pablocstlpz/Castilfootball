@@ -26,7 +26,6 @@ export class Dashboard {
     nombre: string;
     puntos: number;
     posicionGeneral: number;
-    posicionSemanal: number;
   } | null>(null);
 
   //creo signal de la clasificacion de la liga para mostrarla en el dashboard
@@ -97,12 +96,14 @@ export class Dashboard {
     //cuando el componente se inicializa, llamamos al servicio para obtener las noticias y las almacenamos en el signal
     this.noticiasServices.getNoticias().subscribe({
       next: (data) => {
-        //guardamos solo las 2 primeras noticias para mostrarlas en el dashboard
-        data = data.slice(0, 2);
         //ordenamos las noticias por fecha de publicación
         data.sort(
           (a, b) => new Date(b.fechaPublicacion).getTime() - new Date(a.fechaPublicacion).getTime(),
         );
+
+        //guardamos solo las 2 primeras noticias para mostrarlas en el dashboard
+        data = data.slice(0, 2);
+
         //las inserto en el signal
         this.noticias.set(data);
       },
