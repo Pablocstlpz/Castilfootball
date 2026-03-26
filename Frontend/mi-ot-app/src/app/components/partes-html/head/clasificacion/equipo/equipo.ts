@@ -24,8 +24,16 @@ export class Equipo {
 
   //al cargar
   ngOnInit(): void {
+    //llamo a la funcion para obtener los datos del equipo y le paso el ID de la URL
+    this.obtenerDatosEquipo(this.id);
+  }
+
+  //FUNCIONES DE EQUIPO
+
+  //funcion que llama al metodo para obetener los datos del equipo del ID que se le pasa
+  obtenerDatosEquipo(id: string) {
     //llamo al método getClub para obtener los datos del club y mostrarlos en el componente
-    this.serviciosClasificacion.getClub(this.id).subscribe({
+    this.serviciosClasificacion.getClub(id).subscribe({
       next: (data) => {
         //guardo en el signal la noticia recibida
         this.club.set(data);
