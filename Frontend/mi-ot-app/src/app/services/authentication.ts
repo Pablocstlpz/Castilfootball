@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class Authentication {
-  //guardar usuario en la sesionStorage
+  //GUARDAR USUARIO EN SESION
   guardarUsuarioSesion(
     nombre: string,
     id: string,
