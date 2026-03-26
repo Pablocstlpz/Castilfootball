@@ -3,7 +3,7 @@
   <!-- FILA -->
   <div class="row align-items-end mb-5 g-4">
     <!-- BIENVENIDA -->
-    <div class="col-xl-5 text-white">
+    <div class="col-lg-5 text-white text-center text-lg-start">
       <!-- TÍTULO BIENVENIDA -->
       <h1 class="display-5 fw-bold mb-2">¡Hola, {{ usuario()!.nombre | titlecase }}!</h1>
       <!-- DESCRIPCION BIENVENIDA -->
@@ -11,43 +11,31 @@
     </div>
 
     <!-- ESTADISTICAS DE USUARIO -->
-    <div class="col-xl-7">
+    <div class="col-lg-7 d-flex justify-content-center justify-content-lg-end">
       <!-- ESTRUCTURA FILA -->
-      <div class="row g-3">
+      <div class="row g-3 w-100" style="max-width: 55.5%">
         <!-- TARJETA 1 -->
-        <div class="col-sm-4">
+        <div class="col-sm-6">
           <!-- CONTENIDO -->
           <div
-            class="card bg-dark text-white border-0 border-bottom border-danger border-4 p-4 h-100 shadow-sm"
+            class="card bg-dark text-white border-0 border-bottom border-danger border-4 p-3 h-100 shadow-sm"
           >
             <!-- PUNTOS TOTALES DEL USUARIO -->
             <p class="small text-uppercase fw-bold opacity-75 mb-1">Puntos Totales</p>
             <!-- VALOR -->
-            <p class="fs-3 fw-bold mb-0">{{ usuario()!.puntos }}</p>
+            <p class="fs-4 fw-bold mb-0">{{ usuario()!.puntos }}</p>
           </div>
         </div>
         <!-- TARJETA 2 -->
-        <div class="col-sm-4">
+        <div class="col-sm-6">
           <!-- CONTENIDO -->
           <div
-            class="card bg-dark text-white border-0 border-bottom border-light border-4 p-4 h-100 shadow-sm"
+            class="card bg-dark text-white border-0 border-bottom border-light border-4 p-3 h-100 shadow-sm"
           >
             <!-- RANKING GENERAL -->
-            <p class="small text-uppercase fw-bold opacity-75 mb-1">Ranking General</p>
+            <p class="small text-uppercase fw-bold opacity-75 mb-1">Ranking</p>
             <!-- VALOR -->
-            <p class="fs-3 fw-bold mb-0">#{{ usuario()!.posicionGeneral }}</p>
-          </div>
-        </div>
-        <!-- TARJETA 3 -->
-        <div class="col-sm-4">
-          <!-- CONTENIDO -->
-          <div
-            class="card bg-dark text-white border-0 border-bottom border-primary border-4 p-4 h-100 shadow-sm"
-          >
-            <!-- RANKING SEMANAL -->
-            <p class="small text-uppercase fw-bold opacity-75 mb-1">Ranking Semanal</p>
-            <!-- VALOR -->
-            <p class="fs-3 fw-bold mb-0">#{{ usuario()!.posicionSemanal }}</p>
+            <p class="fs-4 fw-bold mb-0">#{{ usuario()!.posicionGeneral }}</p>
           </div>
         </div>
       </div>
