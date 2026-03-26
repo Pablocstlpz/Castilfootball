@@ -23,3 +23,11 @@
 -Echar vistazo general a todo
 
 -Ordenar los TS, hacer funciones y llamarlas en ngOnInit para que este mas limpio
+
+-Añadir ventana modal en la clasificación para cada usuario
+
+-Añadir en el perfil la precisión 
+
+-Analizar lo de las fotos
+
+-Apartado jornada con los partidos de la siguiente jornada
