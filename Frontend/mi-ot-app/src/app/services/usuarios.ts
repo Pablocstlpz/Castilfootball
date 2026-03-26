@@ -33,6 +33,15 @@ export class UsuariosServices {
     );
   }
 
+  //OBTENER USUARIO RANKING
+  getUsuariosRanking(): Observable<Usuario[]> {
+    // El método getUsuariosRanking devuelve un Observable que emitirá un array de objetos Usuario. Este método se encarga de realizar una petición GET al endpoint correspondiente para obtener la lista de usuarios.
+    return this.http.get<Usuario[]>(`${this.URL}/usuarios/ranking`).pipe(
+      map((response) => response), // Aseguramos que la respuesta se trate como un array de Usuario
+      catchError(this.handleError),
+    );
+  }
+
   //OBTENER USUARIO POR ID
   getUsuario(id: string): Observable<Usuario> {
     return this.http.get<Usuario>(`${this.URL}/usuarios/${id}`).pipe(
