@@ -102,6 +102,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'ranking',
+    loadComponent: () =>
+      import('./components/ranking-general-jugadores/ranking-general-jugadores').then(
+        (m) => m.RankingGeneralJugadores,
+      ),
+  },
+  {
     path: '**',
     loadComponent: () =>
       import('./components/nopermitir/noencontrado/pagina404/pagina404').then((m) => m.Pagina404),
