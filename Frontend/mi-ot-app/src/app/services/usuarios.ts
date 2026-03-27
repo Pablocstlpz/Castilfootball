@@ -88,6 +88,20 @@ export class UsuariosServices {
       .pipe(catchError(this.handleError));
   }
 
+  //SUBIR FOTO USUARIO
+  uploadAvatar(id: string, archivo: File): Observable<{ url: string }> {
+    // Creo un objeto FormData, que es el formato estándar HTML para enviar archivos por internet
+    const formData = new FormData();
+
+    // Añado el archivo al FormData. El nombre 'archivo' DEBE coincidir con el parámetro (IFormFile archivo) de tu controlador C#
+    formData.append('archivo', archivo);
+
+    // Hago el POST. IMPORTANTE: NO le paso this.httpOptions porque Angular necesita calcular automáticamente el Content-Type para archivos (multipart/form-data)
+    return this.http
+      .post<{ url: string }>(`${this.URL}/usuarios/${id}/avatar`, formData)
+      .pipe(catchError(this.handleError));
+  }
+
   //MANEJO DE ERRORES
   private handleError(error: HttpErrorResponse) {
     //muestro el error por consola
