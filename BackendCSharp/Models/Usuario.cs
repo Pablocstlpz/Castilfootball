@@ -12,8 +12,10 @@ public class Usuario
     [BsonRepresentation(BsonType.ObjectId)] // Convierte el código raro de Mongo en un string de C#
     public string? Id { get; set; }
 
-
     // --- DATOS BÁSICOS (Lo que ya tenemos) ---
+    //imagen perfil
+    public string? ImagenPerfil { get; set; }
+
     //verificacion nombre
     [Required(ErrorMessage = "El nombre es obligatorio")]
     public string Nombre { get; set; } = null!;
