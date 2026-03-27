@@ -4,6 +4,8 @@ using Backend_CSharp.Data;
 using Backend_CSharp.Models;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity.Data;
+using CloudinaryDotNet;
+using CloudinaryDotNet.Actions;
 
 namespace Backend_CSharp.Controllers;
 
@@ -53,6 +55,7 @@ public class UsuariosController : ControllerBase
                 Puntos = u.Puntos,
                 Acertadas = u.Acertadas,
                 Porras = u.Porras,
+                ImagenPerfil = u.ImagenPerfil,
             })
             .ToListAsync();
 
@@ -124,6 +127,7 @@ public class UsuariosController : ControllerBase
             acertadas = usuario.Acertadas,
             falladas = usuario.Falladas,
             nulas = usuario.Nulas,
+            imagenPerfil = usuario.ImagenPerfil,
             posicionGeneral = posicionCalculada // <-- ¡Aquí inyectamos la posición calculada!
         });
     }
@@ -221,5 +225,51 @@ public class UsuariosController : ControllerBase
 
         //si se borro, devuelvo un mensaje de que se elimino correctamente
         return Ok(new { message = "Usuario eliminado correctamente" });
+    }
+
+    //6. Subir imagen de perfil (Endpoint adicional)
+    [HttpPost("{id}/avatar")]
+    public async Task<IActionResult> SubirAvatar(string id, IFormFile archivo)
+    {
+        // 1. Verificamos que venga un archivo
+        if (archivo == null || archivo.Length == 0)
+        {
+            return BadRequest(new { error = "No se ha enviado ninguna imagen." });
+        }
+
+        // 2. Configuramos Cloudinary con tus claves (¡Sustituye por las tuyas!)
+        // Nota: En un entorno profesional, esto se lee del appsettings.json
+        Account cuenta = new Account(
+            "dypzwjovm",
+            "942295872741331",
+            "mcZPeQD2DVXUejgEzPYg-JUYsUQ"
+        );
+        Cloudinary cloudinary = new Cloudinary(cuenta);
+
+        // 3. Preparamos el archivo para subirlo
+        var uploadParams = new ImageUploadParams()
+        {
+            File = new FileDescription(archivo.FileName, archivo.OpenReadStream()),
+            // Opcional: Le decimos a Cloudinary que recorte la foto en un cuadrado perfecto centrado en la cara
+            Transformation = new Transformation().Width(500).Height(500).Crop("fill").Gravity("face")
+        };
+
+        // 4. Subimos la foto a Cloudinary
+        var uploadResult = await cloudinary.UploadAsync(uploadParams);
+
+        // 5. Verificamos si hubo error al subir
+        if (uploadResult.Error != null)
+        {
+            return BadRequest(new { error = uploadResult.Error.Message });
+        }
+
+        // 6. Guardamos la URL segura que nos devuelve Cloudinary en nuestro MongoDB
+        string urlImagen = uploadResult.SecureUrl.ToString();
+
+        var updateDefinition = Builders<Usuario>.Update.Set(u => u.ImagenPerfil, urlImagen);
+        await _usuarios.UpdateOneAsync(u => u.Id == id, updateDefinition);
+
+        // 7. Devolvemos la URL al frontend
+        return Ok(new { url = urlImagen });
     }
 }
