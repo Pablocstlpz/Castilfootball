@@ -7,7 +7,17 @@
             class="d-inline-flex align-items-center justify-content-center bg-secondary bg-opacity-25 rounded-circle mb-3 mx-auto"
             style="width: 60px; height: 60px"
           >
-            <i class="bi bi-award-fill text-secondary fs-2"></i>
+            <!-- IF PARA MOSTRAR FOTO O NO -->
+            @if (ranking()[1].imagenPerfil) {
+              <img
+                [src]="ranking()[1].imagenPerfil"
+                alt="Foto de perfil"
+                class="rounded-circle"
+                style="width: 60px; height: 60px; object-fit: cover"
+              />
+            } @else {
+              <i class="bi bi-award-fill text-secondary fs-2"></i>
+            }
           </div>
           <p class="small text-white-50 fw-bold text-uppercase mb-1" style="letter-spacing: 2px">
             Puesto #2
@@ -18,7 +28,7 @@
               >{{ ranking()[1].puntos }} <small class="fs-6 text-white-50">pts</small></span
             >
             <p class="small text-white-50 text-uppercase mb-0 mt-2">
-              {{ ranking()[1].acertadas }} Aciertos Totales
+              {{ ranking()[1].acertadas }} Aciertos
             </p>
           </div>
         </div>
@@ -36,7 +46,17 @@
             class="d-inline-flex align-items-center justify-content-center bg-danger rounded-circle mb-3 mx-auto shadow"
             style="width: 80px; height: 80px"
           >
-            <i class="bi bi-trophy-fill text-white fs-1"></i>
+            <!-- IF PARA MOSTRAR FOTO O ICONO -->
+            @if (ranking()[0].imagenPerfil) {
+              <img
+                [src]="ranking()[0].imagenPerfil"
+                alt="Foto de perfil"
+                class="rounded-circle"
+                style="width: 80px; height: 80px; object-fit: cover"
+              />
+            } @else {
+              <i class="bi bi-trophy-fill text-white fs-1"></i>
+            }
           </div>
           <p class="small text-danger fw-bold text-uppercase mb-1" style="letter-spacing: 2px">
             Campeón Actual
@@ -47,7 +67,7 @@
               >{{ ranking()[0].puntos }} <small class="fs-5 text-white-50">pts</small></span
             >
             <p class="small text-white-50 text-uppercase fw-bold mb-0 mt-2">
-              {{ ranking()[0].acertadas }} Aciertos Totales
+              {{ ranking()[0].acertadas }} Aciertos
             </p>
           </div>
         </div>
@@ -61,7 +81,17 @@
             class="d-inline-flex align-items-center justify-content-center bg-secondary bg-opacity-25 rounded-circle mb-3 mx-auto"
             style="width: 60px; height: 60px"
           >
-            <i class="bi bi-award-fill text-warning fs-2" style="filter: brightness(0.85)"></i>
+            <!-- IF PARA MOSTRAR FOTO O ICONO -->
+            @if (ranking()[2].imagenPerfil) {
+              <img
+                [src]="ranking()[2].imagenPerfil"
+                alt="Foto de perfil"
+                class="rounded-circle"
+                style="width: 60px; height: 60px; object-fit: cover"
+              />
+            } @else {
+              <i class="bi bi-award-fill text-warning fs-2" style="filter: brightness(0.85)"></i>
+            }
           </div>
           <p class="small text-white-50 fw-bold text-uppercase mb-1" style="letter-spacing: 2px">
             Puesto #3
@@ -72,7 +102,7 @@
               >{{ ranking()[2].puntos }} <small class="fs-6 text-white-50">pts</small></span
             >
             <p class="small text-white-50 text-uppercase mb-0 mt-2">
-              {{ ranking()[2].acertadas }} Aciertos Totales
+              {{ ranking()[2].acertadas }} Aciertos
             </p>
           </div>
         </div>
@@ -96,18 +126,33 @@
 
       <ul class="list-group list-group-flush">
         @for (jugador of ranking().slice(3); track jugador.id; let i = $index) {
+          <!-- PONER COLOR QUE SE VEA BIEN -->
           <li
-            class="list-group-item bg-dark text-white border-secondary py-3 d-flex align-items-center"
+            class="list-group-item text-white border-secondary py-3 d-flex align-items-center"
+            [ngClass]="{
+              'bg-dark': jugador.id != idLogueado(),
+              'bg-warning': jugador.id == idLogueado(),
+            }"
           >
             <div class="row w-100 align-items-center m-0">
               <div class="col-3 col-md-2 text-center fw-bold text-white-50 fs-5">#{{ i + 4 }}</div>
               <div class="col-5 col-md-6 d-flex align-items-center gap-2 gap-md-3">
-                <div
-                  class="bg-black bg-opacity-25 rounded-circle d-none d-md-flex align-items-center justify-content-center text-white-50 flex-shrink-0"
-                  style="width: 40px; height: 40px"
-                >
-                  <i class="bi bi-person-fill"></i>
-                </div>
+                <!-- IF PARA SI TIENE FOTO O NO -->
+                @if (jugador!.imagenPerfil) {
+                  <img
+                    [src]="jugador.imagenPerfil"
+                    alt="Foto de perfil"
+                    class="rounded-circle d-none d-md-block"
+                    style="width: 40px; height: 40px; object-fit: cover"
+                  />
+                } @else {
+                  <div
+                    class="bg-black bg-opacity-25 rounded-circle d-none d-md-flex align-items-center justify-content-center text-white-50 flex-shrink-0"
+                    style="width: 40px; height: 40px"
+                  >
+                    <i class="bi bi-person-fill"></i>
+                  </div>
+                }
                 <span class="fw-bold text-truncate">{{ jugador.nombre | titlecase }}</span>
               </div>
               <div class="col-2 text-center text-white-50 fw-semibold">
