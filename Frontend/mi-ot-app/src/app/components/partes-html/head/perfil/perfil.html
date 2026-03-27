@@ -1,173 +1,222 @@
-<!-- FALTA REVISAR CODIGO, DARLE FUNCIONALIDAD Y COMENTAR -->
 <div class="container py-5 mt-4">
-  <div class="mb-5">
-    <h1 class="display-6 fw-bold text-white mb-2">Mi Perfil</h1>
-    <p class="text-secondary-custom">
-      Gestiona tu información personal y preferencias de la grada.
-    </p>
-  </div>
-
-  <div class="row g-5">
-    <div class="col-lg-4">
-      <div
-        class="card card-live p-4 rounded-4 border-0 shadow-sm text-center sticky-top"
-        style="top: 100px"
-      >
-        <div class="position-relative d-inline-block mx-auto mb-3">
-          <div
-            class="bg-dark rounded-circle border border-secondary border-3 d-flex align-items-center justify-content-center overflow-hidden"
-            style="width: 120px; height: 120px"
-          >
-            <i class="bi bi-person-fill text-secondary-custom" style="font-size: 4rem"></i>
-          </div>
-          <button
-            class="btn btn-laliga rounded-circle position-absolute bottom-0 end-0 p-2 d-flex align-items-center justify-content-center"
-            style="width: 35px; height: 35px"
-          >
-            <i class="bi bi-camera-fill fs-6"></i>
-          </button>
-        </div>
-
-        <h2 class="h5 fw-bold text-white mb-1">Pablo Castillo</h2>
-        <p class="text-secondary-custom small mb-4">pablo@ejemplo.com</p>
-
-        <div class="row g-2 mb-4">
-          <div class="col-6">
-            <div class="bg-dark p-3 rounded-3 border border-secondary border-opacity-25">
-              <p class="small text-muted text-uppercase mb-1" style="font-size: 0.65rem">Puntos</p>
-              <p class="text-white fw-bold mb-0">1,240</p>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="bg-dark p-3 rounded-3 border border-secondary border-opacity-25">
-              <p class="small text-muted text-uppercase mb-1" style="font-size: 0.65rem">Porras</p>
-              <p class="text-white fw-bold mb-0">38</p>
-            </div>
-          </div>
-        </div>
-
-        <hr class="border-secondary opacity-25" />
-
-        <div class="d-flex align-items-center justify-content-between mt-3">
-          <span class="text-muted small">Miembro desde</span>
-          <span class="text-white small fw-bold">Septiembre 2025</span>
-        </div>
-      </div>
+  @if (usuario()) {
+    <div class="mb-5 text-center text-lg-start">
+      <h1 class="display-6 fw-bold fst-italic text-white mb-2 text-uppercase">Mi Perfil</h1>
+      <p class="text-white-50 fs-5">
+        Gestiona tu información personal y configuración de la grada.
+      </p>
     </div>
 
-    <div class="col-lg-8">
-      <div class="card card-live p-4 p-md-5 rounded-4 border-0 shadow-sm mb-4">
-        <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">
-          Información Personal
-        </h3>
-
-        <form action="#" method="POST">
-          <div class="row g-4">
-            <div class="col-md-6">
-              <label class="form-label small text-secondary-custom">Nombre Completo</label>
-              <input type="text" class="form-control form-control-dark" value="Pablo Castillo" />
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div
+          class="card bg-dark text-white border-secondary p-4 rounded-4 shadow-sm text-center sticky-top"
+          style="top: 100px; z-index: 1"
+        >
+          <div class="position-relative d-inline-block mx-auto mb-3">
+            <div
+              class="bg-black bg-opacity-50 rounded-circle border border-danger border-3 d-flex align-items-center justify-content-center overflow-hidden shadow"
+              style="width: 120px; height: 120px"
+            >
+              @if (usuario()!.imagenPerfil) {
+                <img
+                  [src]="usuario()!.imagenPerfil"
+                  alt="Foto de perfil"
+                  class="w-100 h-100 object-fit-cover"
+                />
+              } @else {
+                <i class="bi bi-person-fill text-white-50" style="font-size: 4rem"></i>
+              }
             </div>
 
-            <div class="col-md-6">
-              <label class="form-label small text-secondary-custom">Email</label>
-              <input
-                type="email"
-                class="form-control form-control-dark"
-                value="pablo@ejemplo.com"
-                disabled
-              />
-              <div class="form-text text-muted" style="font-size: 0.7rem">
-                El email no se puede cambiar.
+            <button
+              type="button"
+              class="btn btn-danger rounded-circle position-absolute bottom-0 end-0 p-2 d-flex align-items-center justify-content-center shadow"
+              style="width: 35px; height: 35px"
+              (click)="fileInput.click()"
+            >
+              <i class="bi bi-camera-fill fs-6 text-white"></i>
+            </button>
+
+            <input
+              #fileInput
+              type="file"
+              class="d-none"
+              accept="image/*"
+              (change)="onFileSelected($event)"
+            />
+          </div>
+          <h2 class="h4 fw-bold text-white mb-1">{{ usuario()!.nombre | titlecase }}</h2>
+          <p class="text-white-50 small mb-4">
+            Ranking General:
+            <strong class="text-danger fs-6">#{{ usuario()!.posicionGeneral }}</strong>
+          </p>
+
+          <div class="row g-2 mb-4">
+            <div class="col-6">
+              <div
+                class="bg-black bg-opacity-25 p-3 rounded-3 border border-secondary border-opacity-50 h-100 transition-all hover-border-danger"
+              >
+                <p
+                  class="small text-white-50 text-uppercase mb-1"
+                  style="font-size: 0.65rem; letter-spacing: 1px"
+                >
+                  Puntos
+                </p>
+                <p class="text-danger fw-bold fs-4 mb-0">{{ usuario()!.puntos }}</p>
               </div>
             </div>
-
-            <div class="col-md-6">
-              <label class="form-label small text-secondary-custom">Equipo Favorito</label>
-              <select class="form-control form-control-dark">
-                <option value="mad">Real Madrid</option>
-                <option value="bar">FC Barcelona</option>
-                <option value="atm" selected>Atlético de Madrid</option>
-                <option value="bet">Real Betis</option>
-              </select>
+            <div class="col-6">
+              <div
+                class="bg-black bg-opacity-25 p-3 rounded-3 border border-secondary border-opacity-50 h-100"
+              >
+                <p
+                  class="small text-white-50 text-uppercase mb-1"
+                  style="font-size: 0.65rem; letter-spacing: 1px"
+                >
+                  Jugadas
+                </p>
+                <p class="text-white fw-bold fs-4 mb-0">{{ usuario()!.porras }}</p>
+              </div>
             </div>
-
-            <div class="col-12">
-              <label class="form-label small text-secondary-custom">Estado en la Grada</label>
-              <input
-                type="text"
-                class="form-control form-control-dark"
-                value="Listos para ganar la liga 🏆"
-                placeholder="Un mensaje corto para tu perfil..."
-              />
+            <div class="col-6">
+              <div
+                class="bg-black bg-opacity-25 p-3 rounded-3 border border-secondary border-opacity-50 h-100"
+              >
+                <p
+                  class="small text-white-50 text-uppercase mb-1"
+                  style="font-size: 0.65rem; letter-spacing: 1px"
+                >
+                  Acertadas
+                </p>
+                <p class="text-white fw-bold fs-4 mb-0">{{ usuario()!.acertadas }}</p>
+              </div>
             </div>
-
-            <div class="col-12 text-end mt-4">
-              <button type="submit" class="btn btn-laliga px-4 py-2 fw-bold text-uppercase">
-                Guardar Cambios
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <div class="card card-live p-4 p-md-5 rounded-4 border-0 shadow-sm mb-4">
-        <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">Seguridad</h3>
-
-        <form action="#" method="POST">
-          <div class="row g-4">
-            <div class="col-12">
-              <label class="form-label small text-secondary-custom">Contraseña Actual</label>
-              <input
-                type="password"
-                class="form-control form-control-dark"
-                placeholder="••••••••"
-              />
-            </div>
-
-            <div class="col-md-6">
-              <label class="form-label small text-secondary-custom">Nueva Contraseña</label>
-              <input
-                type="password"
-                class="form-control form-control-dark"
-                placeholder="Mínimo 8 caracteres"
-              />
-            </div>
-
-            <div class="col-md-6">
-              <label class="form-label small text-secondary-custom">Confirmar Contraseña</label>
-              <input
-                type="password"
-                class="form-control form-control-dark"
-                placeholder="Repite la nueva contraseña"
-              />
-            </div>
-
-            <div class="col-12 text-end mt-4">
-              <button type="submit" class="btn btn-outline-custom px-4 py-2 fw-bold text-uppercase">
-                Actualizar Contraseña
-              </button>
+            <div class="col-6">
+              <div
+                class="bg-danger bg-opacity-10 p-3 rounded-3 border border-danger border-opacity-50 h-100"
+              >
+                <p
+                  class="small text-danger text-uppercase fw-bold mb-1"
+                  style="font-size: 0.65rem; letter-spacing: 1px"
+                >
+                  Precisión
+                </p>
+                <p class="text-white fw-bold fs-4 mb-0">{{ precision() | number: '1.0-0' }}%</p>
+              </div>
             </div>
           </div>
-        </form>
-      </div>
-
-      <div
-        class="card bg-dark p-4 p-md-5 rounded-4 border border-danger border-opacity-50 shadow-sm"
-      >
-        <div class="d-flex align-items-center gap-3 mb-3">
-          <i class="bi bi-exclamation-triangle-fill text-danger fs-4"></i>
-          <h3 class="h5 fw-bold text-danger mb-0">Zona Peligrosa</h3>
         </div>
-        <p class="text-secondary-custom small mb-4">
-          Una vez que elimines tu cuenta, no hay vuelta atrás. Perderás todos tus puntos, tu
-          historial de porras y tu posición en el ranking de CastilFootball.
-        </p>
-        <div>
-          <button class="btn btn-outline-danger px-4 py-2 fw-bold text-uppercase">
-            Eliminar mi Cuenta
-          </button>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="card bg-dark text-white border-secondary p-4 p-md-5 rounded-4 shadow-sm mb-4">
+          <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">
+            Información Personal
+          </h3>
+
+          <form>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label class="form-label small text-white-50">Nombre Completo</label>
+                <input
+                  type="text"
+                  class="form-control bg-black text-white border-secondary"
+                  [value]="usuario()!.nombre | titlecase"
+                  disabled
+                />
+                <div class="form-text text-white-50" style="font-size: 0.75rem">
+                  Nombre registrado en la plataforma.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small text-white-50">Estado en la Grada</label>
+                <input
+                  type="text"
+                  class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
+                  value="Listos para ganar la liga 🏆"
+                  placeholder="Un mensaje corto..."
+                />
+              </div>
+
+              <div class="col-12 text-end mt-2">
+                <button
+                  type="button"
+                  class="btn btn-danger px-4 py-2 fw-bold text-uppercase rounded-pill"
+                >
+                  Guardar Cambios
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card bg-dark text-white border-secondary p-4 p-md-5 rounded-4 shadow-sm mb-4">
+          <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">Seguridad</h3>
+
+          <form>
+            <div class="row g-4">
+              <div class="col-12">
+                <label class="form-label small text-white-50">Contraseña Actual</label>
+                <input
+                  type="password"
+                  class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
+                  placeholder="••••••••"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small text-white-50">Nueva Contraseña</label>
+                <input
+                  type="password"
+                  class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
+                  placeholder="Mínimo 8 caracteres"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small text-white-50">Confirmar Contraseña</label>
+                <input
+                  type="password"
+                  class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
+                  placeholder="Repite la nueva contraseña"
+                />
+              </div>
+
+              <div class="col-12 text-end mt-2">
+                <button
+                  type="button"
+                  class="btn btn-outline-light px-4 py-2 fw-bold text-uppercase rounded-pill"
+                >
+                  Actualizar Contraseña
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div
+          class="card bg-dark p-4 p-md-5 rounded-4 border border-danger border-opacity-50 shadow-sm"
+        >
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="bi bi-exclamation-triangle-fill text-danger fs-4"></i>
+            <h3 class="h5 fw-bold text-danger mb-0 text-uppercase">Zona Peligrosa</h3>
+          </div>
+          <p class="text-white-50 small mb-4">
+            Una vez que elimines tu cuenta, no hay vuelta atrás. Perderás todos tus puntos, tu
+            historial de porras y tu posición en el ranking de CastilFootball.
+          </p>
+          <div>
+            <button
+              type="button"
+              class="btn btn-outline-danger px-4 py-2 fw-bold text-uppercase rounded-pill"
+            >
+              Eliminar mi Cuenta
+            </button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  }
 </div>
