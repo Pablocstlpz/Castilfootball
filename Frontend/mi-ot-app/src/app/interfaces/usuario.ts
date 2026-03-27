@@ -10,4 +10,6 @@ export interface Usuario {
   falladas: number;
   nulas: number;
   posicionGeneral: number;
+  //se pone ? ya que es opcional
+  imagenPerfil?: string;
 }
