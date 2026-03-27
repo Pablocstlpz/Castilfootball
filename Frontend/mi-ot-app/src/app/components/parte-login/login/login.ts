@@ -142,6 +142,8 @@ export class Login {
         const nulasUsuario = response.nulas;
         //cojo la posicion general del usuario de la respuesta del backend
         const posicionGeneralUsuario = response.posicionGeneral;
+        //cojo la url de la imagen de perfil del usuario de la respuesta del backend
+        const imagenPerfilUsuario = response.imagenPerfil;
 
         //guardo el usuario en la sesionStorage para poder usarlo en otros componentes
         this.authentication.guardarUsuarioSesion(
@@ -153,6 +155,7 @@ export class Login {
           falladasUsuario,
           nulasUsuario,
           posicionGeneralUsuario,
+          imagenPerfilUsuario,
         );
         //temporizo la redireccion
         setTimeout(() => {
