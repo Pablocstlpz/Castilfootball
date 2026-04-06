@@ -1,0 +1,228 @@
+<!-- ARREGLAR Y DAR FUNCIONALIDAD AL CHAT -->
+<div class="match-detail-container min-vh-100 p-3 p-md-5">
+  <div class="container animate-fade-in">
+    <div class="mb-4">
+      <button class="btn-back transition-all" routerLink="/jornada">
+        <i class="bi bi-chevron-left me-1"></i>
+        <span routerLink="/la-jornada">Volver a la Jornada</span>
+      </button>
+    </div>
+
+    @if (partido() !== null) {
+      <div class="row g-4 g-xl-5">
+        <div class="col-12 col-lg-7">
+          <div class="card match-hero-card border-0 rounded-4 mb-4">
+            <div class="card-body p-5 text-center position-relative">
+              <div class="row align-items-center">
+                <div class="col-4">
+                  <img [src]="partido()?.homeTeam?.crest" class="img-fluid team-crest mb-3" />
+                  <h2 class="h4 fw-black text-white text-uppercase m-0">
+                    {{ partido()?.homeTeam?.shortName }}
+                  </h2>
+                </div>
+
+                <div class="col-4">
+                  @if (partido()?.status === 'TIMED' || partido()?.status === 'SCHEDULED') {
+                    <div class="display-4 fw-black text-white mb-1">
+                      {{ partido()?.utcDate | date: 'HH:mm' }}
+                    </div>
+                    <span class="status-pill upcoming">PRÓXIMO</span>
+                  } @else {
+                    <div class="display-2 fw-black text-danger main-score">
+                      {{ partido()?.score?.fullTime?.home }} <span class="score-sep">-</span>
+                      {{ partido()?.score?.fullTime?.away }}
+                    </div>
+                    <span class="status-pill mt-2" [class.live]="partido()?.status !== 'FINISHED'">
+                      {{ partido()?.status === 'FINISHED' ? 'FINALIZADO' : 'EN VIVO' }}
+                    </span>
+                  }
+                </div>
+
+                <div class="col-4">
+                  <img [src]="partido()?.awayTeam?.crest" class="img-fluid team-crest mb-3" />
+                  <h2 class="h4 fw-black text-white text-uppercase m-0">
+                    {{ partido()?.awayTeam?.shortName }}
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card info-card border-0 rounded-4 shadow-sm">
+            <div class="card-body p-4 d-flex justify-content-around text-center">
+              <div class="w-100">
+                <span class="info-title">Competición</span>
+                <span class="info-data">LALIGA EA SPORTS • J.{{ partido()?.matchday }}</span>
+              </div>
+              <div class="vr mx-3 opacity-25"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="card chat-card border-0 rounded-4 shadow-lg d-flex flex-column h-100">
+            <div class="chat-header p-3 border-bottom border-secondary border-opacity-25">
+              <h6 class="fw-bold m-0 text-white d-flex align-items-center gap-2">
+                COMUNIDAD <span class="live-dot"></span>
+              </h6>
+            </div>
+
+            <div class="card-body overflow-auto p-0 scroll-custom chat-bg">
+              <div class="p-5 text-center">
+                <p class="welcome-text">¡Bienvenido al chat del partido!</p>
+                <p class="vs-text text-danger fw-bold text-uppercase small">
+                  {{ partido()?.homeTeam?.shortName }} vs {{ partido()?.awayTeam?.shortName }}
+                </p>
+              </div>
+            </div>
+
+            <div class="p-3 bg-black bg-opacity-50 rounded-bottom-4">
+              <div
+                class="d-flex align-items-center gap-2 bg-dark rounded-pill px-3 py-2 border border-secondary border-opacity-50"
+              >
+                <textarea
+                  class="form-control bg-transparent border-0 text-white p-0 shadow-none chat-input"
+                  rows="1"
+                  placeholder="¿Qué piensas del partido?"
+                ></textarea>
+                <button class="btn btn-danger rounded-pill fw-bold btn-sm px-4 shadow">
+                  Postear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<style>
+  /* --- FUNDAMENTOS --- */
+  .match-detail-container {
+    background-color: #050505 !important;
+    color: #ffffff;
+  }
+
+  .fw-black {
+    font-weight: 900 !important;
+  }
+
+  /* --- BOTÓN VOLVER --- */
+  .btn-back {
+    background: none;
+    border: none;
+    color: #ffffff;
+    opacity: 0.6;
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .btn-back:hover {
+    opacity: 1;
+    color: #ff2d55;
+    transform: translateX(-3px);
+  }
+
+  /* --- MARCADOR --- */
+  .match-hero-card {
+    background-color: #0e0e0e !important;
+    border: 1px solid #222 !important;
+  }
+
+  .team-crest {
+    width: 90px;
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+  }
+
+  .main-score {
+    font-size: 4.5rem;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+  }
+  .score-sep {
+    color: #333;
+    font-weight: 200;
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #999;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .status-pill.live {
+    color: #ff2d55;
+    border-color: rgba(255, 45, 85, 0.5);
+  }
+  .status-pill.upcoming {
+    color: #fff;
+  }
+
+  /* --- INFO CARD (Corrección de visibilidad) --- */
+  .info-card {
+    background-color: #0e0e0e !important;
+    border: 1px solid #222 !important;
+  }
+
+  .info-title {
+    display: block;
+    color: #ff2d55; /* Título en ROJO para que se note */
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .info-data {
+    display: block;
+    color: #ffffff; /* Datos en BLANCO PURO */
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* --- CHAT --- */
+  .chat-card {
+    background-color: #0c0c0c !important;
+    border: 1px solid #222 !important;
+    height: 650px !important;
+  }
+
+  .chat-bg {
+    background-color: #050505;
+  }
+
+  .welcome-text {
+    color: #eeeeee;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff2d55;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff2d55;
+  }
+
+  .chat-input::placeholder {
+    color: #555;
+  }
+
+  /* --- SCROLLBAR --- */
+  .scroll-custom::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scroll-custom::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+  }
+</style>
