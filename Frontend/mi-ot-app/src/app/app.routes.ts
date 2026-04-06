@@ -109,6 +109,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'la-jornada',
+    loadComponent: () => import('./components/la-jornada/la-jornada').then((m) => m.LaJornada),
+  },
+  {
+    path: 'partido/:id',
+    loadComponent: () => import('./components/partido/partido').then((m) => m.PartidoTS),
+  },
+  {
     path: '**',
     loadComponent: () =>
       import('./components/nopermitir/noencontrado/pagina404/pagina404').then((m) => m.Pagina404),
