@@ -115,37 +115,28 @@
             Información Personal
           </h3>
 
-          <form>
+          <form (submit)="cambiarNombre(nombreInput.value); $event.preventDefault()">
             <div class="row g-4">
-              <div class="col-md-6">
+              <div class="col-12">
                 <label class="form-label small text-white-50">Nombre Completo</label>
                 <input
-                  type="text"
-                  class="form-control bg-black text-white border-secondary"
-                  [value]="usuario()!.nombre | titlecase"
-                  disabled
-                />
-                <div class="form-text text-white-50" style="font-size: 0.75rem">
-                  Nombre registrado en la plataforma.
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <label class="form-label small text-white-50">Estado en la Grada</label>
-                <input
+                  #nombreInput
                   type="text"
                   class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
-                  value="Listos para ganar la liga 🏆"
-                  placeholder="Un mensaje corto..."
+                  [value]="usuario()!.nombre"
+                  placeholder="Introduce tu nuevo nombre"
                 />
+                <div class="form-text text-white-50" style="font-size: 0.75rem">
+                  Cambia aquí el nombre visible en tu perfil.
+                </div>
               </div>
 
               <div class="col-12 text-end mt-2">
                 <button
-                  type="button"
+                  type="submit"
                   class="btn btn-danger px-4 py-2 fw-bold text-uppercase rounded-pill"
                 >
-                  Guardar Cambios
+                  Cambiar Nombre
                 </button>
               </div>
             </div>
@@ -211,6 +202,7 @@
             <button
               type="button"
               class="btn btn-outline-danger px-4 py-2 fw-bold text-uppercase rounded-pill"
+              (click)="eliminarCuenta()"
             >
               Eliminar mi Cuenta
             </button>
