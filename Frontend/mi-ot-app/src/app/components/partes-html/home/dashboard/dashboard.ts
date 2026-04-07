@@ -6,6 +6,8 @@ import { Equipo } from '../../../../interfaces/equipo';
 import { TitleCasePipe } from '@angular/common';
 import { NoticiasServices } from '../../../../services/noticias';
 import { Noticia } from '../../../../interfaces/noticia';
+import { PorrasServices } from '../../../../services/porra';
+import { Porra } from '../../../../interfaces/porras';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,6 +18,9 @@ import { Noticia } from '../../../../interfaces/noticia';
 export class Dashboard {
   //inyecto el servicio de autenticación para poder acceder a los datos del usuario logueado y mostrar su nombre y puntuación en el dashboard
   private authService = inject(Authentication);
+
+  //inyecto el servicio de porras
+  private porraService = inject(PorrasServices);
 
   //inyecto el servicio Router
   private router = inject(Router);
@@ -33,6 +38,9 @@ export class Dashboard {
 
   //creo un signal para almacenar las noticias que se van a mostrar en la página
   noticias = signal<Noticia[]>([]);
+
+  //creo signal para porras del usuario
+  porrasUsuario = signal<Porra[]>([]);
 
   //cargo la clasificacion de la liga
   serviciosClasificacion = inject(ClasificacionServices);
@@ -54,6 +62,9 @@ export class Dashboard {
 
     //llamo a la funcion de obtener las noticias
     this.obtenerNoticias();
+
+    //llamo a la funcion de obtener las porras del usuario
+    this.obtenerPorrasUsuario();
   }
 
   //FUNCIONES DEL DASHBOARD
@@ -111,6 +122,32 @@ export class Dashboard {
       error: (error) => {
         //lo muestro por consola
         console.error('Error al obtener las noticias:', error);
+      },
+    });
+  }
+
+  /**
+   * @function obtenerPorrasUsuario
+   * @description Obtiene las 3 porras más recientes del usuario que está logueado en la sesión
+   * y las guarda en el signal `porrasUsuario` para mostrarlas en el dashboard.
+   * @returns {void} No devuelve ningun valor.
+   */
+  //funcion para obtener las porras del usuario logueado
+  obtenerPorrasUsuario() {
+    this.porraService.getPorrasPorUsuario(this.usuario()!.id).subscribe({
+      next: (data) => {
+        //ordeno las porras de mas reciente a mas antigua
+        data = data.sort(
+          (a, b) => new Date(b.fechaPorra).getTime() - new Date(a.fechaPorra).getTime(),
+        );
+        //me quedo con las 3 primeras
+        data = data.slice(0, 3);
+
+        console.log('Porras del usuario:', data);
+        this.porrasUsuario.set(data);
+      },
+      error: (error) => {
+        console.error('Error al obtener las porras del usuario:', error);
       },
     });
   }

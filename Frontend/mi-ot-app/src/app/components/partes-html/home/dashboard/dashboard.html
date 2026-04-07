@@ -78,13 +78,12 @@
           <!-- BOTONES -->
           <div class="d-flex gap-3">
             <!-- BOTON REDIRECCION PORRA -->
-            <button class="btn btn-danger fw-bold text-uppercase px-4 rounded-pill">
+            <a
+              class="btn btn-danger fw-bold text-uppercase px-4 rounded-pill"
+              routerLink="/la-jornada"
+            >
               Jugar Ahora
-            </button>
-            <!-- BOTON ABRIR CHAT -->
-            <button class="btn btn-outline-light fw-bold text-uppercase px-4 rounded-pill">
-              Abrir Chat
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -191,39 +190,93 @@
       </div>
 
       <!-- MIS PORRAS -->
-      <div class="card bg-dark text-white p-4">
-        <!-- TÍTULO -->
-        <h5 class="fw-bold mb-4">Mis Porras</h5>
-
-        <div class="d-flex flex-column gap-3">
-          <div
-            class="d-flex justify-content-between align-items-center p-3 bg-secondary bg-opacity-25 rounded border-start border-success border-4"
+      <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 shadow-lg w-100">
+        <div class="card-body p-4">
+          <h5
+            class="fw-bold mb-4 text-uppercase text-white d-flex align-items-center gap-2"
+            style="letter-spacing: 1px; font-size: 1.1rem"
           >
-            <div>
-              <small class="fw-bold text-uppercase opacity-75">RMA vs ATM</small>
-              <p class="fw-bold mb-0 fs-5">2 - 1</p>
-            </div>
-            <i class="bi bi-check-circle-fill text-success fs-4"></i>
-          </div>
+            <i class="bi bi-ticket-detailed-fill text-danger"></i> Mis Últimas Porras
+          </h5>
 
-          <div
-            class="d-flex justify-content-between align-items-center p-3 bg-secondary bg-opacity-25 rounded border-start border-warning border-4"
-          >
-            <div>
-              <small class="fw-bold text-uppercase opacity-75">VIL vs FCB</small>
-              <p class="fw-bold mb-0 fs-5">0 - 3</p>
-            </div>
-            <i class="bi bi-clock-fill text-warning fs-4"></i>
-          </div>
+          <div class="d-flex flex-column gap-3">
+            @if (porrasUsuario().length === 0) {
+              <div class="text-center py-5 text-white-50">
+                <i class="bi bi-inbox fs-1 mb-2 d-block opacity-25"></i>
+                <small class="fw-bold text-uppercase" style="letter-spacing: 1px">
+                  Aún no has hecho pronósticos
+                </small>
+              </div>
+            } @else {
+              @for (porra of porrasUsuario(); track porra.id) {
+                <div
+                  class="position-relative p-3 rounded-3 border-start border-4 bg-black bg-opacity-25 shadow-sm"
+                  [class.border-warning]="!porra.procesada"
+                  [class.border-success]="porra.procesada && porra.puntosGanados > 0"
+                  [class.border-danger]="porra.procesada && porra.puntosGanados === 0"
+                >
+                  <div class="position-absolute top-0 end-0 p-2">
+                    @if (!porra.procesada) {
+                      <i
+                        class="bi bi-clock-fill text-warning fs-6 opacity-75"
+                        title="Pendiente"
+                      ></i>
+                    } @else if (porra.puntosGanados > 0) {
+                      <span class="badge bg-success text-uppercase"
+                        >+{{ porra.puntosGanados }} pts</span
+                      >
+                    } @else {
+                      <i
+                        class="bi bi-x-circle-fill text-danger fs-6 opacity-75"
+                        title="Fallada"
+                      ></i>
+                    }
+                  </div>
 
-          <div
-            class="d-flex justify-content-between align-items-center p-3 bg-secondary bg-opacity-25 rounded border-start border-danger border-4"
-          >
-            <div>
-              <small class="fw-bold text-uppercase opacity-75">SEV vs BET</small>
-              <p class="fw-bold mb-0 fs-5">1 - 1</p>
-            </div>
-            <i class="bi bi-x-circle-fill text-danger fs-4"></i>
+                  <div class="d-flex align-items-center justify-content-between pt-1">
+                    <div class="d-flex flex-column align-items-center" style="width: 35%">
+                      <img
+                        [src]="porra.equipos.home.escudoUrl"
+                        [alt]="porra.equipos.home.nombre"
+                        style="width: 40px; height: 40px; object-fit: contain"
+                        class="mb-2"
+                      />
+                      <span
+                        class="text-white fw-semibold text-center text-truncate w-100"
+                        style="font-size: 0.8rem"
+                        [title]="porra.equipos.home.nombre"
+                      >
+                        {{ porra.equipos.home.nombre }}
+                      </span>
+                    </div>
+
+                    <div
+                      class="bg-dark border border-secondary border-opacity-25 rounded-3 px-3 py-1 text-center shadow-sm"
+                    >
+                      <span class="fw-bold fs-5 text-white" style="white-space: nowrap">
+                        {{ porra.golesHome }} - {{ porra.golesAway }}
+                      </span>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-center" style="width: 35%">
+                      <img
+                        [src]="porra.equipos.away.escudoUrl"
+                        [alt]="porra.equipos.away.nombre"
+                        style="width: 40px; height: 40px; object-fit: contain"
+                        class="mb-2"
+                      />
+                      <span
+                        class="text-white fw-semibold text-center text-truncate w-100"
+                        style="font-size: 0.8rem"
+                        [title]="porra.equipos.away.nombre"
+                      >
+                        {{ porra.equipos.away.nombre }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              }
+            }
           </div>
         </div>
       </div>
