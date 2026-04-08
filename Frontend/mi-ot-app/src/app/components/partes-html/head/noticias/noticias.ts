@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NoticiasServices } from '../../../../services/noticias';
 import { Noticia } from '../../../../interfaces/noticia';
+import { Authentication } from '../../../../services/authentication';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-noticias',
@@ -12,13 +14,16 @@ import { Noticia } from '../../../../interfaces/noticia';
 export class Noticias {
   //inyectamos el servicio de noticias para poder usarlo en el componente
   noticiasServices = inject(NoticiasServices);
+  //inyectamos el servicio de autenticación
+  authService = inject(Authentication);
+  //inyectamos el router
+  router = inject(Router);
 
   //creo un signal para almacenar las noticias que se van a mostrar en la página
   noticias = signal<Noticia[]>([]);
 
   //cuando carga el componente
   ngOnInit() {
-    //llamo a la funcion que obtiene las noticias
     this.obtenerNoticias();
   }
 
