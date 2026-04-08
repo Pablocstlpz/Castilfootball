@@ -146,11 +146,21 @@
         <div class="card bg-dark text-white border-secondary p-4 p-md-5 rounded-4 shadow-sm mb-4">
           <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">Seguridad</h3>
 
-          <form>
+          <form
+            (submit)="
+              actualizarPassword(
+                passwordActualInput.value,
+                nuevaPasswordInput.value,
+                confirmarPasswordInput.value
+              );
+              $event.preventDefault()
+            "
+          >
             <div class="row g-4">
               <div class="col-12">
                 <label class="form-label small text-white-50">Contraseña Actual</label>
                 <input
+                  #passwordActualInput
                   type="password"
                   class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
                   placeholder="••••••••"
@@ -160,6 +170,7 @@
               <div class="col-md-6">
                 <label class="form-label small text-white-50">Nueva Contraseña</label>
                 <input
+                  #nuevaPasswordInput
                   type="password"
                   class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
                   placeholder="Mínimo 8 caracteres"
@@ -169,6 +180,7 @@
               <div class="col-md-6">
                 <label class="form-label small text-white-50">Confirmar Contraseña</label>
                 <input
+                  #confirmarPasswordInput
                   type="password"
                   class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
                   placeholder="Repite la nueva contraseña"
@@ -177,7 +189,7 @@
 
               <div class="col-12 text-end mt-2">
                 <button
-                  type="button"
+                  type="submit"
                   class="btn btn-outline-light px-4 py-2 fw-bold text-uppercase rounded-pill"
                 >
                   Actualizar Contraseña

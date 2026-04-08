@@ -7,7 +7,6 @@ import { Authentication } from '../../../../services/authentication';
 import { Usuario } from '../../../../interfaces/usuario';
 import Swal from 'sweetalert2';
 
-//FALTA POR PONER EDITAR CONTRASEÑA Y NOMBRE
 @Component({
   selector: 'app-perfil',
   standalone: true,
@@ -49,16 +48,11 @@ export class Perfil implements OnInit {
 
   //al cargar el componente
   ngOnInit() {
-    //obtengo los datos iniciales de la sesión
     const sesionIniciada = this.authService.obtenerUsuarioSesion();
 
-    if (!sesionIniciada) {
-      this.router.navigate(['/login']);
-      return;
+    if (sesionIniciada) {
+      this.obtenerDatosUsuario(sesionIniciada.id);
     }
-
-    //llamo a la función para obtener los datos actualizados del usuario desde la BD
-    this.obtenerDatosUsuario(sesionIniciada.id);
   }
 
   // --- MODIFICADO: Ahora pide los datos al backend para tener los puntos y posición reales ---
@@ -255,6 +249,65 @@ export class Perfil implements OnInit {
           });
         },
       });
+    });
+  }
+
+  //funcion para actualizar contraseña de un usuario
+  actualizarPassword(passwordActual: string, nuevaContraseña: string, confirmarContraseña: string) {
+    const actualLimpia = passwordActual.trim();
+    const nuevaLimpia = nuevaContraseña.trim();
+    const confirmarLimpia = confirmarContraseña.trim();
+
+    if (!actualLimpia) {
+      Swal.fire({
+        title: 'Contraseña actual requerida',
+        text: 'Debes indicar tu contraseña actual para poder cambiarla.',
+        icon: 'warning',
+        confirmButtonColor: '#007bff',
+      });
+      return;
+    }
+
+    if (nuevaLimpia.length < 8) {
+      Swal.fire({
+        title: 'Contraseña inválida',
+        text: 'La nueva contraseña debe tener al menos 8 caracteres.',
+        icon: 'warning',
+        confirmButtonColor: '#007bff',
+      });
+      return;
+    }
+
+    if (nuevaLimpia !== confirmarLimpia) {
+      Swal.fire({
+        title: 'Las contraseñas no coinciden',
+        text: 'La confirmación debe ser igual a la nueva contraseña.',
+        icon: 'warning',
+        confirmButtonColor: '#007bff',
+      });
+      return;
+    }
+
+    this.usuariosService.updateContraseña(this.usuario()!.id, actualLimpia, nuevaLimpia).subscribe({
+      next: () => {
+        Swal.fire({
+          title: 'Contraseña actualizada',
+          text: 'Tu contraseña se ha actualizado correctamente.',
+          icon: 'success',
+          confirmButtonColor: '#007bff',
+        });
+        this.authService.cerrarSesion();
+        this.router.navigate(['/login']);
+      },
+      error: (error) => {
+        console.error('Error al actualizar la contraseña:', error);
+        Swal.fire({
+          title: 'Error',
+          text: 'No se pudo actualizar la contraseña.',
+          icon: 'error',
+          confirmButtonColor: '#007bff',
+        });
+      },
     });
   }
 }
