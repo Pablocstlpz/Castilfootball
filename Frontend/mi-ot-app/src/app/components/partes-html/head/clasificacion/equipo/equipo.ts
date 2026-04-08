@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { Club } from '../../../../../interfaces/club';
 import { ClasificacionServices } from '../../../../../services/clasificacion';
 import { ActivatedRoute } from '@angular/router';
+import { Authentication } from '../../../../../services/authentication';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-equipo',
@@ -12,6 +14,10 @@ import { ActivatedRoute } from '@angular/router';
 export class Equipo {
   //inyecto el servicio de clasificación para poder obtener los datos del club y mostrarlos en el componente
   serviciosClasificacion = inject(ClasificacionServices);
+  //inyecto el servicio de autenticación
+  authService = inject(Authentication);
+  //inyecto el router
+  router = inject(Router);
 
   //creo signal de club
   club = signal<Club | null>(null);
@@ -24,7 +30,6 @@ export class Equipo {
 
   //al cargar
   ngOnInit(): void {
-    //llamo a la funcion para obtener los datos del equipo y le paso el ID de la URL
     this.obtenerDatosEquipo(this.id);
   }
 
