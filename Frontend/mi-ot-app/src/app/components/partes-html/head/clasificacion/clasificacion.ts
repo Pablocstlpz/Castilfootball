@@ -3,6 +3,8 @@ import { ClasificacionServices } from '../../../../services/clasificacion';
 import { Equipo } from '../../../../interfaces/equipo';
 import { NgClass } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { Authentication } from '../../../../services/authentication';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-clasificacion',
@@ -13,13 +15,16 @@ import { RouterLink } from '@angular/router';
 export class Clasificacion {
   //inyecto los servicios necesarios para obtener la clasificación de la liga
   serviciosClasificacion = inject(ClasificacionServices);
+  //inyecto el servicio de autenticación
+  authService = inject(Authentication);
+  //inyecto el router
+  router = inject(Router);
 
   //creo signal de array de equipos para almacenarlos
   clasificacion = signal<Equipo[]>([]);
 
   //al cargar el documento
   ngOnInit(): void {
-    //llamo a la función para obtener la clasificación de la liga
     this.obtenerEquiposClasificacion();
   }
 
