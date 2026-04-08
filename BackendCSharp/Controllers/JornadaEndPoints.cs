@@ -21,7 +21,7 @@ namespace Backend_CSharp.Controllers
         [HttpGet("actual")]
         public async Task<IActionResult> GetJornadaActual()
         {
-            // 1. Primero averiguamos en qué jornada estamos
+            // 1. Primero averiguamos en qué jornada estamos según la API
             var infoLiga = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>("competitions/PD");
             int jornadaHoy = infoLiga.GetProperty("currentSeason").GetProperty("currentMatchday").GetInt32();
 
@@ -31,7 +31,27 @@ namespace Backend_CSharp.Controllers
             // 3. Extraemos ÚNICAMENTE el array "matches"
             var soloPartidos = dataPartidos.GetProperty("matches");
 
-            // 4. Devolvemos solo la lista de partidos
+            // 4. Verificamos si TODOS los partidos han terminado
+            bool todosTerminados = true;
+            foreach (var partido in soloPartidos.EnumerateArray())
+            {
+                var status = partido.GetProperty("status").GetString();
+                if (status != "FINISHED")
+                {
+                    todosTerminados = false;
+                    break;
+                }
+            }
+
+            // 5. Si todos han terminado, obtenemos la siguiente jornada
+            if (todosTerminados)
+            {
+                jornadaHoy++;
+                var dataPartidosSiguiente = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"competitions/PD/matches?matchday={jornadaHoy}");
+                soloPartidos = dataPartidosSiguiente.GetProperty("matches");
+            }
+
+            // 6. Devolvemos la lista de partidos de la jornada actual o siguiente
             return Ok(soloPartidos);
         }
 
