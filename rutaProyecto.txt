@@ -1,33 +1,7 @@
--Hacer Login
-
--Cambiar todo a routerLink y no href
-
--Revisar Registro
-
--Dar funcionalidad a botones
-
 -Revisar validaciones y mejorar errores
 
 -Comentar codigos
 
--Hacer recuperar contraseña
-
--Imágenes de noticias que se vean bien
-
--Hacer ranking
-
--Revisar perfil de usuario
-
 -Boton de visibilidad contraseñas
 
 -Echar vistazo general a todo
-
--Ordenar los TS, hacer funciones y llamarlas en ngOnInit para que este mas limpio
-
--Añadir ventana modal en la clasificación para cada usuario
-
--Añadir en el perfil la precisión 
-
--Analizar lo de las fotos
-
--Apartado jornada con los partidos de la siguiente jornada
