@@ -5,7 +5,7 @@ import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { PorrasServices } from '../../services/porra';
-import { Porra } from '../../interfaces/porras';
+import { Porra } from '../../interfaces/porra';
 import { Authentication } from '../../services/authentication';
 
 // HACER TODO EL NEGOCIO DE LAS PORRAS
@@ -49,14 +49,6 @@ export class LaJornada {
 
   //al iniciar el componente
   ngOnInit() {
-    //compruebo que el usuario haya iniciado sesión, si no, lo redirijo a la página de inicio de sesión
-    const usuario = this.authService.obtenerUsuarioSesion();
-    //si es nulo
-    if (!usuario) {
-      //redirijo al login
-      this.router.navigate(['/login']);
-    }
-    //llamo a la funcion para obtener la jornada actual
     this.obtenerJornadaActual();
   }
 
@@ -252,7 +244,7 @@ export class LaJornada {
         this.cerrarModalPorra();
         this.snackBar.open('Se ha actualizado tu porra correctamente', 'Cerrar', {
           duration: 3000,
-          horizontalPosition: 'left', // Lo dejé como lo tenías, aunque arriba usas 'right'
+          horizontalPosition: 'right', // Lo dejé como lo tenías, aunque arriba usas 'right'
           verticalPosition: 'top',
         });
       },
