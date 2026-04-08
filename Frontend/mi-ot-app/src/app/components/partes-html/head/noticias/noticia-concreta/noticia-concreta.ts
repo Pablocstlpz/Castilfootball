@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { NoticiasServices } from '../../../../../services/noticias';
 import { Noticia } from '../../../../../interfaces/noticia';
+import { Authentication } from '../../../../../services/authentication';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-noticia-concreta',
@@ -12,6 +14,10 @@ import { Noticia } from '../../../../../interfaces/noticia';
 export class NoticiaConcreta {
   //inyecto el servicio de noticias para poder usarlo en el componente
   noticiasServices = inject(NoticiasServices);
+  //inyecto el servicio de autenticación
+  authService = inject(Authentication);
+  //inyecto el router
+  router = inject(Router);
 
   //creo un signal para almacenar la noticia concreta que se va a mostrar en la página
   noticia = signal<Noticia | null>(null);
@@ -24,7 +30,6 @@ export class NoticiaConcreta {
 
   //al iniciar el componente
   ngOnInit() {
-    //llamo a la funcion para buscar una noticia en concreto y le paso el id
     this.obtenerNoticiaConcreta(this.id);
   }
 
