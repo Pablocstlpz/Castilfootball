@@ -6,6 +6,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity.Data;
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
+using Microsoft.Extensions.Configuration; // IMPORTANTE: Para poder leer los secretos
 
 namespace Backend_CSharp.Controllers;
 
@@ -14,35 +15,36 @@ namespace Backend_CSharp.Controllers;
 public class UsuariosController : ControllerBase
 {
     private readonly IMongoCollection<Usuario> _usuarios;
-    // CORRECCIÓN: Añadimos la colección de porras para poder borrarlas en cascada
     private readonly IMongoCollection<Porra> _porras;
+    private readonly IConfiguration _config; // Variable para los secretos
 
-    public UsuariosController(MongoDbService mongo)
+    public UsuariosController(MongoDbService mongo, IConfiguration config)
     {
-        //le pedimos al servicio la tabla "Usuarios" usando el modelo Usuario
+        // le pedimos al servicio la tabla "Usuarios" usando el modelo Usuario
         _usuarios = mongo.GetCollection<Usuario>("Usuarios");
 
-        // CORRECCIÓN: Inicializamos la colección de porras
+        // inicializamos la colección de porras para el borrado en cascada
         _porras = mongo.GetCollection<Porra>("porras");
+
+        // guardamos la configuración
+        _config = config;
     }
 
     // 1. LISTAR TODOS
-    //la ruta para acceder sera /api/usuarios
+    // la ruta para acceder sera /api/usuarios
     [HttpGet]
     public async Task<ActionResult<List<Usuario>>> Get()
     {
-        //recojo todos los usuarios de la tabla Usuarios, el filtro es _ => true para que no 
-        // filtre nada y me devuelva todos los usuarios
+        // recojo todos los usuarios de la tabla Usuarios
         var usuarios = await _usuarios.Find(_ => true).ToListAsync();
 
-        //valido que haya usuarios, si no hay devuelvo un mensaje de que no hay usuarios registrados
+        // valido que haya usuarios
         if (usuarios.Count == 0) return NotFound("No hay usuarios registrados");
 
-        //si hay usuarios, los devuelvo
         return Ok(usuarios);
     }
 
-    //LISTAR TODOS ORDENADOS POR PUNTOS (RANKING)
+    // LISTAR TODOS ORDENADOS POR PUNTOS (RANKING)
     // GET: /api/usuarios/ranking
     [HttpGet("ranking")]
     public async Task<ActionResult> GetRanking()
@@ -67,17 +69,15 @@ public class UsuariosController : ControllerBase
     }
 
     // 2. OBTENER UNO POR ID
-    //la ruta para acceder sera /api/usuarios/{id}
+    // la ruta para acceder sera /api/usuarios/{id}
     [HttpGet("{id}")]
     public async Task<ActionResult<Usuario>> Get(string id)
     {
-        //busco el usuario por su id, si no lo encuentra guardo null
+        // busco el usuario por su id
         var usuario = await _usuarios.Find(u => u.Id == id).FirstOrDefaultAsync();
 
-        //si el usuario es null, devuelvo un mensaje de que no se encontro el usuario
         if (usuario == null) return NotFound("Usuario no encontrado");
 
-        //si lo encuentra, lo devuelvo
         return Ok(usuario);
     }
 
@@ -91,13 +91,11 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "Email y contraseña son obligatorios." });
         }
 
-        // busco al usuario
-        var usuario = await _usuarios.Find(
-            u => u.Email == request.Email && u.Password == request.Password
-        ).FirstOrDefaultAsync();
+        // busco al usuario por email
+        var usuario = await _usuarios.Find(u => u.Email == request.Email).FirstOrDefaultAsync();
 
-        // si el usuario es null
-        if (usuario == null)
+        // si el usuario es null o la contraseña NO coincide con la encriptada
+        if (usuario == null || !BCrypt.Net.BCrypt.Verify(request.Password, usuario.Password))
         {
             return Unauthorized(new { error = "Email o contraseña incorrectas." });
         }
@@ -114,7 +112,7 @@ public class UsuariosController : ControllerBase
         {
             id = usuario.Id,
             nombre = usuario.Nombre,
-            email = usuario.Email, // Añadido para que Angular pueda buscar por email
+            email = usuario.Email,
             puntos = usuario.Puntos,
             porras = usuario.Porras,
             acertadas = usuario.Acertadas,
@@ -145,6 +143,9 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "La contraseña debe tener al menos 8 caracteres." });
         }
 
+        // ENCRIPTAR CONTRASEÑA ANTES DE GUARDAR
+        nuevoUsuario.Password = BCrypt.Net.BCrypt.HashPassword(nuevoUsuario.Password);
+
         await _usuarios.InsertOneAsync(nuevoUsuario);
         return Ok(new { message = "Usuario creado correctamente" });
     }
@@ -164,7 +165,7 @@ public class UsuariosController : ControllerBase
         var update = Builders<Usuario>.Update
             .Set(u => u.Nombre, usuarioActualizado.Nombre)
             .Set(u => u.Email, usuarioActualizado.Email)
-            .Set(u => u.Password, usuarioActualizado.Password);
+            .Set(u => u.Password, BCrypt.Net.BCrypt.HashPassword(usuarioActualizado.Password)); // Encriptamos si la cambia
 
         var resultado = await _usuarios.UpdateOneAsync(u => u.Id == id, update);
 
@@ -174,20 +175,20 @@ public class UsuariosController : ControllerBase
     }
 
     // 5. BORRAR USUARIO
-    //la ruta para acceder sera /api/usuarios/{id} con metodo DELETE
+    // la ruta para acceder sera /api/usuarios/{id} con metodo DELETE
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(string id)
     {
         // 1. Intentamos borrar al usuario
         var resultado = await _usuarios.DeleteOneAsync(u => u.Id == id);
 
-        // 2. Si no se borró nadie, salimos ya. No hace falta buscar porras.
+        // 2. Si no se borró nadie, salimos
         if (resultado.DeletedCount == 0)
         {
             return NotFound(new { message = "El usuario no existe o ya fue eliminado" });
         }
 
-        // 3. CORRECCIÓN: Ahora usamos _porras (con el nombre correcto de la variable)
+        // 3. Borrado en cascada: eliminamos sus porras
         await _porras.DeleteManyAsync(p => p.UsuarioId == id);
 
         return Ok(new { message = "Usuario y sus pronósticos eliminados correctamente" });
@@ -202,12 +203,13 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "No se ha enviado ninguna imagen." });
         }
 
+        // Leemos las claves directamente desde los User Secrets
+        string cloudName = _config["Cloudinary:CloudName"];
+        string apiKey = _config["Cloudinary:ApiKey"];
+        string apiSecret = _config["Cloudinary:ApiSecret"];
+
         // Configuramos Cloudinary
-        Account cuenta = new Account(
-            "dypzwjovm",
-            "942295872741331",
-            "mcZPeQD2DVXUejgEzPYg-JUYsUQ"
-        );
+        Account cuenta = new Account(cloudName, apiKey, apiSecret);
         Cloudinary cloudinary = new Cloudinary(cuenta);
 
         var uploadParams = new ImageUploadParams()
@@ -229,5 +231,50 @@ public class UsuariosController : ControllerBase
         await _usuarios.UpdateOneAsync(u => u.Id == id, updateDefinition);
 
         return Ok(new { url = urlImagen });
+    }
+
+    // 7. Actualizar contraseña de un usuario
+    [HttpPut("password/{id}")]
+    public async Task<IActionResult> ActualizarPassword(string id, [FromBody] PasswordUpdateRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.CurrentPassword))
+        {
+            return BadRequest(new { error = "Debes indicar tu contraseña actual." });
+        }
+
+        // verifico que la nueva contraseña no esté vacía y tenga al menos 8 caracteres
+        if (string.IsNullOrWhiteSpace(request.NuevaPassword) || request.NuevaPassword.Length < 8)
+        {
+            return BadRequest(new { error = "La nueva contraseña debe tener al menos 8 caracteres." });
+        }
+
+        var usuario = await _usuarios.Find(u => u.Id == id).FirstOrDefaultAsync();
+
+        if (usuario == null)
+        {
+            return NotFound(new { message = "Usuario no encontrado" });
+        }
+
+        // valido la contraseña actual antes de permitir el cambio
+        if (!BCrypt.Net.BCrypt.Verify(request.CurrentPassword, usuario.Password))
+        {
+            return Unauthorized(new { error = "La contraseña actual no es correcta." });
+        }
+
+        // Encripto la nueva contraseña
+        string hashPassword = BCrypt.Net.BCrypt.HashPassword(request.NuevaPassword);
+
+        var updateDefinition = Builders<Usuario>.Update.Set(u => u.Password, hashPassword);
+
+        // intento actualizar la contraseña del usuario con el id proporcionado
+        var resultado = await _usuarios.UpdateOneAsync(u => u.Id == id, updateDefinition);
+
+        // si no se encontró el usuario o no se actualizó
+        if (resultado.MatchedCount == 0)
+        {
+            return NotFound(new { message = "Usuario no encontrado" });
+        }
+
+        return Ok(new { message = "Contraseña actualizada correctamente" });
     }
 }
