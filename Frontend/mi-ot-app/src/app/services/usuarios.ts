@@ -102,6 +102,23 @@ export class UsuariosServices {
       .pipe(catchError(this.handleError));
   }
 
+  //ACTUALIZAR CONTRASEÑA DE UN USUARIO
+  updateContraseña(
+    id: string,
+    currentPassword: string,
+    nuevaContraseña: string,
+  ): Observable<{ message: string }> {
+    return this.http
+      .put<{
+        message: string;
+      }>(
+        `${this.URL}/usuarios/password/${id}`,
+        { CurrentPassword: currentPassword, NuevaPassword: nuevaContraseña },
+        this.httpOptions,
+      )
+      .pipe(catchError(this.handleError));
+  }
+
   //MANEJO DE ERRORES
   private handleError(error: HttpErrorResponse) {
     //muestro el error por consola
