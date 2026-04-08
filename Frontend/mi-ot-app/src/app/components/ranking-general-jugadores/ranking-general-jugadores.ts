@@ -28,19 +28,12 @@ export class RankingGeneralJugadores implements OnInit {
   idLogueado = signal<string>('');
 
   ngOnInit() {
-    //guardo si hay un usuario en la sesion
     const usuario = this.authService.obtenerUsuarioSesion();
 
-    //si no hay un usuario en la sesion, redirijo al login
-    if (!usuario) {
-      this.router.navigate(['/login']);
-      return; // AÑADIDO: Cortamos la ejecución aquí si no hay usuario para evitar errores
+    if (usuario) {
+      this.idLogueado.set(usuario.id);
     }
 
-    //guardo el id del usuario logueado (Movido DEBAJO del if de seguridad)
-    this.idLogueado.set(usuario.id);
-
-    //llamo a la función para obtener el ranking de jugadores al iniciar el componente
     this.obtenerRankingJugadores();
   }
 
