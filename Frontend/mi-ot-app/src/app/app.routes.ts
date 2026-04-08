@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -52,6 +53,7 @@ export const routes: Routes = [
     path: 'dashboard',
     loadComponent: () =>
       import('./components/partes-html/home/dashboard/dashboard').then((m) => m.Dashboard),
+    canActivate: [AuthGuard],
   },
   {
     path: 'sobre-el-proyecto',
@@ -76,6 +78,7 @@ export const routes: Routes = [
     path: 'perfil',
     loadComponent: () =>
       import('./components/partes-html/head/perfil/perfil').then((m) => m.Perfil),
+    canActivate: [AuthGuard],
   },
   {
     path: 'clasificacion',
@@ -83,16 +86,19 @@ export const routes: Routes = [
       import('./components/partes-html/head/clasificacion/clasificacion').then(
         (m) => m.Clasificacion,
       ),
+    canActivate: [AuthGuard],
   },
   {
     path: 'clasificacion/:id',
     loadComponent: () =>
       import('./components/partes-html/head/clasificacion/equipo/equipo').then((m) => m.Equipo),
+    canActivate: [AuthGuard],
   },
   {
     path: 'noticias',
     loadComponent: () =>
       import('./components/partes-html/head/noticias/noticias').then((m) => m.Noticias),
+    canActivate: [AuthGuard],
   },
   {
     path: 'noticias/:id',
@@ -100,6 +106,7 @@ export const routes: Routes = [
       import('./components/partes-html/head/noticias/noticia-concreta/noticia-concreta').then(
         (m) => m.NoticiaConcreta,
       ),
+    canActivate: [AuthGuard],
   },
   {
     path: 'ranking',
@@ -107,14 +114,23 @@ export const routes: Routes = [
       import('./components/ranking-general-jugadores/ranking-general-jugadores').then(
         (m) => m.RankingGeneralJugadores,
       ),
+    canActivate: [AuthGuard],
   },
   {
     path: 'la-jornada',
     loadComponent: () => import('./components/la-jornada/la-jornada').then((m) => m.LaJornada),
+    canActivate: [AuthGuard],
   },
   {
     path: 'partido/:id',
     loadComponent: () => import('./components/partido/partido').then((m) => m.PartidoTS),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'mis-porras',
+    loadComponent: () =>
+      import('./components/historial-porras/historial-porras').then((m) => m.HistorialPorras),
+    canActivate: [AuthGuard],
   },
   {
     path: '**',
