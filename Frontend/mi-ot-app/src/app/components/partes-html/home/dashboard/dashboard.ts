@@ -7,7 +7,7 @@ import { TitleCasePipe } from '@angular/common';
 import { NoticiasServices } from '../../../../services/noticias';
 import { Noticia } from '../../../../interfaces/noticia';
 import { PorrasServices } from '../../../../services/porra';
-import { Porra } from '../../../../interfaces/porras';
+import { Porra } from '../../../../interfaces/porra';
 
 @Component({
   selector: 'app-dashboard',
@@ -51,11 +51,6 @@ export class Dashboard {
   ngOnInit() {
     //guardo si hay un usuario en la sesion
     this.usuario.set(this.authService.obtenerUsuarioSesion());
-
-    //si no hay un usuario en la sesion, redirijo al login
-    if (!this.usuario()) {
-      this.router.navigate(['/login']);
-    }
 
     //llamo a la funcion de obtener la clasificacion
     this.obtenerEquiposLiga();
