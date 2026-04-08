@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Porra } from '../interfaces/porras';
+import { Porra } from '../interfaces/porra';
 
 import { catchError, map, Observable, throwError } from 'rxjs';
 
@@ -45,14 +45,6 @@ export class PorrasServices {
         map((response) => response), // Aseguramos que la respuesta se trate como un objeto Porra
         catchError(this.handleError),
       );
-  }
-
-  //OBTENER TODAS LAS PORRAS DE UN PARTIDO
-  getPorrasPorPartido(partidoId: number): Observable<Porra[]> {
-    return this.http.get<Porra[]>(`${this.URL}/porras/partido/${partidoId}`).pipe(
-      map((response) => response), // Aseguramos que la respuesta se trate como un array de Porra
-      catchError(this.handleError),
-    );
   }
 
   //OBTENER TODAS LAS PORRAS DE UN USUARIO
