@@ -144,6 +144,8 @@ export class Login {
         const posicionGeneralUsuario = response.posicionGeneral;
         //cojo la url de la imagen de perfil del usuario de la respuesta del backend
         const imagenPerfilUsuario = response.imagenPerfil;
+        //cojo el token JWT de la respuesta del backend
+        const tokenUsuario = response.token;
 
         //guardo el usuario en la sesionStorage para poder usarlo en otros componentes
         this.authentication.guardarUsuarioSesion(
@@ -156,6 +158,7 @@ export class Login {
           nulasUsuario,
           posicionGeneralUsuario,
           imagenPerfilUsuario,
+          tokenUsuario,
         );
         //temporizo la redireccion
         setTimeout(() => {
