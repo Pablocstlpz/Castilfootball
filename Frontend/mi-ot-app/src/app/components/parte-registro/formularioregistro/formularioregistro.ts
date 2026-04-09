@@ -57,16 +57,7 @@ export class Registro {
         ],
       ],
       email: ['', [Validators.required, Validators.email]],
-      password: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.pattern(
-            '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$',
-          ),
-        ],
-      ],
+      password: ['', [Validators.required, Validators.minLength(8)]],
     });
   }
 
@@ -92,8 +83,8 @@ export class Registro {
     //cojo los datos del usuario y creo un usuario
     const usuario: Usuario = {
       id: '', //el ID se generará automáticamente en el backend, por lo que se deja vacío aquí
-      nombre: this.nombre.value,
-      email: this.email.value,
+      nombre: this.nombre.value.trim(),
+      email: this.email.value.trim(),
       password: this.password.value,
       puntos: 0, //inicializamos los puntos a 0 para un nuevo usuario
       porras: 0, //inicializamos las porras a 0 para un nuevo usuario

@@ -51,7 +51,18 @@
                 />
                 <!-- MENSAJE DE ERROR -->
                 @if (userForm.get('nombre')?.invalid && userForm.get('nombre')?.touched) {
-                  <mat-error>El nombre es obligatorio</mat-error>
+                  @if (userForm.get('nombre')?.hasError('required')) {
+                    <mat-error>El nombre es obligatorio</mat-error>
+                  }
+                  @if (userForm.get('nombre')?.hasError('minlength')) {
+                    <mat-error>El nombre debe tener al menos 2 caracteres</mat-error>
+                  }
+                  @if (userForm.get('nombre')?.hasError('maxlength')) {
+                    <mat-error>El nombre no puede superar los 150 caracteres</mat-error>
+                  }
+                  @if (userForm.get('nombre')?.hasError('pattern')) {
+                    <mat-error>El nombre solo puede contener letras y espacios</mat-error>
+                  }
                 }
               </mat-form-field>
             </div>
@@ -69,7 +80,12 @@
                 />
                 <!-- MENSAJE DE ERROR -->
                 @if (userForm.get('email')?.invalid && userForm.get('email')?.touched) {
-                  <mat-error>Introduce un email válido</mat-error>
+                  @if (userForm.get('email')?.hasError('required')) {
+                    <mat-error>El email es obligatorio</mat-error>
+                  }
+                  @if (userForm.get('email')?.hasError('email')) {
+                    <mat-error>Introduce un email válido</mat-error>
+                  }
                 }
               </mat-form-field>
             </div>
@@ -88,7 +104,12 @@
                 />
                 <!-- MENSAJE DE ERROR -->
                 @if (userForm.get('password')?.invalid && userForm.get('password')?.touched) {
-                  <mat-error>Mínimo 8 caracteres</mat-error>
+                  @if (userForm.get('password')?.hasError('required')) {
+                    <mat-error>La contraseña es obligatoria</mat-error>
+                  }
+                  @if (userForm.get('password')?.hasError('minlength')) {
+                    <mat-error>La contraseña debe tener al menos 8 caracteres</mat-error>
+                  }
                 }
               </mat-form-field>
             </div>
