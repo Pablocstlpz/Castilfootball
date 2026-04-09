@@ -1,5 +1,10 @@
 using Backend_CSharp.Data; // Asegúrate de que este sea el namespace de tu carpeta Data
 using System.Text.Json;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,12 +40,95 @@ builder.Services.AddCors(options =>
 // Habilitar la caché en memoria (IMemoryCache)
 builder.Services.AddMemoryCache();
 
+//CONFIGURACION DE JWT (MODO SIMPLE)
+//solo necesito la clave para firmar y validar token
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+{
+    throw new InvalidOperationException("Falta configurar Jwt:Key en appsettings/user-secrets");
+}
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            //valido firma y expiración del token
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+            ValidateLifetime = true,
+
+            //modo simple: no validamos issuer/audience
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
+builder.Services.AddAuthorization();
+
+//creo un limitador de peticiones para el login para evitar ataques de fuerza bruta
+builder.Services.AddRateLimiter(options =>
+{
+    //guardo el código de error que quiero devolver cuando se supere el límite (opcional, por defecto es 429 Too Many Requests)
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    //defino una política de limitación de peticiones llamada "LoginRateLimit" que se aplicará al endpoint de login
+    options.AddPolicy("LoginRateLimit", httpContext =>
+    {
+        //defino la clave de partición para el limitador, en este caso usaré la IP del cliente para limitar por IP
+        var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+        //defino el limitador de tipo Fixed Window (ventana fija) que permite un número máximo de intentos en un período de tiempo determinado
+        return RateLimitPartition.GetFixedWindowLimiter(
+            //la clave de partición será la IP del cliente, así cada IP tendrá su propio contador de intentos
+            partitionKey: ip,
+            //defino la configuracion del limitador
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                //limite de intentos permitidos antes de bloquear
+                PermitLimit = 5,                     // 5 intentos
+                //tiempo que dura la ventana de bloqueo después de superar el límite
+                Window = TimeSpan.FromMinutes(1),    // por minuto
+                //si se permiten o no las solicitudes en exceso mientras se espera a que termine la ventana (en este caso no se permiten)
+                QueueLimit = 0,
+                AutoReplenishment = true
+            });
+    });
+
+    //POLITICA PARA ENDPOINTS PUBLICOS DE CLASIFICACION
+    //evita abuso/spam de consultas en rutas públicas
+    options.AddPolicy("ClasificacionRateLimit", httpContext =>
+    {
+        //limito también por IP para repartir cuota por cliente
+        var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: ip,
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                //permito más volumen que login porque son consultas de lectura
+                PermitLimit = 60,                    // 60 peticiones
+                Window = TimeSpan.FromMinutes(1),    // por minuto
+                QueueLimit = 0,
+                AutoReplenishment = true
+            });
+    });
+});
+
 var app = builder.Build();
 
 // --- 2. CONFIGURACIÓN DE REGLAS (MIDDLEWARE) ---
 
 // Activa la política de CORS que creamos arriba
 app.UseCors("PermitirTodo");
+
+// Activa el limitador de peticiones (rate limiter) para que se aplique a las rutas que lo necesiten
+app.UseRateLimiter();
+
+//activo autenticación y autorización para endpoints con [Authorize]
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Mapea las rutas automáticas de tus controladores
 app.MapControllers();
