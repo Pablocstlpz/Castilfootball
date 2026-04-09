@@ -27,6 +27,7 @@ public class Usuario
 
     //verificacion password
     [Required(ErrorMessage = "Debes introducir una contraseña")]
+    [MinLength(8, ErrorMessage = "La contraseña debe tener al menos 8 caracteres")]
     public string Password { get; set; } = null!;
 
     //puntos
