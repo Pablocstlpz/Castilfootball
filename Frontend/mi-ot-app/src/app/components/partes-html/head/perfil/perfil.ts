@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UsuariosServices } from '../../../../services/usuarios';
 import { Authentication } from '../../../../services/authentication';
-import { Usuario } from '../../../../interfaces/usuario';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -62,6 +61,9 @@ export class Perfil implements OnInit {
         // Guardamos los datos frescos del servidor (con el ranking y puntos actualizados por el Trigger)
         this.usuario.set(user);
 
+        // Recupero el token actual para no perder la autorización al refrescar la sesión
+        const tokenActual = this.authService.obtenerTokenSesion() ?? undefined;
+
         // Actualizamos también la sesión local para que el resto de la app esté al día
         this.authService.guardarUsuarioSesion(
           user.nombre,
@@ -73,6 +75,7 @@ export class Perfil implements OnInit {
           user.nulas,
           user.posicionGeneral,
           user.imagenPerfil,
+          tokenActual,
         );
       },
       error: (err) => {
@@ -113,6 +116,8 @@ export class Perfil implements OnInit {
 
           // Actualizamos la sesión
           const u = this.usuario()!;
+          // Recupero el token actual para no perder autorización al guardar cambios en sesión
+          const tokenActual = this.authService.obtenerTokenSesion() ?? undefined;
           this.authService.guardarUsuarioSesion(
             u.nombre,
             u.id,
@@ -123,6 +128,7 @@ export class Perfil implements OnInit {
             u.nulas,
             u.posicionGeneral,
             u.imagenPerfil,
+            tokenActual,
           );
         },
         error: (error) => {
@@ -168,20 +174,19 @@ export class Perfil implements OnInit {
       return;
     }
 
-    //creo el objeto a actualizar con los datos de sesion y el nuevo nombre
-    const usuarioActualizado: Usuario = {
-      ...usuarioSesion,
-      nombre: nombreLimpio,
-    } as Usuario;
+    //variable que guarda el id
+    const id = this.usuario()!.id;
 
     //llamo al servicio para actualizar el nombre
-    this.usuariosService.updateUsuario(usuarioActualizado).subscribe({
+    this.usuariosService.updateUsuario(id, nombreLimpio).subscribe({
       next: () => {
         //actualizo el signal local
         this.usuario.update((prev) => (prev ? { ...prev, nombre: nombreLimpio } : prev));
 
         //actualizo la sesion local
         const usuarioActual = this.usuario()!;
+        // Recupero el token actual para mantener la sesión autenticada
+        const tokenActual = this.authService.obtenerTokenSesion() ?? undefined;
         this.authService.guardarUsuarioSesion(
           usuarioActual.nombre,
           usuarioActual.id,
@@ -192,6 +197,7 @@ export class Perfil implements OnInit {
           usuarioActual.nulas,
           usuarioActual.posicionGeneral,
           usuarioActual.imagenPerfil,
+          tokenActual,
         );
 
         this.snackBar.open('Tu nombre se ha actualizado correctamente.', 'Cerrar', {
