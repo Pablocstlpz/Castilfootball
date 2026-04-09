@@ -1,10 +1,25 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Usuario } from '../interfaces/usuario';
+import { Authentication } from './authentication';
 
 import { catchError, map, Observable, throwError } from 'rxjs';
 
 import { environment } from '../../environments/enviroments';
+
+interface LoginResponse {
+  token: string;
+  expira: string;
+  id: string;
+  nombre: string;
+  puntos: number;
+  porras: number;
+  acertadas: number;
+  falladas: number;
+  nulas: number;
+  imagenPerfil?: string;
+  posicionGeneral: number;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -23,6 +38,24 @@ export class UsuariosServices {
 
   //inyecto el HttpClient para realizar las peticiones HTTP a la API
   private http = inject(HttpClient);
+  //inyecto authentication para leer el token JWT de sesión
+  private authentication = inject(Authentication);
+
+  //creo opciones HTTP con token para endpoints protegidos
+  private getAuthOptions(withJsonContent: boolean = true) {
+    let headers = new HttpHeaders();
+    const token = this.authentication.obtenerTokenSesion();
+
+    if (withJsonContent) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    if (token) {
+      headers = headers.set('Authorization', `Bearer ${token}`);
+    }
+
+    return { headers };
+  }
 
   //OBTENER USUARIOS
   getUsuarios(): Observable<Usuario[]> {
@@ -44,16 +77,16 @@ export class UsuariosServices {
 
   //OBTENER USUARIO POR ID
   getUsuario(id: string): Observable<Usuario> {
-    return this.http.get<Usuario>(`${this.URL}/usuarios/${id}`).pipe(
+    return this.http.get<Usuario>(`${this.URL}/usuarios/${id}`, this.getAuthOptions()).pipe(
       map((response) => response), // Aseguramos que la respuesta se trate como un objeto Usuario
       catchError(this.handleError),
     );
   }
 
   //OBTENER USUARIO POR CORREO
-  getUsuarioCorreo(email: string, password: string): Observable<Usuario> {
+  getUsuarioCorreo(email: string, password: string): Observable<LoginResponse> {
     return this.http
-      .post<Usuario>(`${this.URL}/usuarios/login`, { email: email, password: password })
+      .post<LoginResponse>(`${this.URL}/usuarios/login`, { email: email, password: password })
       .pipe(
         map((response) => response), // Aseguramos que la respuesta se trate como un objeto Usuario
         catchError(this.handleError),
@@ -61,23 +94,33 @@ export class UsuariosServices {
   }
 
   //CREAR USUARIO
-  addUsuario(usuario: Usuario): Observable<{ id: string }> {
+  addUsuario(usuario: Usuario): Observable<{ message: string }> {
     return this.http
-      .post<{ id: string }>(`${this.URL}/usuarios`, usuario, this.httpOptions)
+      .post<{ message: string }>(
+        `${this.URL}/usuarios`,
+        {
+          Name: usuario.nombre,
+          Email: usuario.email,
+          Password: usuario.password,
+        },
+        this.httpOptions,
+      )
       .pipe(catchError(this.handleError));
   }
 
-  //ACTUALIZAR USUARIO
-  updateUsuario(usuario: Usuario): Observable<{ message: string }> {
+  //ACTUALIZAR NOMBRE USUARIO
+  updateUsuario(id: string, nombreNuevo: string): Observable<{ message: string }> {
     return this.http
-      .put<{ message: string }>(`${this.URL}/usuarios/${usuario.id}`, usuario, this.httpOptions)
+      .put<{
+        message: string;
+      }>(`${this.URL}/usuarios/${id}`, { NombreNuevo: nombreNuevo }, this.getAuthOptions())
       .pipe(catchError(this.handleError));
   }
 
   //ELIMINAR USUARIO
   deleteUsuario(id: string): Observable<{ message: string }> {
     return this.http
-      .delete<{ message: string }>(`${this.URL}/usuarios/${id}`, this.httpOptions)
+      .delete<{ message: string }>(`${this.URL}/usuarios/${id}`, this.getAuthOptions())
       .pipe(catchError(this.handleError));
   }
 
@@ -98,7 +141,9 @@ export class UsuariosServices {
 
     // Hago el POST. IMPORTANTE: NO le paso this.httpOptions porque Angular necesita calcular automáticamente el Content-Type para archivos (multipart/form-data)
     return this.http
-      .post<{ url: string }>(`${this.URL}/usuarios/${id}/avatar`, formData)
+      .post<{
+        url: string;
+      }>(`${this.URL}/usuarios/${id}/avatar`, formData, this.getAuthOptions(false))
       .pipe(catchError(this.handleError));
   }
 
@@ -114,7 +159,7 @@ export class UsuariosServices {
       }>(
         `${this.URL}/usuarios/password/${id}`,
         { CurrentPassword: currentPassword, NuevaPassword: nuevaContraseña },
-        this.httpOptions,
+        this.getAuthOptions(),
       )
       .pipe(catchError(this.handleError));
   }
@@ -124,8 +169,16 @@ export class UsuariosServices {
     //muestro el error por consola
     console.log(error);
 
-    //extraigo el mensaje de error de la respuesta del backend, o uso un mensaje genérico si no está disponible
-    const errorMessage = error.error?.message || 'Error desconocido al procesar la solicitud';
+    //extraigo mensaje de error en este orden: error simple, modelstate, message o genérico
+    const backendError = error.error;
+    const modelStateErrors = backendError?.errors
+      ? Object.values(backendError.errors).flat().join(' | ')
+      : '';
+    const errorMessage =
+      backendError?.error ||
+      modelStateErrors ||
+      backendError?.message ||
+      'Error desconocido al procesar la solicitud';
 
     //devuelvo un Observable que emite un error con el mensaje extraído
     return throwError(() => new Error(errorMessage));
