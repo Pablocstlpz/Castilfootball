@@ -5,6 +5,8 @@ using Backend_CSharp.Models;
 
 namespace Backend_CSharp.Controllers;
 
+//ARREGLAR QUE CUANDO ALUIEN TENGA UNA NUEVA FOTO SE CARGUE EN EL CHAT Y NO LA VIEJA CON BUSQUEDA POR ID 
+
 [ApiController]
 [Route("/api/mensajes")] // La ruta base será: /api/mensajes
 public class MensajesController : ControllerBase
