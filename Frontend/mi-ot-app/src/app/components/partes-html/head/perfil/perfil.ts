@@ -14,6 +14,8 @@ import Swal from 'sweetalert2';
   styleUrl: './perfil.css',
 })
 export class Perfil implements OnInit {
+  private readonly passwordPolicyRegex = /^(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$/;
+
   //inyecto el servicio de usuarios para poder obtener los datos del usuario
   private usuariosService = inject(UsuariosServices);
   //inyecto el servicio de autenticación para poder obtener el usuario en sesión
@@ -274,10 +276,10 @@ export class Perfil implements OnInit {
       return;
     }
 
-    if (nuevaLimpia.length < 8) {
+    if (!this.passwordPolicyRegex.test(nuevaLimpia)) {
       Swal.fire({
         title: 'Contraseña inválida',
-        text: 'La nueva contraseña debe tener al menos 8 caracteres.',
+        text: 'La nueva contraseña debe tener al menos 8 caracteres, una mayúscula y un carácter especial.',
         icon: 'warning',
         confirmButtonColor: '#007bff',
       });
