@@ -104,8 +104,8 @@ export class Login {
     const usuarioLocal = this.authentication.obtenerUsuarioSesion();
     //si hay usuario (no es null)
     if (usuarioLocal) {
-      //redirijo a login correcto si hay usuario logueado
-      this.router.navigate(['/logincorrecto']);
+      //redirijo al dashboard si ya hay sesión activa
+      this.router.navigate(['/dashboard']);
     }
   }
 
