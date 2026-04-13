@@ -1,5 +1,5 @@
 import { Component, ElementRef, ViewChild, inject, signal } from '@angular/core';
-import { JorndadaServices } from '../../services/jorndada';
+import { JornadaServices } from '../../services/jornada';
 import { Partido } from '../../interfaces/partido';
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -20,7 +20,7 @@ export class LaJornada {
   @ViewChild('botonCerrarModalPorra') botonCerrarModalPorra?: ElementRef<HTMLButtonElement>;
 
   //inyecto los servicios de jornada para obtener los datos de la jornada actual
-  private jornadaService = inject(JorndadaServices);
+  private jornadaService = inject(JornadaServices);
 
   //inyecto el servicio de autenticación para comprobar si el usuario ha iniciado sesión
   private authService = inject(Authentication);
