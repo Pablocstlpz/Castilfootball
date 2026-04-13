@@ -14,13 +14,15 @@ namespace Backend_CSharp.Models
 
         // Datos del usuario que comenta
         public string UsuarioId { get; set; }
+        [BsonIgnore]
         public string NombreUsuario { get; set; }
+        [BsonIgnore]
         public string ImagenPerfil { get; set; }
 
         // El contenido del comentario
         public string Texto { get; set; }
 
         // Fecha para poder ordenarlos
-        public string? Fecha { get; set; }
+        public DateTime Fecha { get; set; }
     }
 }
