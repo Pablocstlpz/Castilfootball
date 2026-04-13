@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { JorndadaServices } from '../../services/jorndada';
+import { JornadaServices } from '../../services/jornada';
 import { Partido } from '../../interfaces/partido';
 import { DatePipe } from '@angular/common';
 import { MensajesServices } from '../../services/mensajes';
@@ -20,7 +20,7 @@ export class PartidoTS {
   private route = inject(ActivatedRoute);
 
   //inyectar el servicio de jornada para obtener los datos del partido
-  private jornadaService = inject(JorndadaServices);
+  private jornadaService = inject(JornadaServices);
 
   //inyectar el router
   private router = inject(Router);
