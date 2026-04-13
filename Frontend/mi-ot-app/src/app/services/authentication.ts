@@ -4,6 +4,32 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class Authentication {
+  //decodifico payload de JWT (base64url) para leer claim exp
+  private decodificarPayloadJwt(token: string): { exp?: number } | null {
+    try {
+      const partes = token.split('.');
+      if (partes.length < 2) return null;
+
+      const payloadBase64Url = partes[1];
+      const payloadBase64 = payloadBase64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const padding = '='.repeat((4 - (payloadBase64.length % 4)) % 4);
+      const payloadJson = atob(payloadBase64 + padding);
+
+      return JSON.parse(payloadJson);
+    } catch {
+      return null;
+    }
+  }
+
+  //compruebo si el JWT está expirado según claim exp
+  private tokenExpirado(token: string): boolean {
+    const payload = this.decodificarPayloadJwt(token);
+    if (!payload?.exp) return true;
+
+    const ahoraUnix = Math.floor(Date.now() / 1000);
+    return payload.exp <= ahoraUnix;
+  }
+
   //GUARDAR USUARIO EN SESION
   guardarUsuarioSesion(
     nombre: string,
@@ -50,19 +76,38 @@ export class Authentication {
     const datosSesion = sessionStorage.getItem('usuario_castilfootball');
 
     //si hay algo en datosSesion
-    if (datosSesion) {
-      //lo parseo a json para poder usarlo como objeto
-      return JSON.parse(datosSesion);
-    } else {
+    if (!datosSesion) {
       //si no hay nada guardado, devolvemos null
       return null;
     }
+
+    //lo parseo a json para poder usarlo como objeto
+    const usuarioSesion = JSON.parse(datosSesion);
+
+    //si no hay token, no considero sesión autenticada
+    if (!usuarioSesion?.token) {
+      this.cerrarSesion();
+      return null;
+    }
+
+    //si el token expiró, cierro sesión automáticamente
+    if (this.tokenExpirado(usuarioSesion.token)) {
+      this.cerrarSesion();
+      return null;
+    }
+
+    return usuarioSesion;
   }
 
   //obtener token de la sesionStorage, puede devolver string o null
   obtenerTokenSesion(): string | null {
     const usuarioSesion = this.obtenerUsuarioSesion();
     return usuarioSesion?.token ?? null;
+  }
+
+  //compruebo si la sesión actual está autenticada y vigente
+  haySesionActiva(): boolean {
+    return this.obtenerTokenSesion() !== null;
   }
 
   //cerrar sesion
