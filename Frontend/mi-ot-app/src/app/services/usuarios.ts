@@ -1,11 +1,10 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Usuario } from '../interfaces/usuario';
-import { Authentication } from './authentication';
 
 import { catchError, map, Observable, throwError } from 'rxjs';
 
-import { environment } from '../../environments/enviroments';
+import { environment } from '../../environments/environments';
 
 interface LoginResponse {
   token: string;
@@ -38,24 +37,6 @@ export class UsuariosServices {
 
   //inyecto el HttpClient para realizar las peticiones HTTP a la API
   private http = inject(HttpClient);
-  //inyecto authentication para leer el token JWT de sesión
-  private authentication = inject(Authentication);
-
-  //creo opciones HTTP con token para endpoints protegidos
-  private getAuthOptions(withJsonContent: boolean = true) {
-    let headers = new HttpHeaders();
-    const token = this.authentication.obtenerTokenSesion();
-
-    if (withJsonContent) {
-      headers = headers.set('Content-Type', 'application/json');
-    }
-
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
-    }
-
-    return { headers };
-  }
 
   //OBTENER USUARIO RANKING
   getUsuariosRanking(): Observable<Usuario[]> {
@@ -68,7 +49,7 @@ export class UsuariosServices {
 
   //OBTENER USUARIO POR ID
   getUsuario(id: string): Observable<Usuario> {
-    return this.http.get<Usuario>(`${this.URL}/usuarios/${id}`, this.getAuthOptions()).pipe(
+    return this.http.get<Usuario>(`${this.URL}/usuarios/${id}`).pipe(
       map((response) => response), // Aseguramos que la respuesta se trate como un objeto Usuario
       catchError(this.handleError),
     );
@@ -104,14 +85,14 @@ export class UsuariosServices {
     return this.http
       .put<{
         message: string;
-      }>(`${this.URL}/usuarios/${id}`, { NombreNuevo: nombreNuevo }, this.getAuthOptions())
+      }>(`${this.URL}/usuarios/${id}`, { NombreNuevo: nombreNuevo }, this.httpOptions)
       .pipe(catchError(this.handleError));
   }
 
   //ELIMINAR USUARIO
   deleteUsuario(id: string): Observable<{ message: string }> {
     return this.http
-      .delete<{ message: string }>(`${this.URL}/usuarios/${id}`, this.getAuthOptions())
+      .delete<{ message: string }>(`${this.URL}/usuarios/${id}`)
       .pipe(catchError(this.handleError));
   }
 
@@ -127,7 +108,7 @@ export class UsuariosServices {
     return this.http
       .post<{
         url: string;
-      }>(`${this.URL}/usuarios/${id}/avatar`, formData, this.getAuthOptions(false))
+      }>(`${this.URL}/usuarios/${id}/avatar`, formData)
       .pipe(catchError(this.handleError));
   }
 
@@ -143,7 +124,7 @@ export class UsuariosServices {
       }>(
         `${this.URL}/usuarios/password/${id}`,
         { CurrentPassword: currentPassword, NuevaPassword: nuevaContraseña },
-        this.getAuthOptions(),
+        this.httpOptions,
       )
       .pipe(catchError(this.handleError));
   }
