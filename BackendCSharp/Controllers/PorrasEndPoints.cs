@@ -53,13 +53,32 @@ public class PorrasController : ControllerBase
 
         if (porraExistente != null)
         {
-            return BadRequest(new { error = "Ya has registrado un pronóstico para este partido. Usa la opción de actualizar." });
+            return BadRequest(new { error = "Ya hay una porra creada para este partido" });
         }
+
+        //Consultar api para obtener los nombres de los equipos
+        //(opcional, pero mejora la experiencia del usuario)
+        //y fecha
+
+
 
         // CREAR PORRA CON DATOS SEGUROS
         // El backend asigna los datos sensibles, el frontend solo proporciona PartidoId, GolesHome, GolesAway
         var nuevaPorra = new Porra
         {
+            Equipos = new Equipos
+            {
+                Home = new EquipoInfo
+                {
+                    Nombre = porraFrontend.HomeTeam,
+                    EscudoUrl = porraFrontend.ImagenHomeTeam
+                },
+                Away = new EquipoInfo
+                {
+                    Nombre = porraFrontend.AwayTeam,
+                    EscudoUrl = porraFrontend.ImagenAwayTeam
+                }
+            },
             PartidoId = porraFrontend.PartidoId,
             UsuarioId = usuarioId,  // Viene del token, no del frontend
             GolesHome = porraFrontend.GolesHome,
@@ -114,6 +133,19 @@ public class PorrasController : ControllerBase
         var update = Builders<Porra>.Update
             .Set(p => p.GolesHome, porraActualizada.GolesHome)
             .Set(p => p.GolesAway, porraActualizada.GolesAway)
+            .Set(p => p.Equipos, new Equipos
+            {
+                Home = new EquipoInfo
+                {
+                    Nombre = porraActualizada.HomeTeam,
+                    EscudoUrl = porraActualizada.ImagenHomeTeam
+                },
+                Away = new EquipoInfo
+                {
+                    Nombre = porraActualizada.AwayTeam,
+                    EscudoUrl = porraActualizada.ImagenAwayTeam
+                }
+            })
             .Set(p => p.FechaPorra, DateTime.UtcNow.ToString("o")); // Actualizamos la fecha de modificación
 
         var resultado = await _porras.UpdateOneAsync(p => p.Id == id, update);

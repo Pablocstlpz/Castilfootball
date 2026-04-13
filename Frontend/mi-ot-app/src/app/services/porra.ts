@@ -6,6 +6,16 @@ import { catchError, map, Observable, throwError } from 'rxjs';
 
 import { environment } from '../../environments/environments';
 
+interface PorraSendDto {
+  partidoId: number;
+  homeTeam: string;
+  awayTeam: string;
+  imagenHomeTeam: string;
+  imagenAwayTeam: string;
+  golesHome: number;
+  golesAway: number;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -23,17 +33,31 @@ export class PorrasServices {
   //inyecto el HttpClient para realizar las peticiones HTTP a la API
   private http = inject(HttpClient);
 
+  private mapToPorraSendDto(porra: Porra): PorraSendDto {
+    return {
+      partidoId: porra.partidoId,
+      homeTeam: porra.equipos.home.nombre,
+      awayTeam: porra.equipos.away.nombre,
+      imagenHomeTeam: porra.equipos.home.escudoUrl,
+      imagenAwayTeam: porra.equipos.away.escudoUrl,
+      golesHome: porra.golesHome,
+      golesAway: porra.golesAway,
+    };
+  }
+
   //CREAR PORRA
   addPorra(porra: Porra): Observable<{ message: string; porra: Porra }> {
+    const body = this.mapToPorraSendDto(porra);
     return this.http
-      .post<{ message: string; porra: Porra }>(`${this.URL}/porras`, porra, this.httpOptions)
+      .post<{ message: string; porra: Porra }>(`${this.URL}/porras`, body, this.httpOptions)
       .pipe(catchError(this.handleError));
   }
 
   //ACTUALIZAR PORRA
   updatePorra(id: string, porra: Porra): Observable<{ message: string }> {
+    const body = this.mapToPorraSendDto(porra);
     return this.http
-      .put<{ message: string }>(`${this.URL}/porras/${id}`, porra, this.httpOptions)
+      .put<{ message: string }>(`${this.URL}/porras/${id}`, body, this.httpOptions)
       .pipe(catchError(this.handleError));
   }
 
