@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { Injectable, inject } from '@angular/core';
 import { Noticia } from '../interfaces/noticia';
 import { catchError, map, Observable, throwError } from 'rxjs';
-import { environment } from '../../environments/enviroments';
+import { environment } from '../../environments/environments';
 
 @Injectable({
   providedIn: 'root',
