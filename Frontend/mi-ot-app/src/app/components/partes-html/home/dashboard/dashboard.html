@@ -1,285 +1,289 @@
 <!-- DIV GENERAL -->
 <div class="container py-5 mt-4">
-  <!-- FILA -->
-  <div class="row align-items-end mb-5 g-4">
-    <!-- BIENVENIDA -->
-    <div class="col-lg-5 text-white text-center text-lg-start">
-      <!-- TÍTULO BIENVENIDA -->
-      <h1 class="display-5 fw-bold mb-2">¡Hola, {{ usuario()!.nombre | titlecase }}!</h1>
-      <!-- DESCRIPCION BIENVENIDA -->
-      <p class="fs-5 opacity-75 mb-0">Tu resumen de la jornada está listo.</p>
-    </div>
-
-    <!-- ESTADISTICAS DE USUARIO -->
-    <div class="col-lg-7 d-flex justify-content-center justify-content-lg-end">
-      <!-- ESTRUCTURA FILA -->
-      <div class="row g-3 w-100" style="max-width: 55.5%">
-        <!-- TARJETA 1 -->
-        <div class="col-sm-6">
-          <!-- CONTENIDO -->
-          <div
-            class="card bg-dark text-white border-0 border-bottom border-danger border-4 p-3 h-100 shadow-sm"
-          >
-            <!-- PUNTOS TOTALES DEL USUARIO -->
-            <p class="small text-uppercase fw-bold opacity-75 mb-1">Puntos Totales</p>
-            <!-- VALOR -->
-            <p class="fs-4 fw-bold mb-0">{{ usuario()!.puntos }}</p>
-          </div>
-        </div>
-        <!-- TARJETA 2 -->
-        <div class="col-sm-6">
-          <!-- CONTENIDO -->
-          <div
-            class="card bg-dark text-white border-0 border-bottom border-light border-4 p-3 h-100 shadow-sm"
-          >
-            <!-- RANKING GENERAL -->
-            <p class="small text-uppercase fw-bold opacity-75 mb-1">Ranking</p>
-            <!-- VALOR -->
-            <p class="fs-4 fw-bold mb-0">#{{ usuario()!.posicionGeneral }}</p>
-          </div>
-        </div>
+  @if (usuario(); as u) {
+    <!-- FILA -->
+    <div class="row align-items-end mb-5 g-4">
+      <!-- BIENVENIDA -->
+      <div class="col-lg-5 text-white text-center text-lg-start">
+        <!-- TÍTULO BIENVENIDA -->
+        <h1 class="display-5 fw-bold mb-2">¡Hola, {{ u.nombre | titlecase }}!</h1>
+        <!-- DESCRIPCION BIENVENIDA -->
+        <p class="fs-5 opacity-75 mb-0">Tu resumen de la jornada está listo.</p>
       </div>
-    </div>
-  </div>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <div class="row g-5">
-    <!-- CONTENIDO -->
-    <div class="col-lg-8">
-      <!-- PORRA -->
-      <div
-        class="card bg-dark text-white border-0 mb-5 overflow-hidden position-relative"
-        style="min-height: 300px"
-      >
-        <!-- IMAGEN DE FONDO -->
-        <img
-          src="https://images.unsplash.com/photo-1518605368461-1ee7c5108fb4?auto=format&fit=crop&q=80&w=1000"
-          class="position-absolute w-100 h-100 opacity-50"
-          style="object-fit: cover"
-          alt="Estadio"
-        />
-        <!-- CAPA DE GRADIENTE -->
-        <div
-          class="position-absolute w-100 h-100"
-          style="background: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent)"
-        ></div>
-
-        <!-- CONTENIDO PORRA -->
-        <div class="card-img-overlay d-flex flex-column justify-content-center p-4 p-md-5">
-          <!-- ICONO -->
-          <i class="bi bi-controller text-danger display-4 mb-3"></i>
-          <!-- TITULO -->
-          <h2 class="display-6 fw-bold text-uppercase mb-3">La Jornada en Juego</h2>
-          <!-- DESCRIPCION -->
-          <p class="fs-6 mb-4" style="max-width: 500px">
-            Predice resultados, desafía a tus amigos en el chat global y escala posiciones en la
-            clasificación de la jornada actual.
-          </p>
-          <!-- BOTONES -->
-          <div class="d-flex gap-3">
-            <!-- BOTON REDIRECCION PORRA -->
-            <a
-              class="btn btn-danger fw-bold text-uppercase px-4 rounded-pill"
-              routerLink="/la-jornada"
+      <!-- ESTADISTICAS DE USUARIO -->
+      <div class="col-lg-7 d-flex justify-content-center justify-content-lg-end">
+        <!-- ESTRUCTURA FILA -->
+        <div class="row g-3 w-100" style="max-width: 55.5%">
+          <!-- TARJETA 1 -->
+          <div class="col-sm-6">
+            <!-- CONTENIDO -->
+            <div
+              class="card bg-dark text-white border-0 border-bottom border-danger border-4 p-3 h-100 shadow-sm"
             >
-              Jugar Ahora
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- TITULO DE NOTICIAS -->
-      <h3 class="h5 fw-bold text-white text-uppercase mb-4">
-        <!-- ICONO -->
-        <i class="bi bi-newspaper text-danger me-2"></i>
-        <!-- TITULO Y REDIRECCION A NOTICIAS -->
-        <u routerLink="/noticias" style="cursor: pointer">Actualidad de la Grada</u>
-      </h3>
-
-      <!-- NOTICIAS -->
-      <div class="row g-4">
-        <!-- BUCLE QUE RECORRE LAS NOTICIAS OBTENIDAS EN EL TS -->
-        @for (noticia of noticias(); track noticia.id) {
-          <!-- DIV NOTICIA -->
-          <div class="col-md-6">
-            <!-- DIV CONTENIDO -->
-            <div class="card bg-dark text-white h-100 overflow-hidden">
-              <!-- IMAGEN DE LA NOTICIA -->
-              <img
-                [src]="noticia.imagenUrl"
-                class="card-img-top"
-                style="height: 180px; object-fit: cover"
-                [alt]="noticia.titulo"
-              />
-              <!-- CONTENIDO -->
-              <div class="card-body d-flex flex-column">
-                <!-- TÍTULO -->
-                <h5 class="fw-bold mb-3">{{ noticia.titulo }}</h5>
-                <!-- BOTON REDIRECCION A ESA NOTICIA EXACTA -->
-                <a
-                  [routerLink]="['/noticias', noticia.id]"
-                  class="text-danger fw-bold text-uppercase text-decoration-none mt-auto"
-                >
-                  Leer más <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
+              <!-- PUNTOS TOTALES DEL USUARIO -->
+              <p class="small text-uppercase fw-bold opacity-75 mb-1">Puntos Totales</p>
+              <!-- VALOR -->
+              <p class="fs-4 fw-bold mb-0">{{ u.puntos }}</p>
             </div>
           </div>
-          <!-- SI ESTA VACIO -->
-        } @empty {
-          <!-- MENSAJE DE CARGA -->
-          <div class="col-12 text-center py-4 text-white-50">
-            <!-- SPINNER -->
-            <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
-            Cargando titulares...
+          <!-- TARJETA 2 -->
+          <div class="col-sm-6">
+            <!-- CONTENIDO -->
+            <div
+              class="card bg-dark text-white border-0 border-bottom border-light border-4 p-3 h-100 shadow-sm"
+            >
+              <!-- RANKING GENERAL -->
+              <p class="small text-uppercase fw-bold opacity-75 mb-1">Ranking</p>
+              <!-- VALOR -->
+              <p class="fs-4 fw-bold mb-0">#{{ u.posicionGeneral }}</p>
+            </div>
           </div>
-        }
+        </div>
       </div>
     </div>
 
-    <!-- DIV CLASIFICACIÓN -->
-    <div class="col-lg-4">
-      <!-- ESTRUCTURA DE LA CLASIFICACIÓN -->
-      <div class="card bg-dark text-white p-4 mb-4">
-        <!-- PARTE SUPERIOR CLASIFICACION -->
-        <div class="d-flex justify-content-between align-items-center mb-4">
-          <!-- TÍTULO -->
-          <h5 class="fw-bold mb-0" routerLink="/clasificacion" style="cursor: pointer">
-            <u>Clasificación LaLiga</u>
-          </h5>
-          <!-- BADGE LIVE -->
-          <span class="badge btn-laliga rounded-5">LIVE</span>
-        </div>
-
-        <!-- CABECERA DE LA CLASIFICACIÓN -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="row g-5">
+      <!-- CONTENIDO -->
+      <div class="col-lg-8">
+        <!-- PORRA -->
         <div
-          class="d-flex justify-content-between text-uppercase opacity-75 mb-2 pb-1 border-bottom"
+          class="card bg-dark text-white border-0 mb-5 overflow-hidden position-relative"
+          style="min-height: 300px"
         >
-          <!-- CABECERA -->
-          <span>Pos / Equipo</span>
-          <span>Pts</span>
+          <!-- IMAGEN DE FONDO -->
+          <img
+            src="https://images.unsplash.com/photo-1518605368461-1ee7c5108fb4?auto=format&fit=crop&q=80&w=1000"
+            class="position-absolute w-100 h-100 opacity-50"
+            style="object-fit: cover"
+            alt="Estadio"
+          />
+          <!-- CAPA DE GRADIENTE -->
+          <div
+            class="position-absolute w-100 h-100"
+            style="background: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent)"
+          ></div>
+
+          <!-- CONTENIDO PORRA -->
+          <div class="card-img-overlay d-flex flex-column justify-content-center p-4 p-md-5">
+            <!-- ICONO -->
+            <i class="bi bi-controller text-danger display-4 mb-3"></i>
+            <!-- TITULO -->
+            <h2 class="display-6 fw-bold text-uppercase mb-3">La Jornada en Juego</h2>
+            <!-- DESCRIPCION -->
+            <p class="fs-6 mb-4" style="max-width: 500px">
+              Predice resultados, desafía a tus amigos en el chat global y escala posiciones en la
+              clasificación de la jornada actual.
+            </p>
+            <!-- BOTONES -->
+            <div class="d-flex gap-3">
+              <!-- BOTON REDIRECCION PORRA -->
+              <a
+                class="btn btn-danger fw-bold text-uppercase px-4 rounded-pill"
+                routerLink="/la-jornada"
+              >
+                Jugar Ahora
+              </a>
+            </div>
+          </div>
         </div>
 
-        <!-- BUCLE QUE RECORRE LA CLASIFICACIÓN OBTENIDA DEL TS -->
-        @for (equipo of clasificacion(); track equipo.team.id) {
-          <!-- FILA DE CADA EQUIPO CON REDIRECCION A ESE EQUIPO -->
-          <div
-            class="d-flex justify-content-between align-items-center py-2 border-bottom"
-            [routerLink]="['/clasificacion', equipo.team.id]"
-            style="cursor: pointer"
-          >
-            <!-- CONTENIDO DE LA FILA -->
-            <div class="d-flex align-items-center gap-3">
-              <!-- POSICIÓN -->
-              <span class="fw-bold">{{ equipo.position }}</span>
-              <!-- ESCUDO Y NOMBRE DEL EQUIPO -->
-              <img [src]="equipo.team.crest" width="22" height="22" />
-              <!-- NOMBRE DEL EQUIPO -->
-              <span class="fw-semibold text-truncate" style="max-width: 140px">{{
-                equipo.team.name
-              }}</span>
+        <!-- TITULO DE NOTICIAS -->
+        <h3 class="h5 fw-bold text-white text-uppercase mb-4">
+          <!-- ICONO -->
+          <i class="bi bi-newspaper text-danger me-2"></i>
+          <!-- TITULO Y REDIRECCION A NOTICIAS -->
+          <u routerLink="/noticias" style="cursor: pointer">Actualidad de la Grada</u>
+        </h3>
+
+        <!-- NOTICIAS -->
+        <div class="row g-4">
+          <!-- BUCLE QUE RECORRE LAS NOTICIAS OBTENIDAS EN EL TS -->
+          @for (noticia of noticias(); track noticia.id) {
+            <!-- DIV NOTICIA -->
+            <div class="col-md-6">
+              <!-- DIV CONTENIDO -->
+              <div class="card bg-dark text-white h-100 overflow-hidden">
+                <!-- IMAGEN DE LA NOTICIA -->
+                <img
+                  [src]="noticia.imagenUrl"
+                  class="card-img-top"
+                  style="height: 180px; object-fit: cover"
+                  [alt]="noticia.titulo"
+                />
+                <!-- CONTENIDO -->
+                <div class="card-body d-flex flex-column">
+                  <!-- TÍTULO -->
+                  <h5 class="fw-bold mb-3">{{ noticia.titulo }}</h5>
+                  <!-- BOTON REDIRECCION A ESA NOTICIA EXACTA -->
+                  <a
+                    [routerLink]="['/noticias', noticia.id]"
+                    class="text-danger fw-bold text-uppercase text-decoration-none mt-auto"
+                  >
+                    Leer más <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
             </div>
-            <!-- PUNTOS -->
-            <span class="fw-bold text-danger fs-5">{{ equipo.points }}</span>
-          </div>
-          <!-- SI ESTA VACIO -->
-        } @empty {
-          <!-- MENSAJE DE CARGA -->
-          <div class="text-center py-3 opacity-75">Cargando Top 5...</div>
-        }
+            <!-- SI ESTA VACIO -->
+          } @empty {
+            <!-- MENSAJE DE CARGA -->
+            <div class="col-12 text-center py-4 text-white-50">
+              <!-- SPINNER -->
+              <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
+              Cargando titulares...
+            </div>
+          }
+        </div>
       </div>
 
-      <!-- MIS PORRAS -->
-      <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 shadow-lg w-100">
-        <div class="card-body p-4">
-          <h5
-            class="fw-bold mb-4 text-uppercase text-white d-flex align-items-center gap-2"
-            style="letter-spacing: 1px; font-size: 1.1rem"
+      <!-- DIV CLASIFICACIÓN -->
+      <div class="col-lg-4">
+        <!-- ESTRUCTURA DE LA CLASIFICACIÓN -->
+        <div class="card bg-dark text-white p-4 mb-4">
+          <!-- PARTE SUPERIOR CLASIFICACION -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <!-- TÍTULO -->
+            <h5 class="fw-bold mb-0" routerLink="/clasificacion" style="cursor: pointer">
+              <u>Clasificación LaLiga</u>
+            </h5>
+            <!-- BADGE LIVE -->
+            <span class="badge btn-laliga rounded-5">LIVE</span>
+          </div>
+
+          <!-- CABECERA DE LA CLASIFICACIÓN -->
+          <div
+            class="d-flex justify-content-between text-uppercase opacity-75 mb-2 pb-1 border-bottom"
           >
-            <i class="bi bi-ticket-detailed-fill text-danger"></i> Mis Últimas Porras
-          </h5>
+            <!-- CABECERA -->
+            <span>Pos / Equipo</span>
+            <span>Pts</span>
+          </div>
 
-          <div class="d-flex flex-column gap-3">
-            @if (porrasUsuario().length === 0) {
-              <div class="text-center py-5 text-white-50">
-                <i class="bi bi-inbox fs-1 mb-2 d-block opacity-25"></i>
-                <small class="fw-bold text-uppercase" style="letter-spacing: 1px">
-                  Aún no has hecho pronósticos
-                </small>
+          <!-- BUCLE QUE RECORRE LA CLASIFICACIÓN OBTENIDA DEL TS -->
+          @for (equipo of clasificacion(); track equipo.team.id) {
+            <!-- FILA DE CADA EQUIPO CON REDIRECCION A ESE EQUIPO -->
+            <div
+              class="d-flex justify-content-between align-items-center py-2 border-bottom"
+              [routerLink]="['/clasificacion', equipo.team.id]"
+              style="cursor: pointer"
+            >
+              <!-- CONTENIDO DE LA FILA -->
+              <div class="d-flex align-items-center gap-3">
+                <!-- POSICIÓN -->
+                <span class="fw-bold">{{ equipo.position }}</span>
+                <!-- ESCUDO Y NOMBRE DEL EQUIPO -->
+                <img [src]="equipo.team.crest" width="22" height="22" />
+                <!-- NOMBRE DEL EQUIPO -->
+                <span class="fw-semibold text-truncate" style="max-width: 140px">{{
+                  equipo.team.name
+                }}</span>
               </div>
-            } @else {
-              @for (porra of porrasUsuario(); track porra.id) {
-                <div
-                  class="position-relative p-3 rounded-3 border-start border-4 bg-black bg-opacity-25 shadow-sm"
-                  [class.border-warning]="!porra.procesada"
-                  [class.border-success]="porra.procesada && porra.puntosGanados > 0"
-                  [class.border-danger]="porra.procesada && porra.puntosGanados === 0"
-                >
-                  <div class="position-absolute top-0 end-0 p-2">
-                    @if (!porra.procesada) {
-                      <i
-                        class="bi bi-clock-fill text-warning fs-6 opacity-75"
-                        title="Pendiente"
-                      ></i>
-                    } @else if (porra.puntosGanados > 0) {
-                      <span class="badge bg-success text-uppercase"
-                        >+{{ porra.puntosGanados }} pts</span
-                      >
-                    } @else {
-                      <i
-                        class="bi bi-x-circle-fill text-danger fs-6 opacity-75"
-                        title="Fallada"
-                      ></i>
-                    }
-                  </div>
+              <!-- PUNTOS -->
+              <span class="fw-bold text-danger fs-5">{{ equipo.points }}</span>
+            </div>
+            <!-- SI ESTA VACIO -->
+          } @empty {
+            <!-- MENSAJE DE CARGA -->
+            <div class="text-center py-3 opacity-75">Cargando Top 5...</div>
+          }
+        </div>
 
-                  <div class="d-flex align-items-center justify-content-between pt-1">
-                    <div class="d-flex flex-column align-items-center" style="width: 35%">
-                      <img
-                        [src]="porra.equipos.home.escudoUrl"
-                        [alt]="porra.equipos.home.nombre"
-                        style="width: 40px; height: 40px; object-fit: contain"
-                        class="mb-2"
-                      />
-                      <span
-                        class="text-white fw-semibold text-center text-truncate w-100"
-                        style="font-size: 0.8rem"
-                        [title]="porra.equipos.home.nombre"
-                      >
-                        {{ porra.equipos.home.nombre }}
-                      </span>
-                    </div>
+        <!-- MIS PORRAS -->
+        <div
+          class="card bg-dark border border-secondary border-opacity-25 rounded-4 shadow-lg w-100"
+        >
+          <div class="card-body p-4">
+            <h5
+              class="fw-bold mb-4 text-uppercase text-white d-flex align-items-center gap-2"
+              style="letter-spacing: 1px; font-size: 1.1rem"
+            >
+              <i class="bi bi-ticket-detailed-fill text-danger"></i> Mis Últimas Porras
+            </h5>
 
-                    <div
-                      class="bg-dark border border-secondary border-opacity-25 rounded-3 px-3 py-1 text-center shadow-sm"
-                    >
-                      <span class="fw-bold fs-5 text-white" style="white-space: nowrap">
-                        {{ porra.golesHome }} - {{ porra.golesAway }}
-                      </span>
-                    </div>
-
-                    <div class="d-flex flex-column align-items-center" style="width: 35%">
-                      <img
-                        [src]="porra.equipos.away.escudoUrl"
-                        [alt]="porra.equipos.away.nombre"
-                        style="width: 40px; height: 40px; object-fit: contain"
-                        class="mb-2"
-                      />
-                      <span
-                        class="text-white fw-semibold text-center text-truncate w-100"
-                        style="font-size: 0.8rem"
-                        [title]="porra.equipos.away.nombre"
-                      >
-                        {{ porra.equipos.away.nombre }}
-                      </span>
-                    </div>
-                  </div>
+            <div class="d-flex flex-column gap-3">
+              @if (porrasUsuario().length === 0) {
+                <div class="text-center py-5 text-white-50">
+                  <i class="bi bi-inbox fs-1 mb-2 d-block opacity-25"></i>
+                  <small class="fw-bold text-uppercase" style="letter-spacing: 1px">
+                    Aún no has hecho pronósticos
+                  </small>
                 </div>
+              } @else {
+                @for (porra of porrasUsuario(); track porra.id) {
+                  <div
+                    class="position-relative p-3 rounded-3 border-start border-4 bg-black bg-opacity-25 shadow-sm"
+                    [class.border-warning]="!porra.procesada"
+                    [class.border-success]="porra.procesada && porra.puntosGanados > 0"
+                    [class.border-danger]="porra.procesada && porra.puntosGanados === 0"
+                  >
+                    <div class="position-absolute top-0 end-0 p-2">
+                      @if (!porra.procesada) {
+                        <i
+                          class="bi bi-clock-fill text-warning fs-6 opacity-75"
+                          title="Pendiente"
+                        ></i>
+                      } @else if (porra.puntosGanados > 0) {
+                        <span class="badge bg-success text-uppercase"
+                          >+{{ porra.puntosGanados }} pts</span
+                        >
+                      } @else {
+                        <i
+                          class="bi bi-x-circle-fill text-danger fs-6 opacity-75"
+                          title="Fallada"
+                        ></i>
+                      }
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between pt-1">
+                      <div class="d-flex flex-column align-items-center" style="width: 35%">
+                        <img
+                          [src]="porra.equipos.home.escudoUrl"
+                          [alt]="porra.equipos.home.nombre"
+                          style="width: 40px; height: 40px; object-fit: contain"
+                          class="mb-2"
+                        />
+                        <span
+                          class="text-white fw-semibold text-center text-truncate w-100"
+                          style="font-size: 0.8rem"
+                          [title]="porra.equipos.home.nombre"
+                        >
+                          {{ porra.equipos.home.nombre }}
+                        </span>
+                      </div>
+
+                      <div
+                        class="bg-dark border border-secondary border-opacity-25 rounded-3 px-3 py-1 text-center shadow-sm"
+                      >
+                        <span class="fw-bold fs-5 text-white" style="white-space: nowrap">
+                          {{ porra.golesHome }} - {{ porra.golesAway }}
+                        </span>
+                      </div>
+
+                      <div class="d-flex flex-column align-items-center" style="width: 35%">
+                        <img
+                          [src]="porra.equipos.away.escudoUrl"
+                          [alt]="porra.equipos.away.nombre"
+                          style="width: 40px; height: 40px; object-fit: contain"
+                          class="mb-2"
+                        />
+                        <span
+                          class="text-white fw-semibold text-center text-truncate w-100"
+                          style="font-size: 0.8rem"
+                          [title]="porra.equipos.away.nombre"
+                        >
+                          {{ porra.equipos.away.nombre }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                }
               }
-            }
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  }
 </div>
