@@ -57,15 +57,6 @@ export class UsuariosServices {
     return { headers };
   }
 
-  //OBTENER USUARIOS
-  getUsuarios(): Observable<Usuario[]> {
-    // El método getUsuarios devuelve un Observable que emitirá un array de objetos Usuario. Este método se encarga de realizar una petición GET al endpoint correspondiente para obtener la lista de usuarios.
-    return this.http.get<Usuario[]>(`${this.URL}/usuarios`).pipe(
-      map((response) => response), // Aseguramos que la respuesta se trate como un array de Usuario
-      catchError(this.handleError),
-    );
-  }
-
   //OBTENER USUARIO RANKING
   getUsuariosRanking(): Observable<Usuario[]> {
     // El método getUsuariosRanking devuelve un Observable que emitirá un array de objetos Usuario. Este método se encarga de realizar una petición GET al endpoint correspondiente para obtener la lista de usuarios.
@@ -121,13 +112,6 @@ export class UsuariosServices {
   deleteUsuario(id: string): Observable<{ message: string }> {
     return this.http
       .delete<{ message: string }>(`${this.URL}/usuarios/${id}`, this.getAuthOptions())
-      .pipe(catchError(this.handleError));
-  }
-
-  //ELIMINAR USUARIO POR CORREO
-  deleteUsuarioCorreo(correo: string): Observable<{ message: string }> {
-    return this.http
-      .delete<{ message: string }>(`${this.URL}/usuarios/correo/${correo}`, this.httpOptions)
       .pipe(catchError(this.handleError));
   }
 
