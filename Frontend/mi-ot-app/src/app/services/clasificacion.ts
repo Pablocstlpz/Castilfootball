@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { environment } from '../../environments/enviroments';
+import { environment } from '../../environments/environments';
 import { Equipo } from '../interfaces/equipo';
 import { Club } from '../interfaces/club';
 
