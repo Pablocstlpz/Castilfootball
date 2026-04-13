@@ -3,6 +3,7 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace Backend_CSharp.Models
 {
+    [BsonIgnoreExtraElements]
     public class Mensaje
     {
         [BsonId]
