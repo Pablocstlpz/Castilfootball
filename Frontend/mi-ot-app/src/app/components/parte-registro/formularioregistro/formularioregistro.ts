@@ -57,7 +57,14 @@ export class Registro {
         ],
       ],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(8)]],
+      password: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.pattern('^(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$'),
+        ],
+      ],
     });
   }
 
