@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from '../../environments/enviroments';
 import { Mensaje } from '../interfaces/mensaje';
+import { Authentication } from './authentication';
 
 @Injectable({
   providedIn: 'root',
@@ -18,8 +19,26 @@ export class MensajesServices {
     }),
   };
 
-  // inyecto el HttpClient para realizar las peticiones HTTP a la API
+  //inyecto el HttpClient para realizar las peticiones HTTP a la API
   private http = inject(HttpClient);
+  //inyecto authentication para leer el token JWT de sesión
+  private authentication = inject(Authentication);
+
+  //creo opciones HTTP con token para endpoints protegidos
+  private getAuthOptions(withJsonContent: boolean = true) {
+    let headers = new HttpHeaders();
+    const token = this.authentication.obtenerTokenSesion();
+
+    if (withJsonContent) {
+      headers = headers.set('Content-Type', 'application/json');
+    }
+
+    if (token) {
+      headers = headers.set('Authorization', `Bearer ${token}`);
+    }
+
+    return { headers };
+  }
 
   // 1. OBTENER TODOS LOS MENSAJES DE UN PARTIDO
   getMensajesPorPartido(partidoId: number): Observable<Mensaje[]> {
@@ -30,13 +49,12 @@ export class MensajesServices {
   }
 
   // 2. AÑADIR UN COMENTARIO
-  addMensaje(mensaje: Mensaje): Observable<{ message: string; mensaje: Mensaje }> {
-    // Hace un POST a /api/mensajes
+  addMensaje(texto: string, partidoId: number): Observable<{ message: string }> {
+    // Hace un POST a /api/mensajes con autenticación
     return this.http
       .post<{
         message: string;
-        mensaje: Mensaje;
-      }>(`${this.URL}/mensajes`, mensaje, this.httpOptions)
+      }>(`${this.URL}/mensajes`, { texto: texto, partidoId: partidoId }, this.getAuthOptions())
       .pipe(catchError(this.handleError));
   }
 
