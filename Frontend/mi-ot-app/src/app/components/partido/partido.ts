@@ -96,17 +96,9 @@ export class PartidoTS {
     const input = document.getElementById('comentarioInput') as HTMLTextAreaElement;
 
     if (input && input.value.trim() !== '') {
-      const nuevoMensaje: Mensaje = {
-        id: '', // El ID será asignado por el backend
-        partidoId: this.partido()!.id,
-        usuarioId: usuarioSesion.id,
-        nombreUsuario: usuarioSesion.nombre,
-        imagenPerfil: usuarioSesion.imagenPerfil || '',
-        texto: input.value.trim(),
-        fecha: new Date().toISOString(),
-      };
+      const nuevoMensaje = input.value.trim();
 
-      this.mensajesService.addMensaje(nuevoMensaje).subscribe({
+      this.mensajesService.addMensaje(nuevoMensaje, this.partido()!.id).subscribe({
         next: (response) => {
           console.log(response.message);
           //actualizar la lista de mensajes para incluir el nuevo mensaje
