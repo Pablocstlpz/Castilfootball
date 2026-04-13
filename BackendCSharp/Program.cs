@@ -26,14 +26,25 @@ builder.Services.AddHttpClient<Backend_CSharp.Controllers.ClasificacionControlle
 // y se comparta en todos los controladores.
 builder.Services.AddSingleton<MongoDbService>();
 
-// Configura CORS: Abre las puertas para que Angular pueda entrar
+// Configura CORS con allowlist de orígenes permitidos
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>()
+    ?.Where(origin => !string.IsNullOrWhiteSpace(origin))
+    .ToArray() ?? Array.Empty<string>();
+
+if (allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException("Debes configurar al menos un origen en Cors:AllowedOrigins.");
+}
+
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("PermitirTodo", policy =>
+    options.AddPolicy("FrontendOrigins", policy =>
     {
-        policy.AllowAnyOrigin()   // Permite que Angular conecte desde cualquier puerto
-              .AllowAnyHeader()   // Permite enviar datos en el cuerpo (JSON)
-              .AllowAnyMethod();  // Permite GET, POST, PUT, DELETE
+        policy.WithOrigins(allowedOrigins)
+              .AllowAnyHeader()
+              .AllowAnyMethod();
     });
 });
 
@@ -121,7 +132,7 @@ var app = builder.Build();
 // --- 2. CONFIGURACIÓN DE REGLAS (MIDDLEWARE) ---
 
 // Activa la política de CORS que creamos arriba
-app.UseCors("PermitirTodo");
+app.UseCors("FrontendOrigins");
 
 // Activa el limitador de peticiones (rate limiter) para que se aplique a las rutas que lo necesiten
 app.UseRateLimiter();
