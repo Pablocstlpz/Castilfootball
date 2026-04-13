@@ -42,7 +42,7 @@ public class UsuariosController : ControllerBase
     public UsuariosController(MongoDbService mongo, IConfiguration config)
     {
         //me conecto a la colección Usuarios
-        _usuarios = mongo.GetCollection<Usuario>("Usuarios");
+        _usuarios = mongo.GetCollection<Usuario>("usuarios");
 
         //me conecto a la colección porras
         _porras = mongo.GetCollection<Porra>("porras");
