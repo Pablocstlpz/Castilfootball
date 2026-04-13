@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using Backend_CSharp.Data;
 using Backend_CSharp.Models;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace Backend_CSharp.Controllers;
 
@@ -17,38 +19,36 @@ public class PorrasController : ControllerBase
         _porras = mongo.GetCollection<Porra>("porras");
     }
 
-    // 0. OBTENER TODAS LAS PORRAS
-    // GET: /api/porras
-    [HttpGet]
-    public async Task<ActionResult<List<Porra>>> GetAll()
-    {
-        var porras = await _porras.Find(_ => true).ToListAsync();
-
-        if (porras.Count == 0) return NotFound("No hay porras registradas");
-
-        return Ok(porras);
-    }
-
     // 1. CREAR UNA PORRA (Hacer una apuesta)
     // POST: /api/porras
     [HttpPost]
-    public async Task<IActionResult> Post(Porra nuevaPorra)
+    [Authorize]
+    public async Task<IActionResult> Post([FromBody] PorraSend porraFrontend)
     {
-        if (DateTime.UtcNow >= nuevaPorra.FechaPartido.ToUniversalTime())
+        // Extraer el UsuarioId del token JWT (seguro, no viene del frontend)
+        var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        // VALIDACION TOKEN
+        if (usuarioId == null)
         {
-            return BadRequest(new { error = "Demasiado tarde, el partido ya ha empezado." });
+            return Unauthorized(new { message = "Token inválido" });
         }
 
-        // Validamos que los datos (goles, IDs) sean correctos según el modelo
+        // VALIDACION MODELO
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
 
-        // VALIDACIÓN CLAVE: Un usuario solo puede tener UNA porra por partido
+        // VALIDACION: El partido no debe haber empezado
+        // TODO: Consultar la API de football-data para validar la fecha real del partido
+        // Por ahora no tenemos forma de validar esto desde el PartidoId
+        // (Se puede implementar agregando una colección de "Partidos" en MongoDB o consultando la API externa)
+
+        // VALIDACION CLAVE: Un usuario solo puede tener UNA porra por partido
         var porraExistente = await _porras.Find(p =>
-            p.UsuarioId == nuevaPorra.UsuarioId &&
-            p.PartidoId == nuevaPorra.PartidoId
+            p.UsuarioId == usuarioId &&
+            p.PartidoId == porraFrontend.PartidoId
         ).FirstOrDefaultAsync();
 
         if (porraExistente != null)
@@ -56,10 +56,18 @@ public class PorrasController : ControllerBase
             return BadRequest(new { error = "Ya has registrado un pronóstico para este partido. Usa la opción de actualizar." });
         }
 
-        // Asignamos la fecha actual en el servidor por seguridad
-        nuevaPorra.FechaPorra = DateTime.UtcNow.ToString("o"); // Formato ISO 8601
-        nuevaPorra.Procesada = false;
-        nuevaPorra.PuntosGanados = 0;
+        // CREAR PORRA CON DATOS SEGUROS
+        // El backend asigna los datos sensibles, el frontend solo proporciona PartidoId, GolesHome, GolesAway
+        var nuevaPorra = new Porra
+        {
+            PartidoId = porraFrontend.PartidoId,
+            UsuarioId = usuarioId,  // Viene del token, no del frontend
+            GolesHome = porraFrontend.GolesHome,
+            GolesAway = porraFrontend.GolesAway,
+            FechaPorra = DateTime.UtcNow.ToString("o"),  // Fecha actual en servidor
+            Procesada = false,  // El sistema marca como procesada después del partido
+            PuntosGanados = 0   // Se calcula automáticamente después del partido
+        };
 
         // Guardamos en la base de datos
         await _porras.InsertOneAsync(nuevaPorra);
@@ -70,13 +78,34 @@ public class PorrasController : ControllerBase
     // 2. ACTUALIZAR UNA PORRA (Si se arrepiente antes del partido)
     // PUT: /api/porras/{id}
     [HttpPut("{id}")]
-    public async Task<IActionResult> Put(string id, [FromBody] Porra porraActualizada)
+    [Authorize]
+    public async Task<IActionResult> Put(string id, [FromBody] PorraSend porraActualizada)
     {
+        // Extraer el UsuarioId del token para validar que es el dueño
+        var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (usuarioId == null)
+        {
+            return Unauthorized(new { message = "Token inválido" });
+        }
+
+        // VALIDACION MODELO
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
         var existe = await _porras.Find(p => p.Id == id).FirstOrDefaultAsync();
 
         if (existe == null)
         {
             return NotFound(new { error = "Porra no encontrada." });
+        }
+
+        // VALIDACION DE PROPIEDAD: Solo el usuario que creó la porra puede actualizarla
+        if (existe.UsuarioId != usuarioId)
+        {
+            return Forbid("No puedes actualizar la porra de otro usuario");
         }
 
         // Opcional: Aquí podrías validar si el partido ya ha empezado consultando la API
@@ -89,7 +118,10 @@ public class PorrasController : ControllerBase
 
         var resultado = await _porras.UpdateOneAsync(p => p.Id == id, update);
 
-        if (resultado.ModifiedCount == 0) return BadRequest(new { error = "No se pudo actualizar el pronóstico." });
+        if (resultado.ModifiedCount == 0)
+        {
+            return BadRequest(new { error = "No se pudo actualizar el pronóstico." });
+        }
 
         return Ok(new { message = "Pronóstico actualizado con éxito" });
     }
@@ -98,8 +130,23 @@ public class PorrasController : ControllerBase
     // GET: /api/porras/partido/{partidoId}/usuario/{usuarioId}
     // Útil para que Angular sepa si debe mostrar los botones de "+" y "-" o el resultado que ya apostó
     [HttpGet("partido/{partidoId}/usuario/{usuarioId}")]
+    [Authorize]
     public async Task<ActionResult<Porra>> GetPorraUsuarioPartido(int partidoId, string usuarioId)
     {
+        // Extraer el UsuarioId del token JWT para validar propiedad
+        var usuarioIdToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (usuarioIdToken == null)
+        {
+            return Unauthorized(new { message = "Token inválido" });
+        }
+
+        // VALIDACION DE PROPIEDAD: Solo puede ver su propia porra
+        if (usuarioIdToken != usuarioId)
+        {
+            return Forbid("No puedes ver porras de otro usuario");
+        }
+
         var porra = await _porras.Find(p =>
             p.PartidoId == partidoId &&
             p.UsuarioId == usuarioId
@@ -113,21 +160,26 @@ public class PorrasController : ControllerBase
         return Ok(porra);
     }
 
-    // 4. OBTENER TODAS LAS PORRAS DE UN PARTIDO (Para estadísticas de la comunidad)
-    // GET: /api/porras/partido/{partidoId}
-    [HttpGet("partido/{partidoId}")]
-    public async Task<ActionResult<List<Porra>>> GetPorrasPorPartido(int partidoId)
-    {
-        var porras = await _porras.Find(p => p.PartidoId == partidoId).ToListAsync();
-
-        return Ok(porras);
-    }
-
     // 5. OBTENER EL HISTORIAL DE PORRAS DE UN USUARIO (Para su perfil)
     // GET: /api/porras/usuario/{usuarioId}
     [HttpGet("usuario/{usuarioId}")]
+    [Authorize]
     public async Task<ActionResult<List<Porra>>> GetPorrasPorUsuario(string usuarioId)
     {
+        // Extraer el UsuarioId del token JWT para validar propiedad
+        var usuarioIdToken = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (usuarioIdToken == null)
+        {
+            return Unauthorized(new { message = "Token inválido" });
+        }
+
+        // VALIDACION DE PROPIEDAD: Solo puede ver su propio historial
+        if (usuarioIdToken != usuarioId)
+        {
+            return Forbid("No puedes ver el historial de porras de otro usuario");
+        }
+
         // Buscamos las porras y las ordenamos por fecha de apuesta (las más recientes primero)
         var porras = await _porras.Find(p => p.UsuarioId == usuarioId)
             .SortByDescending(p => p.FechaPorra)
