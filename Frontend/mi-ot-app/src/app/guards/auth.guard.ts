@@ -10,9 +10,7 @@ export class AuthGuard implements CanActivate {
   ) {}
 
   canActivate(): boolean | UrlTree {
-    const usuarioSesion = this.authService.obtenerUsuarioSesion();
-
-    if (usuarioSesion) {
+    if (this.authService.haySesionActiva()) {
       return true;
     }
 
