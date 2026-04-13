@@ -4,7 +4,7 @@ import { Porra } from '../interfaces/porra';
 
 import { catchError, map, Observable, throwError } from 'rxjs';
 
-import { environment } from '../../environments/enviroments';
+import { environment } from '../../environments/environments';
 
 @Injectable({
   providedIn: 'root',
