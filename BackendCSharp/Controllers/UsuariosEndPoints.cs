@@ -12,6 +12,7 @@ using System.Security.Claims;
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Backend_CSharp.Controllers;
 
@@ -19,6 +20,9 @@ namespace Backend_CSharp.Controllers;
 [Route("/api/usuarios")] // La ruta base será: /api/usuarios
 public class UsuariosController : ControllerBase
 {
+    //mínimo 8 caracteres, al menos 1 mayúscula y 1 carácter especial
+    private static readonly Regex PasswordPolicyRegex = new(@"^(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$", RegexOptions.Compiled);
+
     //colección de usuarios en MongoDB
     private readonly IMongoCollection<Usuario> _usuarios;
 
@@ -72,6 +76,12 @@ public class UsuariosController : ControllerBase
 
         //si coincide, el usuario puede operar sobre ese recurso
         return !string.IsNullOrWhiteSpace(userIdToken) && userIdToken == id;
+    }
+
+    //valido regla de contraseña fuerte en un único punto
+    private static bool CumplePoliticaPassword(string password)
+    {
+        return !string.IsNullOrWhiteSpace(password) && PasswordPolicyRegex.IsMatch(password);
     }
 
     //GENERAR TOKEN JWT (MODO SIMPLE)
@@ -237,6 +247,7 @@ public class UsuariosController : ControllerBase
         [Required(ErrorMessage = "Debes introducir una contraseña")]
         //valida longitud mínima de contraseña
         [MinLength(8, ErrorMessage = "La contraseña debe tener al menos 8 caracteres")]
+        [RegularExpression(@"^(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$", ErrorMessage = "La contraseña debe tener al menos 8 caracteres, una mayúscula y un carácter especial")]
         //campo donde se guarda la contraseña en claro (antes de hashear)
         public string Password { get; set; } = null!;
 
@@ -251,9 +262,13 @@ public class UsuariosController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] RegisterRequest request)
     {
-      //VERIFICACIONES
+        //VERIFICACIONES
         //valido modelo
-        if (!ModelState.IsValid) return BadRequest(ModelState);
+        if (!ModelState.IsValid)
+        {
+            //si no es válido, devuelvo errores de validación
+            return BadRequest(ModelState);
+        }
 
         //normalizo email para evitar mayúsculas/minúsculas distintas
         var email = request.Email.Trim().ToLowerInvariant();
@@ -269,11 +284,11 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "El nombre es obligatorio." });
         }
 
-        //si password muy corta
-        if (password.Length < 8)
+        //si password no cumple la política de seguridad
+        if (!CumplePoliticaPassword(password))
         {
-            //devuelvo error si la contraseña no llega al mínimo
-            return BadRequest(new { error = "La contraseña debe tener al menos 8 caracteres." });
+            //devuelvo error si no cumple mínimos de seguridad
+            return BadRequest(new { error = "La contraseña debe tener al menos 8 caracteres, una mayúscula y un carácter especial." });
         }
 
         //busco si ya hay usuario con este email
@@ -527,10 +542,10 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "Debes indicar tu contraseña actual." });
         }
 
-        //valido nueva contraseña mínima
-        if (string.IsNullOrWhiteSpace(request.NuevaPassword) || request.NuevaPassword.Length < 8)
+        //valido política de nueva contraseña
+        if (!CumplePoliticaPassword(request.NuevaPassword))
         {
-            return BadRequest(new { error = "La nueva contraseña debe tener al menos 8 caracteres." });
+            return BadRequest(new { error = "La nueva contraseña debe tener al menos 8 caracteres, una mayúscula y un carácter especial." });
         }
 
         //busco usuario
