@@ -5,128 +5,140 @@ using System.Net.Http.Json;
 namespace Backend_CSharp.Controllers
 {
     [ApiController]
+    //ruta base comun para todos los endpoints de este controlador
     [Route("api/clasificacion")]
+    //activo limitador de peticiones para este controlador
     [EnableRateLimiting("ClasificacionRateLimit")]
     public class ClasificacionController : ControllerBase
     {
+        //variable para guardar el cliente HTTP que usamos para llamar a football-data
         private readonly HttpClient _http;
 
         //RESPUESTA DEL HELPER API
-        //uso esta clase simple para devolver datos o error sin tuplas
+        //esta clase sirve para devolver datos o error de forma uniforme
         private class RespuestaApi
         {
-            //guardo datos como dynamic para acceder de forma más directa
+            //si la llamada va bien, aquí guardo el JSON recibido
             public dynamic? Datos { get; set; }
+
+            //si la llamada falla, aquí guardo el IActionResult de error preparado
             public IActionResult? Error { get; set; }
         }
 
+        //constructor del controlador
+        //inyecto HttpClient para llamadas externas e IConfiguration para leer appsettings/secrets
         public ClasificacionController(HttpClient http, IConfiguration config)
         {
+            //guardo en la variable de clase el cliente HTTP inyectado
             _http = http;
 
-            //VERIFICACION DE BASE URL FOOTBALL
-            //leo la url base desde configuración para no dejarla fija en código
+            //VERIFICACION BASE URL FOOTBALL API
+            //leo la url base desde configuración
             var urlApi = config["FootballApi:BaseUrl"];
 
-            //si falta o viene vacía, lanzo error controlado al arrancar
+            //si no existe o viene vacía, detengo arranque con error claro
             if (string.IsNullOrWhiteSpace(urlApi))
             {
                 throw new InvalidOperationException("FootballApi:BaseUrl no está configurada en el servidor.");
             }
 
-            //si la url no es válida, lanzo error claro
+            //valido que la url tenga formato absoluto correcto
             if (!Uri.TryCreate(urlApi, UriKind.Absolute, out var uriApi))
             {
                 throw new InvalidOperationException("FootballApi:BaseUrl no tiene un formato de URL válido.");
             }
 
-            //si todo está bien, guardo la base address en el cliente HTTP
+            //asigno la base address al cliente HTTP
             _http.BaseAddress = uriApi;
 
-            //VERIFICACION DE API KEY FOOTBALL
+            //VERIFICACION API KEY FOOTBALL API
             //leo la api key desde configuración
             var tokenApi = config["FootballApi:ApiKey"];
 
-            //si no existe o viene vacía, lanzo error controlado al arrancar
-            //así evitamos peticiones rotas en runtime difíciles de diagnosticar
+            //si no existe o está vacía, lanzo error para evitar peticiones inválidas
             if (string.IsNullOrWhiteSpace(tokenApi))
             {
                 throw new InvalidOperationException("FootballApi:ApiKey no está configurada en el servidor.");
             }
 
-            //CONTROL DE CABECERA TOKEN
-            //si por cualquier motivo ya existe la cabecera, la elimino primero
-            //para evitar duplicados o errores al volver a configurar este cliente
+            //si ya hay un token configurado en este cliente, lo elimino para no duplicar cabecera
             if (_http.DefaultRequestHeaders.Contains("X-Auth-Token"))
             {
                 _http.DefaultRequestHeaders.Remove("X-Auth-Token");
             }
 
-            //añado la cabecera de token de forma segura
-            //TryAddWithoutValidation devuelve false si no se pudo añadir
+            //añado el token de autenticación en cabecera
+            //si falla la inserción, lanzo error controlado
             if (!_http.DefaultRequestHeaders.TryAddWithoutValidation("X-Auth-Token", tokenApi))
             {
                 throw new InvalidOperationException("No se pudo configurar la cabecera X-Auth-Token.");
             }
         }
 
+        //OBTENER CLASIFICACION
+        //metodo GET - api/clasificacion
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            //llamo al helper común para pedir JSON de forma segura
+            //llamo al helper para pedir la clasificación de forma segura
             var res = await PedirDatosApi("competitions/PD/standings", "clasificación");
+
+            //si el helper ya trae error preparado, lo devuelvo directamente
             if (res.Error != null) return res.Error;
 
             try
             {
-                //con dynamic accedo directo a standings -> table
+                //de la respuesta extraigo standings -> [0] -> table
                 var tabla = res.Datos.GetProperty("standings")[0].GetProperty("table");
 
-                // 2. Devolvemos tabla de clasificación
+                //devuelvo solo la tabla al frontend
                 return Ok(tabla);
             }
             catch (Exception)
             {
-                //si la estructura no viene como esperamos, devolvemos error controlado
+                //si la estructura no coincide con la esperada, devuelvo error controlado
                 return StatusCode(502, new { error = "La respuesta de clasificación no trae la estructura esperada (standings/table)." });
             }
         }
 
-        //OBTENER DATOS EQUIPO
+        //OBTENER DATOS DE UN EQUIPO
+        //metodo GET - api/clasificacion/{id}
         [HttpGet("{id}")]
         public async Task<IActionResult> GetEquipo(int id)
         {
-            //VERIFICACION DE ID
-            //si el id es menor o igual que 0, corto la ejecución porque no es válido
+            //valido que el id sea mayor de 0
             if (id <= 0)
             {
+                //si no lo es, devuelvo error de validación
                 return BadRequest(new { error = "El id del equipo debe ser mayor que 0." });
             }
 
-            //llamo al helper común para pedir JSON de forma segura
+            //llamo al helper para pedir el equipo por id
             var res = await PedirDatosApi($"teams/{id}", "equipos");
+
+            //si viene error del helper, lo devuelvo tal cual
             if (res.Error != null) return res.Error;
 
-            // 2. Devolvemos TODO el JSON
+            //si todo va bien, devuelvo el JSON completo del equipo
             return Ok(res.Datos);
         }
 
         //HELPER COMUN PARA LLAMADAS HTTP EXTERNAS
-        //centralizo el try/catch para no repetirlo en todos los endpoints
+        //centralizo aquí el try/catch para evitar repetir lógica en cada endpoint
         private async Task<RespuestaApi> PedirDatosApi(string ruta, string contexto)
         {
             try
             {
-                //hago la petición HTTP al proveedor externo y la deserializo como dynamic
+                //hago petición GET al proveedor externo y deserializo en dynamic
                 var datos = await _http.GetFromJsonAsync<dynamic>(ruta);
 
-                //si todo va bien, devuelvo datos
+                //si se obtuvo respuesta correcta, devuelvo datos sin error
                 return new RespuestaApi { Datos = datos };
             }
             catch (HttpRequestException)
             {
-                //este error suele ser por conexión caída, DNS, SSL o respuesta HTTP problemática
-                //devuelvo 503 porque el problema está en el servicio externo o conectividad
+                //error típico de conexión/red/HTTP externo
+                //devuelvo 503 porque el problema está en servicio externo o conectividad
                 return new RespuestaApi
                 {
                     Error = StatusCode(503, new { error = $"No se pudo conectar con el proveedor de {contexto}." })
@@ -134,7 +146,7 @@ namespace Backend_CSharp.Controllers
             }
             catch (TaskCanceledException)
             {
-                //este error suele indicar timeout (la API tardó demasiado)
+                //error típico de timeout
                 //devuelvo 504 para indicar tiempo de espera agotado
                 return new RespuestaApi
                 {
@@ -143,8 +155,8 @@ namespace Backend_CSharp.Controllers
             }
             catch (Exception)
             {
-                //cualquier otro error no previsto lo controlo aquí para no romper el endpoint
-                //devuelvo 500 porque es un error interno no clasificado
+                //cualquier otro error no previsto
+                //devuelvo 500 como error interno genérico
                 return new RespuestaApi
                 {
                     Error = StatusCode(500, new { error = $"Error interno al obtener datos de {contexto}." })
