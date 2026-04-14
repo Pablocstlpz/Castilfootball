@@ -8,10 +8,11 @@ import { MensajesServices } from '../../services/mensajes';
 import { Mensaje } from '../../interfaces/mensaje';
 import { Authentication } from '../../services/authentication';
 import { Router } from '@angular/router';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-partido',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, MatSnackBarModule],
   templateUrl: './partido.html',
   styleUrl: './partido.css',
 })
@@ -36,6 +37,8 @@ export class PartidoTS {
 
   //inyectar el servicio de autenticación para obtener el usuario en sesión
   private authService = inject(Authentication);
+  //inyectar snackBar para avisos al usuario
+  private snackBar = inject(MatSnackBar);
 
   //al iniciar el componente
   ngOnInit() {
@@ -95,9 +98,27 @@ export class PartidoTS {
 
     const input = document.getElementById('comentarioInput') as HTMLTextAreaElement;
 
-    if (input && input.value.trim() !== '') {
-      const nuevoMensaje = input.value.trim();
+    const nuevoMensaje = input?.value.trim() ?? '';
 
+    if (!nuevoMensaje) {
+      this.snackBar.open('El comentario no puede estar vacío.', 'Cerrar', {
+        duration: 3000,
+        horizontalPosition: 'right',
+        verticalPosition: 'top',
+      });
+      return;
+    }
+
+    if (nuevoMensaje.length > 500) {
+      this.snackBar.open('El comentario no puede tener más de 500 caracteres.', 'Cerrar', {
+        duration: 3500,
+        horizontalPosition: 'right',
+        verticalPosition: 'top',
+      });
+      return;
+    }
+
+    if (input) {
       this.mensajesService.addMensaje(nuevoMensaje, this.partido()!.id).subscribe({
         next: (response) => {
           console.log(response.message);

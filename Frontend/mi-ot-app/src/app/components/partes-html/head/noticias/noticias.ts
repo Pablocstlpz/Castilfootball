@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NoticiasServices } from '../../../../services/noticias';
 import { Noticia } from '../../../../interfaces/noticia';
@@ -21,6 +21,21 @@ export class Noticias {
 
   //creo un signal para almacenar las noticias que se van a mostrar en la página
   noticias = signal<Noticia[]>([]);
+  //signal para controlar el filtro seleccionado en el select
+  categoriaFiltro = signal('todas');
+  //signal para diferenciar carga inicial de una lista vacía por filtro
+  cargando = signal(true);
+
+  noticiasFiltradas = computed(() => {
+    const filtro = this.normalizarTexto(this.categoriaFiltro());
+    const lista = this.noticias();
+
+    if (filtro === 'todas') {
+      return lista;
+    }
+
+    return lista.filter((noticia) => this.normalizarTexto(noticia.categoria) === filtro);
+  });
 
   //cuando carga el componente
   ngOnInit() {
@@ -46,12 +61,27 @@ export class Noticias {
         );
         //las guardo en el signal
         this.noticias.set(data);
+        this.cargando.set(false);
       },
       //si hay error
       error: (error) => {
         //muestro el error por consola
         console.error('Error al obtener las noticias:', error);
+        this.cargando.set(false);
       },
     });
+  }
+
+  cambiarCategoria(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    this.categoriaFiltro.set(select.value);
+  }
+
+  private normalizarTexto(texto: string): string {
+    return texto
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
   }
 }
