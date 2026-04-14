@@ -1,170 +1,133 @@
-<!-- ENCABEZADO -->
 <header class="container py-5 mt-5">
-  <!-- CONTENIDO DEL ENCABEZADO -->
-  <div class="row justify-content-center text-center">
-    <!-- COLUMNA DEL TÍTULO -->
+  <div class="row">
     <div class="col-lg-10">
-      <!-- TÍTULO -->
+      <span class="text-laliga fw-bold text-uppercase tracking-widest small mb-2 d-block">
+        Technical Overview
+      </span>
       <h1 class="display-4 fw-bold mb-3 text-white">
-        Sobre <span class="text-laliga">CastilFootball</span>
+        CastilFootball: Gamificación y Gestión Deportiva
       </h1>
-      <!-- DESCRIPCIÓN -->
-      <p class="text-secondary-custom fs-5">
-        Proyecto Final de Grado Superior en Desarrollo de Aplicaciones Web (DAW).
+      <p class="text-secondary-custom fs-5 mb-0" style="max-width: 850px">
+        Plataforma Full-Stack diseñada para la gestión de pronósticos deportivos, integrando módulos
+        de interacción social y procesamiento de datos en tiempo real.
       </p>
-      <!-- LINEA DIVISORIA -->
-      <hr class="border-secondary opacity-25 w-25 mx-auto" />
+      <hr class="border-secondary opacity-25 w-25 mt-4 mb-0" />
     </div>
   </div>
 </header>
 
-<!-- SECCION CON EL CONTENIDO PRINCIPAL -->
-<section class="container mb-5">
-  <!-- FILA DE CONTENIDO -->
-  <div class="row justify-content-center">
-    <!-- COLUMNA DEL CONTENIDO PRINCIPAL -->
-    <div class="col-lg-9">
-      <!-- CONTENIDO DE LA SECCION -->
-      <div class="card card-live p-4 p-md-5">
-        <!-- TITULO -->
-        <h2 class="h4 fw-bold text-white mb-4">¿Por qué nace este proyecto?</h2>
-        <!-- PARRAFO -->
-        <p class="text-secondary-custom">
-          CastilFootball es el resultado de un proceso de aprendizaje intensivo. El objetivo
-          principal ha sido **entrenar y consolidar capacidades Full-stack** utilizando las
-          tecnologías más demandadas actualmente en el sector.
-        </p>
-        <!-- PARRAFO -->
-        <p class="text-secondary-custom">
-          Este proyecto se ha centrado especialmente en el **consumo de APIs externas** para obtener
-          datos de fútbol en tiempo real, la gestión de bases de datos NoSQL y la creación de una
-          interfaz de usuario reactiva y moderna. Representa un reto técnico personal para simular
-          un entorno de producción real.
-        </p>
+<section class="container mb-5 py-4">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <h2 class="h4 fw-bold text-white mb-4">Funcionalidades y Lógica de Negocio</h2>
 
-        <!-- CARDS DE TECNOLOGIAS -->
-        <div class="row g-3 mt-3">
-          <!-- CARD 1 -->
-          <div class="col-md-6">
-            <!-- ICONO Y TEXTO -->
-            <div class="p-3 rounded-3" style="background-color: #0a0a0a; border: 1px solid #333">
-              <!-- ICONO DE API -->
-              <i class="bi bi-api text-laliga me-2"></i>
-              <!-- TEXTO -->
-              <span class="small text-white">Consumo de API REST</span>
-            </div>
-          </div>
-          <!-- CARD 2 -->
-          <div class="col-md-6">
-            <!-- ICONO Y TEXTO -->
-            <div class="p-3 rounded-3" style="background-color: #0a0a0a; border: 1px solid #333">
-              <!-- ICONO DE SEGURIDAD -->
-              <i class="bi bi-shield-check text-laliga me-2"></i>
-              <!-- TEXTO -->
-              <span class="small text-white">Seguridad y JWT</span>
-            </div>
-          </div>
-        </div>
+      <div class="mb-4">
+        <h3 class="h6 fw-bold text-white text-uppercase">Pronósticos y Jornadas</h3>
+        <p class="text-secondary-custom small">
+          El núcleo del sistema permite realizar apuestas sobre marcadores de fútbol real. La
+          aplicación consume datos de una API externa para validar resultados y cerrar jornadas de
+          forma asíncrona, permitiendo un control total sobre el estado de cada "porra".
+        </p>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="h6 fw-bold text-white text-uppercase">Algoritmo de Ranking</h3>
+        <p class="text-secondary-custom small">
+          Implementación de una lógica de puntuación automatizada (3 puntos por acierto exacto, 1
+          por tendencia). El sistema recalcula la clasificación global tras cada partido,
+          gestionando criterios de desempate por volumen de aciertos.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="h6 fw-bold text-white text-uppercase">Chat e Interacción Social</h3>
+        <p class="text-secondary-custom small">
+          Módulo de comunicación en tiempo real segmentado por partido, junto a un panel de noticias
+          dinámico que centraliza la actualidad deportiva para el usuario.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-4 offset-lg-1">
+      <div class="p-4 rounded-3 border border-secondary border-opacity-25 bg-dark">
+        <h3 class="h6 fw-bold text-white mb-3 text-uppercase">Arquitectura Técnica</h3>
+        <ul class="list-unstyled text-secondary-custom small mb-0 d-flex flex-column gap-2">
+          <li><i class="bi bi-layers me-2 text-laliga"></i> Angular 21 (Standalone)</li>
+          <li><i class="bi bi-server me-2 text-laliga"></i> .NET 10 Web API Core</li>
+          <li><i class="bi bi-database me-2 text-laliga"></i> MongoDB (NoSQL)</li>
+          <li><i class="bi bi-shield-lock me-2 text-laliga"></i> JWT & Rate Limiting</li>
+          <li><i class="bi bi-cloud-upload me-2 text-laliga"></i> Cloudinary CDN</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- STACK TECNOLÓGICO -->
-<section class="container py-5">
-  <!-- TÍTULO -->
-  <div class="text-center mb-5">
-    <h2 class="h5 text-uppercase fw-bold text-laliga tracking-widest">Stack Tecnológico</h2>
-  </div>
-
-  <!-- CARDS DE TECNOLOGIAS -->
+<section class="container mb-5 py-4">
+  <h2 class="h4 fw-bold text-white mb-4">Implementación Técnica</h2>
   <div class="row g-4">
-    <!-- CARD 1 -->
-    <div class="col-md-3">
-      <!-- ICONO Y TEXTO -->
-      <div class="card h-100 feature-card p-4 text-center">
-        <!-- ICONO -->
-        <i class="bi bi-code-square text-laliga fs-1 mb-3"></i>
-        <!-- TITULO -->
-        <h3 class="h6 fw-bold text-white">Frontend</h3>
-        <!-- DESCRIPCION -->
-        <p class="footer-text-muted small mb-0">Angular y Typescript para la lógica de cliente.</p>
-      </div>
-    </div>
-    <!-- CARD 2 -->
-    <div class="col-md-3">
-      <!-- ICONO Y TEXTO -->
-      <div class="card h-100 feature-card p-4 text-center">
-        <!-- ICONO -->
-        <i class="bi bi-server text-laliga fs-1 mb-3"></i>
-        <!-- TITULO -->
-        <h3 class="h6 fw-bold text-white">Backend</h3>
-        <!-- DESCRIPCION -->
-        <p class="footer-text-muted small mb-0">API robusta construida con .NET y C#.</p>
-      </div>
-    </div>
-    <!-- CARD 3 -->
-    <div class="col-md-3">
-      <!-- ICONO Y TEXTO -->
-      <div class="card h-100 feature-card p-4 text-center">
-        <!-- ICONO -->
-        <i class="bi bi-database text-laliga fs-1 mb-3"></i>
-        <!-- TITULO -->
-        <h3 class="h6 fw-bold text-white">Base de Datos</h3>
-        <!-- DESCRIPCION -->
+    <div class="col-md-4">
+      <div
+        class="p-4 rounded-2 h-100"
+        style="background-color: #161616; border-left: 3px solid #ff4b44"
+      >
+        <h3 class="h6 fw-bold text-white text-uppercase mb-2">Diseño de API</h3>
         <p class="footer-text-muted small mb-0">
-          MongoDB para una gestión flexible de usuarios y porras.
+          Uso de <strong>DTOs</strong> para la transferencia de datos y desacoplamiento de la base
+          de datos. Gestión centralizada de excepciones y respuestas HTTP semánticas.
         </p>
       </div>
     </div>
-    <!-- CARD 4 -->
-    <div class="col-md-3">
-      <!-- ICONO Y TEXTO -->
-      <div class="card h-100 feature-card p-4 text-center">
-        <!-- ICONO -->
-        <i class="bi bi-bootstrap text-laliga fs-1 mb-3"></i>
-        <!-- TITULO -->
-        <h3 class="h6 fw-bold text-white">Diseño</h3>
-        <!-- DESCRIPCION -->
+    <div class="col-md-4">
+      <div
+        class="p-4 rounded-2 h-100"
+        style="background-color: #161616; border-left: 3px solid #ff4b44"
+      >
+        <h3 class="h6 fw-bold text-white text-uppercase mb-2">Seguridad</h3>
         <p class="footer-text-muted small mb-0">
-          Bootstrap 5 para una interfaz responsive y limpia.
+          Hasheo de credenciales con <strong>BCrypt</strong>. Control de acceso mediante validación
+          de <em>Ownership</em> para impedir la manipulación de recursos entre usuarios.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div
+        class="p-4 rounded-2 h-100"
+        style="background-color: #161616; border-left: 3px solid #ff4b44"
+      >
+        <h3 class="h6 fw-bold text-white text-uppercase mb-2">Reactividad</h3>
+        <p class="footer-text-muted small mb-0">
+          Uso extensivo de <strong>RxJS</strong> en el frontend para la gestión de flujos asíncronos
+          y <strong>Guards</strong> de Angular para la protección perimetral de rutas.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SECCION DE DESARROLLADOR -->
-<section class="container py-5 mb-5">
-  <!-- CONTENIDO -->
+<section class="container py-5 border-top border-secondary border-opacity-10 text-center">
   <div class="row justify-content-center">
-    <!-- INFO DEL DESARROLLADOR -->
-    <div class="col-lg-6 text-center">
-      <!-- TITULO -->
-      <h2 class="h4 fw-bold text-white mb-3">Desarrollado por</h2>
-      <!-- NOMBRE -->
-      <h3 class="display-6 fw-bold text-laliga mb-3">Pablo Castillo</h3>
-      <!-- CARGO -->
-      <p class="footer-text-muted">Estudiante de 2º de DAW - Promoción 2026</p>
-      <!-- REDES SOCIALES -->
-      <div class="d-flex justify-content-center gap-3 mt-4">
-        <!-- GITHUB -->
-        <a href="#" class="btn btn-outline-custom btn-sm"><i class="bi bi-github"></i> GitHub</a>
-        <!-- LINKEDIN -->
-        <a href="#" class="btn btn-outline-custom btn-sm"
-          ><i class="bi bi-linkedin"></i> LinkedIn</a
+    <div class="col-lg-6">
+      <h2 class="h3 fw-bold text-white mb-2">Pablo Castillo</h2>
+      <p class="text-secondary-custom mb-4">
+        Estudiante de Desarrollo de Aplicaciones Web (DAW) en el <strong>I.E.S. Trassierra</strong>.
+      </p>
+      <div class="d-flex justify-content-center gap-3">
+        <a
+          href="TU_ENLACE_GITHUB"
+          target="_blank"
+          class="btn btn-outline-light px-4 py-2 fw-bold text-uppercase rounded-1 small"
         >
+          <i class="bi bi-github me-2"></i> GitHub
+        </a>
+        <a
+          href="TU_ENLACE_LINKEDIN"
+          target="_blank"
+          class="btn btn-laliga px-4 py-2 fw-bold text-uppercase rounded-1 small"
+        >
+          <i class="bi bi-linkedin me-2"></i> LinkedIn
+        </a>
       </div>
     </div>
   </div>
-</section>
-
-<!-- SECCION DE LLAMADA A LA ACCION -->
-<section class="container py-5 text-center border-top border-secondary border-opacity-10">
-  <!-- TEXTO -->
-  <p class="text-secondary-custom mb-4 small">¿Quieres ver el proyecto en funcionamiento?</p>
-  <!-- BOTÓN REDIRECCION PAGINA INICIO -->
-  <button routerLink="/" class="btn btn-laliga px-5 py-2 fw-bold text-uppercase">
-    Volver a la Grada
-  </button>
 </section>

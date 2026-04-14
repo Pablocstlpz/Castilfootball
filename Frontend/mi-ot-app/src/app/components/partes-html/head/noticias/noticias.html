@@ -23,12 +23,16 @@
         >Filtrar Contenido</label
       >
       <!-- SELECT -->
-      <select class="form-select bg-dark text-white border-secondary shadow-sm">
-        <option>Todas las categorías</option>
-        <option>Fichajes</option>
-        <option>Pre-Partido</option>
-        <option>Análisis Táctico</option>
-        <option>Institucional</option>
+      <select
+        class="form-select bg-dark text-white border-secondary shadow-sm"
+        [value]="categoriaFiltro()"
+        (change)="cambiarCategoria($event)"
+      >
+        <option value="todas">Todas las categorías</option>
+        <option value="fichajes">Fichajes</option>
+        <option value="pre-partido">Pre-Partido</option>
+        <option value="analisis tactico">Análisis Táctico</option>
+        <option value="institucional">Institucional</option>
       </select>
     </div>
   </div>
@@ -36,7 +40,7 @@
   <!-- APARTADO DE MOSTRAR NOTICIAS -->
   <div class="row g-4">
     <!-- FOR PARA RECORRER NOTICIAS OBTENIDAS EN EL TS -->
-    @for (news of noticias(); track news.id) {
+    @for (news of noticiasFiltradas(); track news.id) {
       <!-- CARD DE NOTICIA -->
       <div class="col-md-6 col-lg-4">
         <!-- ESTRUCTURA -->
@@ -92,11 +96,17 @@
       </div>
       <!-- SI ESTA VACIO -->
     } @empty {
-      <!-- MUESTRO QUE ESTA CARGANDO LA ACTUALIDAD -->
-      <div class="col-12 text-center py-5">
-        <div class="spinner-border text-danger mb-3" role="status"></div>
-        <h4 class="text-white">Cargando la actualidad...</h4>
-      </div>
+      @if (cargando()) {
+        <!-- MUESTRO QUE ESTA CARGANDO LA ACTUALIDAD -->
+        <div class="col-12 text-center py-5">
+          <div class="spinner-border text-danger mb-3" role="status"></div>
+          <h4 class="text-white">Cargando la actualidad...</h4>
+        </div>
+      } @else {
+        <div class="col-12 text-center py-5">
+          <h4 class="text-white">No hay noticias para esta categoría.</h4>
+        </div>
+      }
     }
   </div>
 </div>
