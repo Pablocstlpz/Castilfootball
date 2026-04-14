@@ -4,90 +4,108 @@ using System.Net.Http.Json;
 namespace Backend_CSharp.Controllers
 {
     [ApiController]
+    //ruta que tendran en comun todos los endpoints de este controlador
     [Route("api/jornada")]
     public class JornadaController : ControllerBase
     {
         private readonly HttpClient _http;
 
+        //inyecto HttpClient para hacer las llamadas a la API externa
         public JornadaController(HttpClient http, IConfiguration config)
         {
+            //configuro el HttpClient con la URL base y el token de autenticación
             _http = http;
             _http.BaseAddress = new Uri("https://api.football-data.org/v4/");
             _http.DefaultRequestHeaders.Add("X-Auth-Token", config["FootballApi:ApiKey"]);
         }
 
-        // 1. OBTENER DATOS DE LA COMPETICIÓN (Para saber la jornada actual en la vida real)
-        // Ruta: GET api/jornada/actual
+        //OBTENER DATOS DE LA LIGA
+        //metodo GET - api/jornada/actual
+        //defino como acabara la ruta con "actual" para diferenciarlo del metodo que obtiene una jornada especifica
         [HttpGet("actual")]
         public async Task<IActionResult> GetJornadaActual()
         {
-            // 1. Primero averiguamos en qué jornada estamos según la API
+            //averiguo jornada actual de la API
+            //creo una variable para almacenar la informacion de la liga
             var infoLiga = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>("competitions/PD");
+            //extraigo la jornada actual de la propiedad "currentSeason" -> "currentMatchday" que me da un entero
             int jornadaHoy = infoLiga.GetProperty("currentSeason").GetProperty("currentMatchday").GetInt32();
 
-            // 2. Buscamos los datos de esa jornada
+            //busco datos de la jornada recibida en en el entero
+            //uso el mismo endpoint que en el metodo anterior pero con la jornada actual
             var dataPartidos = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"competitions/PD/matches?matchday={jornadaHoy}");
 
-            // 3. Extraemos ÚNICAMENTE el array "matches"
+            //obtengo solo los partidos "matches" de la respuesta anterior (la de la jornada actual)
             var soloPartidos = dataPartidos.GetProperty("matches");
 
-            // 4. Verificamos si TODOS los partidos han terminado
+            //compruebo si han finalizado los partidos
+            //bolean iniciado a true
             bool todosTerminados = true;
+            //recorro los partidos
             foreach (var partido in soloPartidos.EnumerateArray())
             {
+                //saco el estado del partido que se recorre
                 var status = partido.GetProperty("status").GetString();
+                //comparo si es "FINISHED"
                 if (status != "FINISHED")
                 {
+                    //si lo es, cambio el bolean a false
                     todosTerminados = false;
+                    //salgo del bucle porque no hace falta seguir comprobando
                     break;
                 }
             }
 
-            // 5. Si todos han terminado, obtenemos la siguiente jornada
+            //si estan teminados, busco los datos de la siguiente jornada
             if (todosTerminados)
             {
+                //+1 a la jornada actual guardada
                 jornadaHoy++;
+                //peticion a la API con la jornada siguiente
                 var dataPartidosSiguiente = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"competitions/PD/matches?matchday={jornadaHoy}");
+                //extraigo solo los partidos "matches" de la respuesta (la de la jornada siguiente)
                 soloPartidos = dataPartidosSiguiente.GetProperty("matches");
             }
 
-            // 6. Devolvemos la lista de partidos de la jornada actual o siguiente
+            //devuelvo la lista de partidos
             return Ok(soloPartidos);
         }
 
-        // 2. OBTENER PARTIDOS DE UNA JORNADA ESPECÍFICA
-        // Ruta: GET api/jornada/{matchday} (Ejemplo: api/jornada/31)
+        //OBTENER PARTIDOS DE UNA JORNADA ESPECÍFICA
+        //metodo GET - api/jornada/{matchday}
+        //defino el dato que recibo en la ruta entre llaves, en este caso un entero llamado matchday
         [HttpGet("{matchday}")]
+        //recibo el entero matchday en el metodo para usarlo en la peticion a la API
         public async Task<IActionResult> GetJornadaEspecifica(int matchday)
         {
-            // 1. Buscamos los datos de esa jornada en concreto
+            //hago peticion a la API con la jornada en especifico
             var dataPartidos = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"competitions/PD/matches?matchday={matchday}");
 
-            // 2. Extraemos ÚNICAMENTE el array "matches" (¡Esta es la línea que faltaba aquí!)
+            //extraigo solo los partidos "matches" de la respuesta
             var soloPartidos = dataPartidos.GetProperty("matches");
 
-            // 3. Devolvemos solo la lista de partidos
+            //devuelvo la lista de partidos
             return Ok(soloPartidos);
         }
 
-        // 3. OBTENER DETALLE DE UN PARTIDO ESPECÍFICO POR ID
-        // Ruta: GET api/jornada/partido/{id} (Ejemplo: api/jornada/partido/544505)
+        //OBTENER PARTIDO POR ID
+        //Metodo GET - api/jornada/partido/{id}
+        //defino la ruta con "partido" para diferenciarlo de los otros metodos y el id entre llaves para recibirlo como parametro
         [HttpGet("partido/{id}")]
+        //recibo el id del partido en el metodo para usarlo en la peticion a la API
         public async Task<IActionResult> GetDetallePartido(int id)
         {
             try
             {
-                // Llamamos al endpoint específico de la API para un solo partido
-                // Ruta externa: https://api.football-data.org/v4/matches/{id}
+                //llamo al endpoint de la API que me da los datos de un partido concreto con su id
                 var partido = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"matches/{id}");
 
-                // Aquí no extraemos .GetProperty("matches") porque la respuesta YA es el partido.
-                // Lo devolvemos directamente para que Angular lo reciba tal cual.
+                //la respuesta ya es el partido, asi que devuelvo directamente el resultado
                 return Ok(partido);
             }
             catch (HttpRequestException ex)
             {
-                // Si el ID no existe o la API da error, devolvemos un 404 o el error correspondiente
+                //controlo error en caso de que no se encuentre el partido con el id o haya algun otro error en la peticion
                 return NotFound(new { mensaje = $"No se encontró el partido con ID {id}", error = ex.Message });
             }
         }
