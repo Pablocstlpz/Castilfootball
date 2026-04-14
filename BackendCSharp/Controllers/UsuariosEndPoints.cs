@@ -17,7 +17,8 @@ using System.Text.RegularExpressions;
 namespace Backend_CSharp.Controllers;
 
 [ApiController]
-[Route("/api/usuarios")] // La ruta base será: /api/usuarios
+//ruta base comun para todos los endpoints de este controlador
+[Route("/api/usuarios")]
 public class UsuariosController : ControllerBase
 {
     //mínimo 8 caracteres, al menos 1 mayúscula y 1 carácter especial
@@ -121,17 +122,20 @@ public class UsuariosController : ControllerBase
         return (tokenString, expira);
     }
 
-    // 1. LISTAR RANKING
-    // GET: /api/usuarios/ranking
+    //LISTAR RANKING
+    //metodo GET - /api/usuarios/ranking
     [HttpGet("ranking")]
     public async Task<ActionResult> GetRanking()
     {
-        //busco todos los usuarios, los ordeno por puntos y acertadas, y limito a 100
-        //además proyecto solo campos útiles para el ranking
+        //busco todos los usuarios sin filtro
         var top100 = await _usuarios.Find(_ => true)
+            //ordeno primero por puntos descendente
             .SortByDescending(u => u.Puntos)
+            //si hay empate a puntos, ordeno por acertadas descendente
             .ThenByDescending(u => u.Acertadas)
+            //limito a 100 usuarios para no devolver una lista enorme
             .Limit(100)
+            //proyecto solo los campos necesarios para el ranking
             .Project(u => new
             {
                 Id = u.Id,
@@ -141,19 +145,20 @@ public class UsuariosController : ControllerBase
                 Porras = u.Porras,
                 ImagenPerfil = u.ImagenPerfil,
             })
+            //convierto el resultado a lista
             .ToListAsync();
 
-        //devuelvo ranking
+        //devuelvo el ranking
         return Ok(top100);
     }
 
-    // 2. OBTENER PERFIL PROPIO POR ID
-    // GET: /api/usuarios/{id}
+    //OBTENER PERFIL PROPIO
+    //metodo GET - /api/usuarios/{id}
     [Authorize]
     [HttpGet("{id}")]
     public async Task<ActionResult> Get(string id)
     {
-        //si intenta acceder a un id que no es el suyo, bloqueo
+        //si intenta acceder a un id distinto al del token, bloqueo acceso
         if (!EsMismoUsuarioToken(id))
         {
             return Forbid();
@@ -165,10 +170,10 @@ public class UsuariosController : ControllerBase
         //si no existe, devuelvo 404
         if (usuario == null) return NotFound("Usuario no encontrado");
 
-        //calculo posición general real en el ranking
+        //calculo posición general real para devolverla actualizada
         int posicionCalculada = await CalcularPosicionGeneralAsync(usuario);
 
-        //devuelvo datos seguros del perfil (sin password)
+        //devuelvo perfil sin contraseña
         return Ok(new
         {
             id = usuario.Id,
@@ -183,37 +188,37 @@ public class UsuariosController : ControllerBase
         });
     }
 
-    // 2.5 LOGIN
-    // POST: /api/usuarios/login
+    //LOGIN
+    //metodo POST - /api/usuarios/login
     [EnableRateLimiting("LoginRateLimit")]
     [HttpPost("login")]
     public async Task<ActionResult<Usuario>> Login([FromBody] LoginRequest request)
     {
-        //valido que email y password no vengan vacíos
+        //valido que email y contraseña no vengan vacíos
         if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
         {
             return BadRequest(new { error = "Email y contraseña son obligatorios." });
         }
 
-        // Normaliza el email de entrada igual que en el Registro
+        //normalizo el email igual que en registro para evitar errores por mayúsculas/minúsculas
         var emailLogin = request.Email.Trim().ToLowerInvariant();
 
         //busco usuario por email
         var usuario = await _usuarios.Find(u => u.Email == emailLogin).FirstOrDefaultAsync();
 
-        //si no existe o password incorrecta, devuelvo unauthorized
+        //si no existe usuario o contraseña incorrecta, devuelvo unauthorized
         if (usuario == null || !BCrypt.Net.BCrypt.Verify(request.Password, usuario.Password))
         {
             return Unauthorized(new { error = "Email o contraseña incorrectas." });
         }
 
-        //genero token JWT para este usuario
+        //genero token JWT para sesión autenticada
         var jwt = GenerarTokenJwtSimple(usuario);
 
-        //calculo posición general actual
+        //calculo posición general para devolverla actualizada
         int posicionCalculada = await CalcularPosicionGeneralAsync(usuario);
 
-        //devuelvo token + datos de sesión del usuario
+        //devuelvo token y datos de sesión
         return Ok(new
         {
             token = jwt.token,
@@ -345,10 +350,11 @@ public class UsuariosController : ControllerBase
         return Ok(new { message = "Usuario creado correctamente" });
     }
 
-    // 4. ACTUALIZAR NOMBRE USUARIO (PERFIL)
-    //DTO para cambio de nombre
+    //ACTUALIZAR NOMBRE DE USUARIO
+    //DTO para recibir el nuevo nombre desde el body
     public class UpdateNameRequest
     {
+        //el nuevo nombre es obligatorio
         [Required(ErrorMessage = "El nombre de usuario no puede estar vacío.")]
         public string NombreNuevo { get; set; } = null!;
     }
@@ -394,22 +400,22 @@ public class UsuariosController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(string id)
     {
-        //solo el dueño puede borrarse
+        //solo el propietario del token puede borrarse
         if (!EsMismoUsuarioToken(id))
         {
             return Forbid();
         }
 
-        //borro usuario
+        //elimino el documento de usuario
         var resultado = await _usuarios.DeleteOneAsync(u => u.Id == id);
 
-        //si no existe
+        //si no se eliminó ninguno, no existía
         if (resultado.DeletedCount == 0)
         {
             return NotFound(new { message = "El usuario no existe o ya fue eliminado" });
         }
 
-        //borro sus porras (cascada)
+        //elimino también sus porras para mantener consistencia de datos
         await _porras.DeleteManyAsync(p => p.UsuarioId == id);
 
         return Ok(new { message = "Usuario y sus pronósticos eliminados correctamente" });
