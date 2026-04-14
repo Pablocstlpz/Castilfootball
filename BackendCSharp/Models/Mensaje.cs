@@ -3,6 +3,8 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace Backend_CSharp.Models
 {
+    //BsonIgnoreExtraElements hace que si en la base de datos hay campos que no
+    //están definidos en este modelo, se ignoren sin lanzar error
     [BsonIgnoreExtraElements]
     public class Mensaje
     {
@@ -15,6 +17,9 @@ namespace Backend_CSharp.Models
 
         // Datos del usuario que comenta
         public string UsuarioId { get; set; }
+
+        //no se guardan en la base de datos, se añaden al vuelo en el controlador
+        //para devolverlos al frontend junto con el mensaje
         [BsonIgnore]
         public string NombreUsuario { get; set; }
         [BsonIgnore]
