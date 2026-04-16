@@ -1,0 +1,40 @@
+# ==========================================
+# CASTILFOOTBALL - Master Gitignore
+# I.E.S. Trassierra - Proyecto Final
+# ==========================================
+
+# --- IDEs y Herramientas (Raíz) ---
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+rutaProyecto
+*.sln.docstates
+
+# --- BACKEND (BackendCSharp) ---
+**/[Bb]in/
+**/[Oo]bj/
+**/publish/
+**/Publish/
+BackendCSharp/appsettings.Development.json
+BackendCSharp/appsettings.Local.json
+BackendCSharp/secrets.json
+
+# --- FRONTEND (Frontend) ---
+**/node_modules/
+**/dist/
+**/tmp/
+**/out-tsc/
+**/.angular/
+Frontend/src/environments/environment.development.ts
+
+# --- SISTEMA OPERATIVO ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- LOGS ---
+*.log
+logs/
+**/npm-debug.log*
