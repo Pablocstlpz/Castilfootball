@@ -28,9 +28,19 @@
           <!-- CAMPO DE EMAIL -->
           <mat-form-field appearance="outline" class="w-100 mb-3 custom-dark-form">
             <mat-label>Email de acceso</mat-label>
-            <span matTextPrefix>
-              <mat-icon class="text-muted me-2">alternate_email</mat-icon>
-            </span>
+            <mat-icon
+              matPrefix
+              style="
+                font-size: 20px;
+                width: 40px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              class="text-muted"
+              >alternate_email</mat-icon
+            >
             <input
               matInput
               formControlName="email"
@@ -42,9 +52,19 @@
           <!-- CAMPO DE CONTRASEÑA -->
           <mat-form-field appearance="outline" class="w-100 mb-2 custom-dark-form">
             <mat-label>Contraseña</mat-label>
-            <span matTextPrefix>
-              <mat-icon class="text-muted me-2">key</mat-icon>
-            </span>
+            <mat-icon
+              matPrefix
+              style="
+                font-size: 20px;
+                width: 40px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              class="text-muted"
+              >key</mat-icon
+            >
             <input type="password" matInput formControlName="password" placeholder="••••••••" />
           </mat-form-field>
 
