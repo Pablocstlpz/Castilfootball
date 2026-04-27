@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
+import { NoAuthGuard } from './guards/noauth.guard';
 
 export const routes: Routes = [
   {
@@ -12,6 +13,7 @@ export const routes: Routes = [
       import('./components/parte-registro/formularioregistro/formularioregistro').then(
         (m) => m.Registro,
       ),
+    canActivate: [NoAuthGuard],
   },
   {
     path: 'creacionespera',
@@ -19,21 +21,23 @@ export const routes: Routes = [
       import('./components/parte-registro/creacionespera/creacionespera').then(
         (m) => m.Creacionespera,
       ),
+    canActivate: [NoAuthGuard],
   },
-  {
-    path: 'creacioncorrecta',
-    loadComponent: () =>
-      import('./components/parte-registro/creaccioncorrecta/creaccioncorrecta').then(
-        (m) => m.Creaccioncorrecta,
-      ),
-  },
-
   {
     path: 'creacionfallida',
     loadComponent: () =>
       import('./components/parte-registro/creacionfallida/creacionfallida').then(
         (m) => m.Creacionfallida,
       ),
+    canActivate: [NoAuthGuard],
+  },
+  {
+    path: 'espera-verificacion',
+    loadComponent: () =>
+      import('./components/parte-registro/espera-verificacion/espera-verificacion').then(
+        (m) => m.EsperaVerificacion,
+      ),
+    canActivate: [NoAuthGuard],
   },
   {
     path: 'login',
@@ -131,6 +135,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/historial-porras/historial-porras').then((m) => m.HistorialPorras),
     canActivate: [AuthGuard],
+  },
+  {
+    path: 'verificar-email',
+    loadComponent: () =>
+      import('./components/parte-registro/verificado/verificado').then((m) => m.Verificado),
   },
   {
     path: '**',
