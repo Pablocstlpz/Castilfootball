@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   FormBuilder,
@@ -17,6 +17,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { Usuario } from '../../../interfaces/usuario';
 import { UsuariosServices } from '../../../services/usuarios';
+import { Authentication } from '../../../services/authentication';
 
 @Component({
   selector: 'app-formulario',
@@ -33,21 +34,16 @@ import { UsuariosServices } from '../../../services/usuarios';
   templateUrl: './formularioregistro.html',
   styleUrl: './formularioregistro.css',
 })
-export class Registro {
-  //defino el formulario de registro
+export class Registro implements OnInit {
   public userForm!: FormGroup;
-  //defino la variable para mostrar o ocultar la contraseña
   public hidePassword: boolean = true;
 
-  //inyecto servicio de router
   private router = inject(Router);
-  //inyecto servicio de usuarios para usar sus metodos
-  private usuarioServicios = inject(UsuariosServices); // Inyectamos el servicio UsuariosServices para poder utilizar sus métodos y gestionar los usuarios desde este componente, como crear, actualizar o eliminar usuarios.
+  private usuarioServicios = inject(UsuariosServices);
+  private authService = inject(Authentication);
 
-  //Formulario
   constructor(private fb: FormBuilder) {
     this.userForm = this.fb.group({
-      //comprobar datos que introduce el usuario con validaciones
       nombre: [
         '',
         [
@@ -68,40 +64,38 @@ export class Registro {
     });
   }
 
-  /**getter's */
-  //get nombre
+  ngOnInit(): void {
+    if (this.authService.haySesionActiva()) {
+      this.router.navigate(['/']);
+    }
+  }
+
   get nombre() {
     return this.userForm.get('nombre') as FormControl;
   }
-  //get email
   get email() {
     return this.userForm.get('email') as FormControl;
   }
-  //get password
   get password() {
     return this.userForm.get('password') as FormControl;
   }
 
-  //cuando se da click a registrar:
   onSubmit(): void {
-    //se redirecciona al componente de creacion espera
     this.router.navigate(['/creacionespera']);
 
-    //cojo los datos del usuario y creo un usuario
     const usuario: Usuario = {
-      id: '', //el ID se generará automáticamente en el backend, por lo que se deja vacío aquí
+      id: '',
       nombre: this.nombre.value.trim(),
       email: this.email.value.trim(),
       password: this.password.value,
-      puntos: 0, //inicializamos los puntos a 0 para un nuevo usuario
-      porras: 0, //inicializamos las porras a 0 para un nuevo usuario
-      acertadas: 0, //inicializamos las porras acertadas a 0 para un nuevo usuario
-      falladas: 0, //inicializamos las porras falladas a 0 para un nuevo usuario
-      nulas: 0, //inicializamos las porras nulas a 0 para un nuevo usuario
-      posicionGeneral: 0, //inicializamos la posición general a 0 para un nuevo usuario
+      puntos: 0,
+      porras: 0,
+      acertadas: 0,
+      falladas: 0,
+      nulas: 0,
+      posicionGeneral: 0,
     };
 
-    //llamo a la función para crear el usuario
     this.crearUsuarioRegistro(usuario);
   }
 
@@ -109,40 +103,23 @@ export class Registro {
     this.userForm.reset();
   }
 
-  //FUNCIONES DEL REGISTRO
-
-  /**
-   * @function crearUsuarioRegistro
-   * @description Envía al backend los datos del nuevo usuario para registrarlo.
-   * Si la creación es correcta, redirige a la vista de confirmación;
-   * si falla, redirige a la vista de error.
-   * @param {Usuario} usuario Objeto con la información del usuario a registrar.
-   * @returns {void} No devuelve ningún valor.
-   */
-  //función para crear un nuevo usuario
   crearUsuarioRegistro(usuario: Usuario): void {
-    //llamo al servicio para crear el usuario y me suscribo a la respuesta
     this.usuarioServicios.addUsuario(usuario).subscribe({
       next: (response) => {
-        //confirmo que se ha creado el usuario en la consola
-        console.log('Usuario registrado:', response);
+        console.log('Registro iniciado:', response);
 
-        //redireccion
         setTimeout(() => {
-          //redirijo si es correcto a la pagina de creacion correcta
-          this.router.navigate(['/creacioncorrecta']);
-        }, 700); //espera 0,7 segundos para que se vea la pagina de espera
+          this.router.navigate(['/espera-verificacion'], {
+            state: { fromRegistro: true, email: usuario.email },
+          });
+        }, 700);
       },
-      //si hay un error
       error: (error) => {
-        //lo muestro por consola
         console.error('Error al registrar el usuario:', error);
 
-        //redireccion
         setTimeout(() => {
-          //redirijo si es fallida a la pagina de creacion fallida
           this.router.navigate(['/creacionfallida']);
-        }, 700); //espera 0,7 segundos para que se vea la pagina de espera
+        }, 700);
       },
     });
   }
