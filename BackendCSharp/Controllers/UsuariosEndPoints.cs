@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using Backend_CSharp.Data;
 using Backend_CSharp.Models;
+using Backend_CSharp.Services;
 using System.ComponentModel.DataAnnotations;
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
@@ -30,8 +31,17 @@ public class UsuariosController : ControllerBase
     //colección de porras para hacer borrado en cascada al eliminar usuario
     private readonly IMongoCollection<Porra> _porras;
 
+    //colección de registros pendientes de verificación de email
+    private readonly IMongoCollection<RegistroPendiente> _registrosPendientes;
+
     //configuración (appsettings + user-secrets)
     private readonly IConfiguration _config;
+
+    //servicio de email para enviar bienvenida al registrarse
+    private readonly IEmailService _emailService;
+
+    //logger para registrar errores no críticos (e.g. fallo de email)
+    private readonly ILogger<UsuariosController> _logger;
 
     //clave JWT ya transformada a formato criptográfico para firmar tokens
     private readonly SymmetricSecurityKey _jwtSecurityKey;
@@ -40,7 +50,7 @@ public class UsuariosController : ControllerBase
     private readonly int _jwtMinutes;
 
     //constructor del controlador
-    public UsuariosController(MongoDbService mongo, IConfiguration config)
+    public UsuariosController(MongoDbService mongo, IConfiguration config, IEmailService emailService, ILogger<UsuariosController> logger)
     {
         //me conecto a la colección Usuarios
         _usuarios = mongo.GetCollection<Usuario>("usuarios");
@@ -48,8 +58,17 @@ public class UsuariosController : ControllerBase
         //me conecto a la colección porras
         _porras = mongo.GetCollection<Porra>("porras");
 
+        //me conecto a la colección de registros pendientes de verificación
+        _registrosPendientes = mongo.GetCollection<RegistroPendiente>("registros_pendientes");
+
         //guardo acceso a configuración
         _config = config;
+
+        //guardo servicio de email
+        _emailService = emailService;
+
+        //guardo logger
+        _logger = logger;
 
       //CONFIGURACION JWT (SIMPLE)
         //leo la clave y minutos de expiración desde configuración
@@ -267,87 +286,51 @@ public class UsuariosController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] RegisterRequest request)
     {
-        //VERIFICACIONES
-        //valido modelo
         if (!ModelState.IsValid)
-        {
-            //si no es válido, devuelvo errores de validación
             return BadRequest(ModelState);
-        }
 
-        //normalizo email para evitar mayúsculas/minúsculas distintas
         var email = request.Email.Trim().ToLowerInvariant();
-        //limpio espacios del nombre
         var nombre = request.Name.Trim();
-        //guardo password en variable temporal
         var password = request.Password;
 
-        //si nombre vacío
         if (string.IsNullOrWhiteSpace(nombre))
-        {
-            //devuelvo error si el nombre viene vacío
             return BadRequest(new { error = "El nombre es obligatorio." });
-        }
 
-        //si password no cumple la política de seguridad
         if (!CumplePoliticaPassword(password))
-        {
-            //devuelvo error si no cumple mínimos de seguridad
             return BadRequest(new { error = "La contraseña debe tener al menos 8 caracteres, una mayúscula y un carácter especial." });
-        }
 
-        //busco si ya hay usuario con este email
+        //compruebo que no exista ya un usuario verificado con ese email
         var existe = await _usuarios.Find(u => u.Email == email).AnyAsync();
-        //si existe, bloqueo registro duplicado
         if (existe)
-        {
-            //devuelvo error de email repetido
             return BadRequest(new { error = "El correo electrónico ya está registrado." });
-        }
 
-      //CREACION USUARIO
-        //creo usuario nuevo solo con campos permitidos
-        var nuevoUsuario = new Usuario
+        //borro cualquier registro pendiente anterior con ese email
+        await _registrosPendientes.DeleteManyAsync(r => r.Email == email);
+
+        var token = Guid.NewGuid().ToString("N");
+        var expira = DateTime.UtcNow.AddMinutes(15);
+
+        var registroPendiente = new RegistroPendiente
         {
-            //asigno nombre limpio
             Nombre = nombre,
-            //asigno email normalizado
             Email = email,
-            //hasheo la contraseña antes de guardar
-            Password = BCrypt.Net.BCrypt.HashPassword(password),
-            //imagen de perfil por defecto vacía
-            ImagenPerfil = null,
-            //estadísticas iniciales en 0
-            Puntos = 0,
-            //contador de porras inicial en 0
-            Porras = 0,
-            //acertadas inicial en 0
-            Acertadas = 0,
-            //falladas inicial en 0
-            Falladas = 0,
-            //nulas inicial en 0
-            Nulas = 0,
-            //posición inicial en 0
-            PosicionGeneral = 0
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
+            Token = token,
+            Expira = expira
         };
 
-      //INSERCION
-        //intento insertar el usuario en Mongo
+        await _registrosPendientes.InsertOneAsync(registroPendiente);
+
         try
         {
-            //inserto documento en la colección Usuarios
-            await _usuarios.InsertOneAsync(nuevoUsuario);
+            await _emailService.SendVerificationEmailAsync(email, nombre, token, HttpContext.RequestAborted);
         }
-        //capturo caso de carrera cuando ya existe email por índice único
-        catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+        catch (Exception exEmail)
         {
-            //devuelvo error controlado en vez de 500
-            return BadRequest(new { error = "El correo electrónico ya está registrado." });
+            _logger.LogError(exEmail, "No se pudo enviar el email de verificación a {Email}", email);
         }
 
-      //CONFIRMACION
-        //si todo sale bien, confirmo creación
-        return Ok(new { message = "Usuario creado correctamente" });
+        return Ok(new { message = "Revisa tu correo para completar el registro." });
     }
 
     //ACTUALIZAR NOMBRE DE USUARIO
@@ -588,6 +571,98 @@ public class UsuariosController : ControllerBase
         }
 
         return Ok(new { message = "Contraseña actualizada correctamente" });
+    }
+
+    //REENVIAR CORREO DE VERIFICACION
+    //metodo POST - /api/usuarios/reenviar-verificacion
+    public class ReenviarVerificacionRequest
+    {
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = null!;
+    }
+
+    [HttpPost("reenviar-verificacion")]
+    public async Task<IActionResult> ReenviarVerificacion([FromBody] ReenviarVerificacionRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.Email))
+            return BadRequest(new { error = "El email es obligatorio." });
+
+        var email = request.Email.Trim().ToLowerInvariant();
+
+        var registro = await _registrosPendientes.Find(r => r.Email == email).FirstOrDefaultAsync();
+
+        if (registro == null)
+            return BadRequest(new { error = "No hay ningún registro pendiente con ese email." });
+
+        var nuevoToken = Guid.NewGuid().ToString("N");
+        var nuevaExpiracion = DateTime.UtcNow.AddMinutes(15);
+
+        var updateToken = Builders<RegistroPendiente>.Update
+            .Set(r => r.Token, nuevoToken)
+            .Set(r => r.Expira, nuevaExpiracion);
+
+        await _registrosPendientes.UpdateOneAsync(r => r.Id == registro.Id, updateToken);
+
+        try
+        {
+            await _emailService.SendVerificationEmailAsync(email, registro.Nombre, nuevoToken, HttpContext.RequestAborted);
+        }
+        catch (Exception exEmail)
+        {
+            _logger.LogError(exEmail, "No se pudo reenviar el email de verificación a {Email}", email);
+        }
+
+        return Ok(new { message = "Correo reenviado correctamente." });
+    }
+
+    //VERIFICAR EMAIL
+    //metodo GET - /api/usuarios/verificar?token=XXXX
+    [HttpGet("verificar")]
+    public async Task<IActionResult> VerificarEmail([FromQuery] string token)
+    {
+        if (string.IsNullOrWhiteSpace(token))
+            return Redirect("http://localhost:4200/verificar-email?status=invalido");
+
+        var registro = await _registrosPendientes.Find(r => r.Token == token).FirstOrDefaultAsync();
+
+        if (registro == null)
+            return Redirect("http://localhost:4200/verificar-email?status=invalido");
+
+        if (registro.Expira < DateTime.UtcNow)
+        {
+            await _registrosPendientes.DeleteOneAsync(r => r.Id == registro.Id);
+            return Redirect("http://localhost:4200/verificar-email?status=expirado");
+        }
+
+        var nuevoUsuario = new Usuario
+        {
+            Nombre = registro.Nombre,
+            Email = registro.Email,
+            Password = registro.PasswordHash,
+            ImagenPerfil = null,
+            Puntos = 0,
+            Porras = 0,
+            Acertadas = 0,
+            Falladas = 0,
+            Nulas = 0,
+            PosicionGeneral = 0,
+            EmailVerificado = true
+        };
+
+        try
+        {
+            await _usuarios.InsertOneAsync(nuevoUsuario);
+        }
+        catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+        {
+            await _registrosPendientes.DeleteOneAsync(r => r.Id == registro.Id);
+            return Redirect("http://localhost:4200/verificar-email?status=invalido");
+        }
+
+        await _registrosPendientes.DeleteOneAsync(r => r.Id == registro.Id);
+
+        return Redirect("http://localhost:4200/verificar-email?status=ok");
     }
 
     //CALCULAR POSICION GENERAL DEL USUARIO
