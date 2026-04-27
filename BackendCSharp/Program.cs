@@ -1,4 +1,5 @@
 using Backend_CSharp.Data; // Asegúrate de que este sea el namespace de tu carpeta Data
+using Backend_CSharp.Services;
 using System.Text.Json;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
@@ -25,6 +26,7 @@ builder.Services.AddHttpClient<Backend_CSharp.Controllers.ClasificacionControlle
 // Lo registramos como Singleton para que la conexión se abra una sola vez 
 // y se comparta en todos los controladores.
 builder.Services.AddSingleton<MongoDbService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 // Configura CORS con allowlist de orígenes permitidos
 var allowedOrigins = builder.Configuration
