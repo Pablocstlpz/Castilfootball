@@ -50,4 +50,6 @@ public class Usuario
 
     //posición del usuario en la clasificación general
     public int PosicionGeneral { get; set; } = 0;
+
+    public bool EmailVerificado { get; set; } = false;
 }
