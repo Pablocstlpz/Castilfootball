@@ -1,0 +1,67 @@
+# ==========================================
+# CASTILFOOTBALL - Master Claudeignore
+# Optimizando tokens para I.E.S. Trassierra
+# ==========================================
+
+# --- HEREDADO DEL GITIGNORE ---
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+rutaProyecto
+*.sln.docstates
+
+# --- BACKEND (C#) - Evitando basura de compilación ---
+**/[Bb]in/
+**/[Oo]bj/
+**/publish/
+**/Publish/
+BackendCSharp/appsettings.Development.json
+BackendCSharp/appsettings.Local.json
+BackendCSharp/secrets.json
+*.db-shm
+*.db-wal
+
+# --- FRONTEND (Angular) - Los mayores devoradores ---
+**/node_modules/
+**/dist/
+**/tmp/
+**/out-tsc/
+**/.angular/
+Frontend/src/environments/environment.development.ts
+# Los archivos lock son GIGANTES. Bloquéalos a menos que vayas a actualizar versiones.
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# --- MULTIMEDIA Y ASSETS (Claude no los "ve") ---
+# Esto te ahorrará miles de tokens si tienes imágenes en el front
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.pdf
+*.mp4
+*.woff
+*.woff2
+*.ttf
+
+# --- SISTEMA Y LOGS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+logs/
+**/npm-debug.log*
+
+# --- EXTRAS DE RENDIMIENTO ---
+# Evita que lea tests de cobertura o reportes pesados
+coverage/
+.nyc_output/
+.scannerwork/
+
+# Si usas migraciones de Entity Framework y son muy viejas o pesadas, 
+# podrías ignorar las antiguas, pero por ahora las dejamos por si debe conocer el esquema.
