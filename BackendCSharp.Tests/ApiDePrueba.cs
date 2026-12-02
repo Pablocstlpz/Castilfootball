@@ -37,10 +37,14 @@ public class ApiDePrueba : WebApplicationFactory<Program>, IAsyncLifetime
 
     public async Task InitializeAsync()
     {
-        _mongo = await MongoRunner.RunAsync(new MongoRunnerOptions
+        // BinaryDirectory no admite null: solo se asigna si MONGO_BIN existe
+        var opciones = new MongoRunnerOptions();
+        var binarios = Environment.GetEnvironmentVariable("MONGO_BIN");
+        if (!string.IsNullOrEmpty(binarios))
         {
-            BinaryDirectory = Environment.GetEnvironmentVariable("MONGO_BIN"),
-        });
+            opciones.BinaryDirectory = binarios;
+        }
+        _mongo = await MongoRunner.RunAsync(opciones);
 
         // Program.cs lee la configuración antes de builder.Build(), así que la paso
         // por variables de entorno: es lo primero que lee WebApplication.CreateBuilder
