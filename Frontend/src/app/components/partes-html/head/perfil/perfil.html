@@ -29,22 +29,24 @@
               }
             </div>
 
-            <button
-              type="button"
-              class="btn btn-danger rounded-circle position-absolute bottom-0 end-0 p-2 d-flex align-items-center justify-content-center shadow"
-              style="width: 35px; height: 35px"
-              (click)="fileInput.click()"
-            >
-              <i class="bi bi-camera-fill fs-6 text-white"></i>
-            </button>
+            @if (!demo.activa) {
+              <button
+                type="button"
+                class="btn btn-danger rounded-circle position-absolute bottom-0 end-0 p-2 d-flex align-items-center justify-content-center shadow"
+                style="width: 35px; height: 35px"
+                (click)="fileInput.click()"
+              >
+                <i class="bi bi-camera-fill fs-6 text-white"></i>
+              </button>
 
-            <input
-              #fileInput
-              type="file"
-              class="d-none"
-              accept="image/*"
-              (change)="onFileSelected($event)"
-            />
+              <input
+                #fileInput
+                type="file"
+                class="d-none"
+                accept="image/*"
+                (change)="onFileSelected($event)"
+              />
+            }
           </div>
           <h2 class="h4 fw-bold text-white mb-1">{{ usuario()!.nombre | titlecase }}</h2>
           <p class="text-white-50 small mb-4">
@@ -110,116 +112,131 @@
       </div>
 
       <div class="col-lg-8">
-        <div class="card bg-dark text-white border-secondary p-4 p-md-5 rounded-4 shadow-sm mb-4">
-          <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">
-            Información Personal
-          </h3>
+        @if (demo.activa) {
+          <div class="card bg-dark text-white border-secondary p-4 p-md-5 rounded-4 shadow-sm">
+            <h3 class="h5 fw-bold text-white mb-3">
+              <i class="bi bi-info-circle me-2 text-laliga"></i>Cuenta de prueba
+            </h3>
+            <p class="text-white-50 mb-0">
+              En la demo no se puede cambiar el nombre, la contraseña ni el avatar, ni borrar la
+              cuenta, para que el siguiente visitante la encuentre igual. Los datos se reinician
+              cada hora en punto.
+            </p>
+          </div>
+        } @else {
+          <div class="card bg-dark text-white border-secondary p-4 p-md-5 rounded-4 shadow-sm mb-4">
+            <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">
+              Información Personal
+            </h3>
 
-          <form (submit)="cambiarNombre(nombreInput.value); $event.preventDefault()">
-            <div class="row g-4">
-              <div class="col-12">
-                <label class="form-label small text-white-50">Nombre Completo</label>
-                <input
-                  #nombreInput
-                  type="text"
-                  class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
-                  [value]="usuario()!.nombre"
-                  placeholder="Introduce tu nuevo nombre"
-                />
-                <div class="form-text text-white-50" style="font-size: 0.75rem">
-                  Cambia aquí el nombre visible en tu perfil.
+            <form (submit)="cambiarNombre(nombreInput.value); $event.preventDefault()">
+              <div class="row g-4">
+                <div class="col-12">
+                  <label class="form-label small text-white-50">Nombre Completo</label>
+                  <input
+                    #nombreInput
+                    type="text"
+                    class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
+                    [value]="usuario()!.nombre"
+                    placeholder="Introduce tu nuevo nombre"
+                  />
+                  <div class="form-text text-white-50" style="font-size: 0.75rem">
+                    Cambia aquí el nombre visible en tu perfil.
+                  </div>
+                </div>
+
+                <div class="col-12 text-end mt-2">
+                  <button
+                    type="submit"
+                    class="btn btn-danger px-4 py-2 fw-bold text-uppercase rounded-pill"
+                  >
+                    Cambiar Nombre
+                  </button>
                 </div>
               </div>
-
-              <div class="col-12 text-end mt-2">
-                <button
-                  type="submit"
-                  class="btn btn-danger px-4 py-2 fw-bold text-uppercase rounded-pill"
-                >
-                  Cambiar Nombre
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
-
-        <div class="card bg-dark text-white border-secondary p-4 p-md-5 rounded-4 shadow-sm mb-4">
-          <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">Seguridad</h3>
-
-          <form
-            (submit)="
-              actualizarPassword(
-                passwordActualInput.value,
-                nuevaPasswordInput.value,
-                confirmarPasswordInput.value
-              );
-              $event.preventDefault()
-            "
-          >
-            <div class="row g-4">
-              <div class="col-12">
-                <label class="form-label small text-white-50">Contraseña Actual</label>
-                <input
-                  #passwordActualInput
-                  type="password"
-                  class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
-                  placeholder="••••••••"
-                />
-              </div>
-
-              <div class="col-md-6">
-                <label class="form-label small text-white-50">Nueva Contraseña</label>
-                <input
-                  #nuevaPasswordInput
-                  type="password"
-                  class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
-                  placeholder="Mínimo 8 caracteres"
-                />
-              </div>
-
-              <div class="col-md-6">
-                <label class="form-label small text-white-50">Confirmar Contraseña</label>
-                <input
-                  #confirmarPasswordInput
-                  type="password"
-                  class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
-                  placeholder="Repite la nueva contraseña"
-                />
-              </div>
-
-              <div class="col-12 text-end mt-2">
-                <button
-                  type="submit"
-                  class="btn btn-outline-light px-4 py-2 fw-bold text-uppercase rounded-pill"
-                >
-                  Actualizar Contraseña
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
-
-        <div
-          class="card bg-dark p-4 p-md-5 rounded-4 border border-danger border-opacity-50 shadow-sm"
-        >
-          <div class="d-flex align-items-center gap-3 mb-3">
-            <i class="bi bi-exclamation-triangle-fill text-danger fs-4"></i>
-            <h3 class="h5 fw-bold text-danger mb-0 text-uppercase">Zona Peligrosa</h3>
+            </form>
           </div>
-          <p class="text-white-50 small mb-4">
-            Una vez que elimines tu cuenta, no hay vuelta atrás. Perderás todos tus puntos, tu
-            historial de porras y tu posición en el ranking de CastilFootball.
-          </p>
-          <div>
-            <button
-              type="button"
-              class="btn btn-outline-danger px-4 py-2 fw-bold text-uppercase rounded-pill"
-              (click)="eliminarCuenta()"
+
+          <div class="card bg-dark text-white border-secondary p-4 p-md-5 rounded-4 shadow-sm mb-4">
+            <h3 class="h5 fw-bold text-white mb-4 border-bottom border-secondary pb-3">
+              Seguridad
+            </h3>
+
+            <form
+              (submit)="
+                actualizarPassword(
+                  passwordActualInput.value,
+                  nuevaPasswordInput.value,
+                  confirmarPasswordInput.value
+                );
+                $event.preventDefault()
+              "
             >
-              Eliminar mi Cuenta
-            </button>
+              <div class="row g-4">
+                <div class="col-12">
+                  <label class="form-label small text-white-50">Contraseña Actual</label>
+                  <input
+                    #passwordActualInput
+                    type="password"
+                    class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
+                    placeholder="••••••••"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label small text-white-50">Nueva Contraseña</label>
+                  <input
+                    #nuevaPasswordInput
+                    type="password"
+                    class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
+                    placeholder="Mínimo 8 caracteres"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label small text-white-50">Confirmar Contraseña</label>
+                  <input
+                    #confirmarPasswordInput
+                    type="password"
+                    class="form-control bg-black text-white border-secondary focus-ring focus-ring-danger"
+                    placeholder="Repite la nueva contraseña"
+                  />
+                </div>
+
+                <div class="col-12 text-end mt-2">
+                  <button
+                    type="submit"
+                    class="btn btn-outline-light px-4 py-2 fw-bold text-uppercase rounded-pill"
+                  >
+                    Actualizar Contraseña
+                  </button>
+                </div>
+              </div>
+            </form>
           </div>
-        </div>
+
+          <div
+            class="card bg-dark p-4 p-md-5 rounded-4 border border-danger border-opacity-50 shadow-sm"
+          >
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <i class="bi bi-exclamation-triangle-fill text-danger fs-4"></i>
+              <h3 class="h5 fw-bold text-danger mb-0 text-uppercase">Zona Peligrosa</h3>
+            </div>
+            <p class="text-white-50 small mb-4">
+              Una vez que elimines tu cuenta, no hay vuelta atrás. Perderás todos tus puntos, tu
+              historial de porras y tu posición en el ranking de CastilFootball.
+            </p>
+            <div>
+              <button
+                type="button"
+                class="btn btn-outline-danger px-4 py-2 fw-bold text-uppercase rounded-pill"
+                (click)="eliminarCuenta()"
+              >
+                Eliminar mi Cuenta
+              </button>
+            </div>
+          </div>
+        }
       </div>
     </div>
   }

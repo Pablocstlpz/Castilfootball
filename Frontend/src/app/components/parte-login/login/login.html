@@ -81,15 +81,34 @@
           </button>
         </div>
 
-        <!-- REDIRECCION A REGISTRO -->
-        <div class="text-center mt-4 pt-4 border-top border-secondary">
-          <p class="text-secondary small">
-            ¿Aún no tienes cuenta?
-            <a routerLink="/registro" class="fw-bold text-laliga text-decoration-none ms-1">
-              Regístrate aquí
-            </a>
-          </p>
-        </div>
+        @if (demo.activa) {
+          <!-- CUENTAS DE PRUEBA (solo en la demo): rellenan el formulario -->
+          <div class="mt-4 pt-4 border-top border-secondary">
+            <p class="text-secondary small mb-2 text-center">Cuentas de prueba de la demo</p>
+            <div class="d-grid gap-2">
+              @for (cuenta of demo.cuentas; track cuenta.email) {
+                <button
+                  type="button"
+                  class="btn btn-outline-light btn-sm text-start"
+                  (click)="usarCuentaDemo(cuenta.email)"
+                >
+                  <i class="bi bi-person-badge me-2"></i>{{ cuenta.nombre }}
+                  <span class="text-white-50 ms-1">· {{ cuenta.email }}</span>
+                </button>
+              }
+            </div>
+          </div>
+        } @else {
+          <!-- REDIRECCION A REGISTRO -->
+          <div class="text-center mt-4 pt-4 border-top border-secondary">
+            <p class="text-secondary small">
+              ¿Aún no tienes cuenta?
+              <a routerLink="/registro" class="fw-bold text-laliga text-decoration-none ms-1">
+                Regístrate aquí
+              </a>
+            </p>
+          </div>
+        }
       </form>
     </div>
   </div>

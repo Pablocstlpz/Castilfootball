@@ -25,6 +25,9 @@ public class ApiDePrueba : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private const string ClaveJwt = "clave-jwt-solo-para-pruebas-con-mas-de-32-caracteres";
 
+    // contraseña de los usuarios que crea CrearUsuarioAsync
+    public const string PasswordUsuario = "Clave2026!";
+
     private IMongoRunner? _mongo;
 
     public FootballApiFalsa Football { get; } = new();
@@ -71,7 +74,7 @@ public class ApiDePrueba : WebApplicationFactory<Program>, IAsyncLifetime
         {
             Nombre = "Jugador",
             Email = $"{Guid.NewGuid():N}@prueba.test",
-            Password = "no-se-usa-en-estas-pruebas",
+            Password = BCrypt.Net.BCrypt.HashPassword(PasswordUsuario, workFactor: 4),
             EmailVerificado = true,
         };
         await Usuarios.InsertOneAsync(usuario);

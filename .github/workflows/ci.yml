@@ -60,3 +60,14 @@ jobs:
 
       - name: Build de producción
         run: pnpm build
+
+  docker:
+    name: Imágenes Docker de la demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir API y frontend
+        run: |
+          docker build -t castilfootball-api ./BackendCSharp
+          docker build -t castilfootball-web --build-arg CONFIGURACION=demo ./Frontend

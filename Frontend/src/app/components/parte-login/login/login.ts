@@ -16,6 +16,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
 import { UsuariosServices } from '../../../services/usuarios';
 import { Authentication } from '../../../services/authentication';
+import { environment } from '../../../../environments/environments';
 
 @Component({
   selector: 'app-formulario',
@@ -33,6 +34,9 @@ import { Authentication } from '../../../services/authentication';
   styleUrl: './login.css',
 })
 export class Login {
+  //datos de la demo (cuentas de prueba); en desarrollo demo.activa es false
+  protected readonly demo = environment.demo;
+
   //defino el formulario de login
   public userForm!: FormGroup;
   //defino la variable para mostrar o ocultar la contraseña
@@ -75,6 +79,11 @@ export class Login {
   }
 
   //cuando se da click a registrar:
+  //rellena el formulario con una cuenta de prueba de la demo
+  usarCuentaDemo(email: string): void {
+    this.userForm.setValue({ email, password: this.demo.password });
+  }
+
   onSubmit(): void {
     //se redirecciona al componente de login espera
     this.router.navigate(['/loginespera']);

@@ -25,6 +25,9 @@ public class FootballApiFalsa : HttpMessageHandler
                 .Select(p => new
                 {
                     id = p.Key,
+                    utcDate = p.Value.Fecha.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+                    homeTeam = new { name = $"Local {p.Key}", crest = "https://crests.example/local.png" },
+                    awayTeam = new { name = $"Visitante {p.Key}", crest = "https://crests.example/visitante.png" },
                     score = new { fullTime = new { home = p.Value.Home, away = p.Value.Away } },
                 });
             return Task.FromResult(Json(new { matches = terminados }));

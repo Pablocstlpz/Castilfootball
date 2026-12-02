@@ -1,0 +1,8 @@
+@if (demo.activa) {
+  <div class="demo-aviso text-center small py-2 px-3" role="status">
+    <i class="bi bi-info-circle-fill me-1"></i>
+    <strong>Demo:</strong> los datos se reinician cada hora en punto.
+    <a routerLink="/login" class="fw-bold ms-1">Entra con una cuenta de prueba</a>
+    · contraseña <code>{{ demo.password }}</code>
+  </div>
+}
