@@ -1,0 +1,8 @@
+/* cabecera pegada arriba sin sacarla del flujo: ocupa su propio alto, así que ninguna
+   página necesita compensarlo con un padding fijo y no hay hueco ni solape */
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}

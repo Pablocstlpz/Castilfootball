@@ -19,8 +19,31 @@ app-root {
   font-family: sans-serif;
 }
 
-body {
-  padding-top: 100px;
+/* el hueco de la barra de scroll se reserva siempre: si no, al pasar de una página
+   corta a una larga todo el contenido se desplaza unos píxeles en horizontal */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* columna a pantalla completa: cabecera, contenido que crece y footer al final.
+   Mientras una página carga, el footer no sube y vuelve a bajar */
+app-root {
+  display: flex;
+  flex-direction: column;
+}
+
+main.pagina {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* la página que pinta el router ocupa el alto disponible (las de login y registro se
+   centran dentro de ese alto con flex-grow-1, sin desbordar la pantalla) */
+main.pagina > :not(router-outlet) {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .text-laliga {
