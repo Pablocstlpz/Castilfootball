@@ -78,16 +78,23 @@
               } @else {
                 @for (mensaje of mensajes(); track mensaje.id) {
                   <div class="d-flex gap-3 animate-fade-in">
-                    <img
-                      [src]="
-                        mensaje.imagenPerfil ||
-                        'https://res.cloudinary.com/dypzwjovm/image/upload/v1/default-avatar'
-                      "
-                      class="rounded-circle object-fit-cover border border-secondary"
-                      width="40"
-                      height="40"
-                      alt="Avatar"
-                    />
+                    @if (mensaje.imagenPerfil) {
+                      <img
+                        [src]="mensaje.imagenPerfil"
+                        class="rounded-circle object-fit-cover border border-secondary"
+                        width="40"
+                        height="40"
+                        alt="Avatar"
+                      />
+                    } @else {
+                      <!-- sin avatar: icono (la imagen por defecto de Cloudinary ya no existe) -->
+                      <div
+                        class="rounded-circle border border-secondary d-flex align-items-center justify-content-center flex-shrink-0 bg-dark"
+                        style="width: 40px; height: 40px"
+                      >
+                        <i class="bi bi-person-fill text-white-50"></i>
+                      </div>
+                    }
 
                     <div
                       class="bg-dark p-3 rounded-4 border border-secondary border-opacity-25 w-100 position-relative"
