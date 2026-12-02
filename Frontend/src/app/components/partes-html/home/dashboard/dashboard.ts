@@ -16,16 +16,12 @@ import { Porra } from '../../../../interfaces/porra';
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
-  //inyecto el servicio de autenticación para poder acceder a los datos del usuario logueado y mostrar su nombre y puntuación en el dashboard
   private authService = inject(Authentication);
 
-  //inyecto el servicio de porras
   private porraService = inject(PorrasServices);
 
-  //inyecto el servicio Router
   private router = inject(Router);
 
-  //creo usuario signal
   usuario = signal<{
     id: string;
     nombre: string;
@@ -33,109 +29,78 @@ export class Dashboard {
     posicionGeneral: number;
   } | null>(null);
 
-  //creo signal de la clasificación de la liga para mostrarla en el dashboard
   clasificacion = signal<Equipo[]>([]);
 
-  //creo un signal para almacenar las noticias que se van a mostrar en la página
   noticias = signal<Noticia[]>([]);
 
-  //creo signal para porras del usuario
   porrasUsuario = signal<Porra[]>([]);
 
-  //cargo la clasificación de la liga
   serviciosClasificacion = inject(ClasificacionServices);
 
-  //cargo las noticias para mostrarlas en el dashboard
   noticiasServices = inject(NoticiasServices);
 
   ngOnInit() {
-    //guardo si hay un usuario en la sesión
     this.usuario.set(this.authService.obtenerUsuarioSesion());
 
-    //llamo a la función de obtener la clasificación
     this.obtenerEquiposLiga();
 
-    //llamo a la función de obtener las noticias
     this.obtenerNoticias();
 
-    //llamo a la función de obtener las porras del usuario
     this.obtenerPorrasUsuario();
   }
 
   //FUNCIONES DEL DASHBOARD
 
   /**
-   * @function obtenerEquiposLiga
    * @description Obtiene la clasificación de la liga desde ClasificacionServices,
    * selecciona los primeros 5 equipos y actualiza el signal `clasificacion` para
    * mostrarlos en el dashboard. Si ocurre un error, lo registra en consola.
-   * @returns {void} No devuelve ningún valor.
    */
-  //función para obtener los primeros 5 equipos de la clasificación
   obtenerEquiposLiga() {
-    //llamo al servicio y uso el método de obtener la clasificación
     this.serviciosClasificacion.getLiga().subscribe({
       next: (data) => {
-        //guardo en data solo los primeros 5 equipos de la clasificación para mostrarlos en el dashboard
         data = data.slice(0, 5);
 
-        //inserto en el signal de la clasificación los datos obtenidos
         this.clasificacion.set(data);
       },
-      //si hay un error
       error: (error) => {
-        //lo muestro por consola
         console.error('Error al obtener la clasificación de la liga:', error);
       },
     });
   }
 
   /**
-   * @function obtenerNoticias
    * @description Obtiene las noticias desde NoticiasServices, selecciona las
    * 2 más recientes y actualiza el signal noticias para mostrarlas en el
    * dashboard. Si ocurre un error, lo registra en consola.
-   * @returns {void} No devuelve ningún valor.
    */
-  //función que obtiene 2 noticias para mostrarlas en el dashboard
   obtenerNoticias() {
-    //cuando el componente se inicializa, llamamos al servicio para obtener las noticias y las almacenamos en el signal
     this.noticiasServices.getNoticias().subscribe({
       next: (data) => {
-        //ordenamos las noticias por fecha de publicación
         data.sort(
           (a, b) => new Date(b.fechaPublicacion).getTime() - new Date(a.fechaPublicacion).getTime(),
         );
 
-        //guardamos solo las 2 primeras noticias para mostrarlas en el dashboard
         data = data.slice(0, 2);
 
-        //las inserto en el signal
         this.noticias.set(data);
       },
-      //si hay un error
       error: (error) => {
-        //lo muestro por consola
         console.error('Error al obtener las noticias:', error);
       },
     });
   }
 
   /**
-   * @function obtenerPorrasUsuario
    * @description Obtiene las 3 porras más recientes del usuario que está logueado en la sesión
    * y las guarda en el signal `porrasUsuario` para mostrarlas en el dashboard.
-   * @returns {void} No devuelve ningún valor.
    */
-  //función para obtener las porras del usuario logueado
   obtenerPorrasUsuario() {
     this.porraService.getPorrasPorUsuario(this.usuario()!.id).subscribe({
       next: (data) => {
-        //ordeno las porras de más reciente a más antigua
         data = data.sort(
           (a, b) => new Date(b.fechaPorra).getTime() - new Date(a.fechaPorra).getTime(),
         );
-        //me quedo con las 3 primeras
         data = data.slice(0, 3);
 
         this.porrasUsuario.set(data);

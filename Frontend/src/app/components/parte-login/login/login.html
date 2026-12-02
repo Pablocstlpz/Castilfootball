@@ -1,31 +1,21 @@
-<!-- DIV GENERAL -->
 <div class="container-fluid flex-grow-1 py-5 d-flex align-items-center justify-content-center px-4">
-  <!-- DIV RECUADRO LOGIN -->
   <div
     class="card card-login-custom rounded-3 overflow-hidden"
     style="max-width: 450px; width: 100%"
   >
-    <!-- CONTENIDO DEL RECUADRO SUPERIOR -->
     <div class="bg-laliga p-4 text-center">
-      <!-- ICONO DE BLOQUEO -->
       <div class="bg-black bg-opacity-25 p-3 rounded-circle d-inline-flex mb-3">
         <mat-icon class="text-white" style="font-size: 32px; height: 32px; width: 32px"
           >lock</mat-icon
         >
       </div>
-      <!-- TÍTULO -->
       <h1 class="h4 fw-bold text-white mb-1 text-uppercase tracking-wider">CastilFootball</h1>
-      <!-- DESCRIPCIÓN SOBRE LA ACCIÓN QUE DEBE HACER EL USUARIO -->
       <p class="text-white-50 small mb-0">Inicia sesión para saltar al campo</p>
     </div>
 
-    <!-- CONTENIDO DEL RESTO DEL RECUADRO DE LOGIN -->
     <div class="card-body p-4 p-md-5">
-      <!-- FORMULARIO DE LOGIN -->
       <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
-        <!-- DIV PARA EL APARTADO DE INTRODUCCIÓN DE DATOS -->
         <div class="p-4 rounded-3 border border-secondary mb-4" style="background-color: #0a0a0a">
-          <!-- CAMPO DE EMAIL -->
           <mat-form-field appearance="outline" class="w-100 mb-3 custom-dark-form">
             <mat-label>Email de acceso</mat-label>
             <mat-icon
@@ -49,7 +39,6 @@
             />
           </mat-form-field>
 
-          <!-- CAMPO DE CONTRASEÑA -->
           <mat-form-field appearance="outline" class="w-100 mb-2 custom-dark-form">
             <mat-label>Contraseña</mat-label>
             <mat-icon
@@ -69,7 +58,6 @@
           </mat-form-field>
         </div>
 
-        <!-- DIV BOTONES INICIAR SESIÓN -->
         <div class="d-grid">
           <button
             mat-flat-button
@@ -99,7 +87,6 @@
             </div>
           </div>
         } @else {
-          <!-- REDIRECCIÓN A REGISTRO -->
           <div class="text-center mt-4 pt-4 border-top border-secondary">
             <p class="text-secondary small">
               ¿Aún no tienes cuenta?

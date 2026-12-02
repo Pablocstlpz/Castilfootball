@@ -8,8 +8,6 @@ import { PorrasServices } from '../../services/porra';
 import { Porra } from '../../interfaces/porra';
 import { Authentication } from '../../services/authentication';
 
-// HACER TODO EL NEGOCIO DE LAS PORRAS
-
 @Component({
   selector: 'app-la-jornada',
   imports: [DatePipe, RouterLink, MatSnackBarModule],
@@ -19,22 +17,16 @@ import { Authentication } from '../../services/authentication';
 export class LaJornada {
   @ViewChild('botonCerrarModalPorra') botonCerrarModalPorra?: ElementRef<HTMLButtonElement>;
 
-  //inyecto los servicios de jornada para obtener los datos de la jornada actual
   private jornadaService = inject(JornadaServices);
 
-  //inyecto el servicio de autenticación para comprobar si el usuario ha iniciado sesión
   private authService = inject(Authentication);
 
-  //inyecto el router
   private router = inject(Router);
 
-  //inyecto el servicio de porras para enviar las porras
   private porraService = inject(PorrasServices);
 
-  //inyecto el snack bar para mostrar avisos al usuario
   private snackBar = inject(MatSnackBar);
 
-  //defino un signal para almacenar cuando haya respuestas
   laJornada = signal<Partido[] | null>(null);
 
   //defino variables signal para la ventana modal de las porras: al abrir
@@ -47,7 +39,6 @@ export class LaJornada {
   cargandoPorra = signal(false);
   modoEdicionPorra = signal(false);
 
-  //al iniciar el componente
   ngOnInit() {
     this.obtenerJornadaActual();
   }
@@ -56,11 +47,9 @@ export class LaJornada {
   obtenerJornadaActual() {
     this.jornadaService.getJornadaActual().subscribe({
       next: (data) => {
-        //cuando recibo los datos, los guardo en el signal
         this.laJornada.set(data);
       },
       error: (error) => {
-        //si hay un error, lo muestro por consola
         console.error('Error al obtener la jornada actual:', error);
       },
     });
@@ -70,11 +59,9 @@ export class LaJornada {
   buscarJornada(matchday: string) {
     this.jornadaService.getJornada(matchday).subscribe({
       next: (data) => {
-        //cuando recibo los datos, los guardo en el signal
         this.laJornada.set(data);
       },
       error: (error) => {
-        //si hay un error, lo muestro por consola
         console.error(`Error al obtener la jornada ${matchday}:`, error);
       },
     });
@@ -102,7 +89,6 @@ export class LaJornada {
     }
     // -------------------------------
 
-    //guardo el partido al que se le da clic en partido seleccionado
     this.partidoSeleccionado.set(partido);
     //hago que cada vez que se abra una ventana modal, los goles se reinicien a 0
     this.golesHome.set(0);

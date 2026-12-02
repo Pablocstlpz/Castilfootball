@@ -1,12 +1,7 @@
-<!-- DIV GENERAL -->
 <div class="container py-5 text-white">
-  <!-- SI HAY DATOS DEL EQUIPO -->
   @if (club()) {
-    <!-- TARJETA CON LOS DATOS DEL EQUIPO -->
     <div class="card bg-dark text-white border-secondary p-4 mb-5">
-      <!-- CONTENIDO DE LA TARJETA -->
       <div class="row align-items-center">
-        <!-- IMAGEN DEL EQUIPO -->
         <div class="col-md-4 text-center mb-3 mb-md-0">
           <img
             [src]="club()!.crest"
@@ -16,30 +11,22 @@
           />
         </div>
 
-        <!-- DATOS DEL EQUIPO -->
         <div class="col-md-8 text-center text-md-start">
-          <!-- ÁREA DEL EQUIPO -->
           <div
             class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-2"
           >
-            <!-- BANDERA DEL ÁREA -->
             <img [src]="club()!.area.flag" [alt]="club()!.area.name" width="24" class="rounded-1" />
             <span class="fw-bold text-uppercase">{{ club()!.area.name }}</span>
           </div>
 
-          <!-- NOMBRE DEL EQUIPO -->
           <h1 class="display-4 fw-bold text-uppercase mb-3">{{ club()!.name }}</h1>
 
-          <!-- DATOS DEL EQUIPO -->
           <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-4">
-            <!-- VENUE -->
             <span><i class="bi bi-geo-alt-fill text-danger me-1"></i> {{ club()!.venue }}</span>
-            <!-- ENTRENADOR -->
             <span
               ><i class="bi bi-person-badge-fill text-danger me-1"></i>
               {{ club()!.coach!.name }}</span
             >
-            <!-- FECHA DE FUNDACIÓN -->
             <span
               ><i class="bi bi-calendar-event-fill text-danger me-1"></i> Est.
               {{ club()!.founded }}</span
@@ -49,18 +36,13 @@
       </div>
     </div>
 
-    <!-- COMPETICIONES ACTIVAS -->
     <h3 class="fw-bold text-uppercase border-bottom border-secondary pb-2 mb-4">
       Competiciones Activas
     </h3>
 
-    <!-- TARJETAS DE COMPETICIONES -->
     <div class="row g-3 mb-5">
-      <!-- FOR PARA RECORRER LAS COMPETICIONES -->
       @for (comp of club()!.runningCompetitions; track comp.id) {
-        <!-- TARJETA DE CADA COMPETICIÓN -->
         <div class="col-md-4">
-          <!-- IMAGEN DEL EMBLEMA -->
           <div
             class="card bg-dark text-white border-secondary p-3 d-flex flex-row align-items-center gap-3"
           >
@@ -72,9 +54,7 @@
               class="object-fit-contain"
             />
             <div>
-              <!-- NOMBRE DE LA COMPETICIÓN -->
               <h6 class="fw-bold text-uppercase mb-0">{{ comp.name }}</h6>
-              <!-- TIPO DE COMPETICIÓN -->
               <small class="text-uppercase opacity-75">{{ comp.type }}</small>
             </div>
           </div>
@@ -82,16 +62,11 @@
       }
     </div>
 
-    <!-- LA PLANTILLA -->
     <h3 class="fw-bold text-uppercase border-bottom border-secondary pb-2 mb-4">La Plantilla</h3>
 
-    <!-- TARJETAS DE JUGADORES -->
     <div class="row g-3">
-      <!-- FOR PARA RECORRER LOS JUGADORES -->
       @for (jugador of club()!.squad; track jugador.id) {
-        <!-- TARJETA DE CADA JUGADOR -->
         <div class="col-sm-6 col-md-3">
-          <!-- POSICIÓN -->
           <div class="card bg-dark text-white border-secondary p-3 h-100">
             <span
               class="badge border border-danger text-danger bg-danger bg-opacity-25 mb-3 align-self-start"
@@ -99,10 +74,8 @@
               {{ jugador.position || 'Jugador' }}
             </span>
 
-            <!-- NOMBRE DEL JUGADOR -->
             <h5 class="fw-bold text-uppercase mb-3">{{ jugador.name }}</h5>
 
-            <!-- NACIONALIDAD -->
             <div>
               <i class="bi bi-globe2 text-danger me-2"></i>
               <span>{{ jugador.nationality }}</span>
@@ -111,9 +84,7 @@
         </div>
       }
     </div>
-    <!-- SI NO HAY DATOS DEL EQUIPO -->
   } @else {
-    <!-- MENSAJE DE CARGA -->
     <div class="text-center py-5">
       <div class="spinner-border text-danger mb-3" role="status"></div>
       <h4>Cargando datos del equipo...</h4>

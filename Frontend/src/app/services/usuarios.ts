@@ -24,25 +24,21 @@ interface LoginResponse {
   providedIn: 'root',
 })
 export class UsuariosServices {
-  //defino la URL base de la API para las peticiones relacionadas con los usuarios
   private URL = environment.apiUrl;
 
-  //defino las opciones HTTP para las peticiones, incluyendo los encabezados necesarios
   private httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
-      //  'Authorization': `Bearer ${this.token}`
     }),
   };
 
-  //inyecto el HttpClient para realizar las peticiones HTTP a la API
   private http = inject(HttpClient);
 
   //OBTENER USUARIO RANKING
   getUsuariosRanking(): Observable<Usuario[]> {
     // El método getUsuariosRanking devuelve un Observable que emitirá un array de objetos Usuario. Este método se encarga de realizar una petición GET al endpoint correspondiente para obtener la lista de usuarios.
     return this.http.get<Usuario[]>(`${this.URL}/usuarios/ranking`).pipe(
-      map((response) => response), // Aseguramos que la respuesta se trate como un array de Usuario
+      map((response) => response),
       catchError(this.handleError),
     );
   }
@@ -50,7 +46,7 @@ export class UsuariosServices {
   //OBTENER USUARIO POR ID
   getUsuario(id: string): Observable<Usuario> {
     return this.http.get<Usuario>(`${this.URL}/usuarios/${id}`).pipe(
-      map((response) => response), // Aseguramos que la respuesta se trate como un objeto Usuario
+      map((response) => response),
       catchError(this.handleError),
     );
   }
@@ -60,7 +56,7 @@ export class UsuariosServices {
     return this.http
       .post<LoginResponse>(`${this.URL}/usuarios/login`, { email: email, password: password })
       .pipe(
-        map((response) => response), // Aseguramos que la respuesta se trate como un objeto Usuario
+        map((response) => response),
         catchError(this.handleError),
       );
   }
@@ -98,7 +94,6 @@ export class UsuariosServices {
 
   //SUBIR FOTO USUARIO
   uploadAvatar(id: string, archivo: File): Observable<{ url: string }> {
-    // Creo un objeto FormData, que es el formato estándar HTML para enviar archivos por internet
     const formData = new FormData();
 
     // Añado el archivo al FormData. El nombre 'archivo' DEBE coincidir con el parámetro (IFormFile archivo) del controlador de C#
@@ -131,8 +126,6 @@ export class UsuariosServices {
 
   //MANEJO DE ERRORES
   private handleError(error: HttpErrorResponse) {
-    //muestro el error por consola
-
     //extraigo mensaje de error en este orden: error simple, modelstate, message o genérico
     const backendError = error.error;
     const modelStateErrors = backendError?.errors
@@ -144,7 +137,6 @@ export class UsuariosServices {
       backendError?.message ||
       'Error desconocido al procesar la solicitud';
 
-    //devuelvo un Observable que emite un error con el mensaje extraído
     return throwError(() => new Error(errorMessage));
   }
 }

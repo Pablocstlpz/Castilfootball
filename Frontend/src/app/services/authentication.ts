@@ -43,7 +43,6 @@ export class Authentication {
     imagenPerfil?: string,
     token?: string,
   ): void {
-    //hacemos stringify del objeto usuario que pasemos para guardarlo en el sessionStorage
     const datosSesion = JSON.stringify({
       nombre,
       id,
@@ -59,7 +58,6 @@ export class Authentication {
     sessionStorage.setItem('usuario_castilfootball', datosSesion);
   }
 
-  //obtener usuario del sessionStorage, puede devolver un string o null
   obtenerUsuarioSesion(): {
     nombre: string;
     id: string;
@@ -72,16 +70,13 @@ export class Authentication {
     imagenPerfil?: string;
     token?: string;
   } | null {
-    //obtenemos el usuario del sessionStorage
     const datosSesion = sessionStorage.getItem('usuario_castilfootball');
 
-    //si hay algo en datosSesion
     if (!datosSesion) {
       //si no hay nada guardado, devolvemos null
       return null;
     }
 
-    //lo parseo a json para poder usarlo como objeto
     const usuarioSesion = JSON.parse(datosSesion);
 
     //si no hay token, no considero sesión autenticada
@@ -99,7 +94,6 @@ export class Authentication {
     return usuarioSesion;
   }
 
-  //obtener token del sessionStorage, puede devolver string o null
   obtenerTokenSesion(): string | null {
     const usuarioSesion = this.obtenerUsuarioSesion();
     return usuarioSesion?.token ?? null;
@@ -110,9 +104,7 @@ export class Authentication {
     return this.obtenerTokenSesion() !== null;
   }
 
-  //cerrar sesión
   cerrarSesion(): void {
-    //elimino el usuario del sessionStorage
     sessionStorage.removeItem('usuario_castilfootball');
   }
 }

@@ -11,19 +11,14 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './historial-porras.css',
 })
 export class HistorialPorras {
-  //inyecto el servicio router
   private router = inject(Router);
 
-  //inyecto el servicio de autenticación para obtener el usuario en sesión
   private authService = inject(Authentication);
 
-  //inyecto el servicio de porras para usarlo
   private porrasService = inject(PorrasServices);
 
-  //signal para almacenar el historial de porras del usuario
   historialPorras = signal<Porra[]>([]);
 
-  //al cargar el componente
   ngOnInit() {
     const usuarioSesion = this.authService.obtenerUsuarioSesion();
 
@@ -36,7 +31,6 @@ export class HistorialPorras {
   obtenerHistorialPorras(id: string) {
     this.porrasService.getPorrasPorUsuario(id).subscribe({
       next: (porras) => {
-        //actualizo el signal con el historial de porras obtenido
         this.historialPorras.set(porras);
       },
       error: (error) => {

@@ -11,7 +11,6 @@ namespace Backend_CSharp.Controllers
     [EnableRateLimiting("ClasificacionRateLimit")]
     public class ClasificacionController : ControllerBase
     {
-        //variable para guardar el cliente HTTP que usamos para llamar a football-data
         private readonly HttpClient _http;
 
         //RESPUESTA DEL HELPER API
@@ -25,15 +24,11 @@ namespace Backend_CSharp.Controllers
             public IActionResult? Error { get; set; }
         }
 
-        //constructor del controlador
-        //inyecto HttpClient para llamadas externas e IConfiguration para leer appsettings/secrets
         public ClasificacionController(HttpClient http, IConfiguration config)
         {
-            //guardo en la variable de clase el cliente HTTP inyectado
             _http = http;
 
             //VERIFICACIÓN BASE URL FOOTBALL API
-            //leo la url base desde configuración
             var urlApi = config["FootballApi:BaseUrl"];
 
             //si no existe o viene vacía, detengo arranque con error claro
@@ -48,11 +43,9 @@ namespace Backend_CSharp.Controllers
                 throw new InvalidOperationException("FootballApi:BaseUrl no tiene un formato de URL válido.");
             }
 
-            //asigno la base address al cliente HTTP
             _http.BaseAddress = uriApi;
 
             //VERIFICACIÓN API KEY FOOTBALL API
-            //leo la api key desde configuración
             var tokenApi = config["FootballApi:ApiKey"];
 
             //si no existe o está vacía, lanzo error para evitar peticiones inválidas
@@ -67,8 +60,6 @@ namespace Backend_CSharp.Controllers
                 _http.DefaultRequestHeaders.Remove("X-Auth-Token");
             }
 
-            //añado el token de autenticación en cabecera
-            //si falla la inserción, lanzo error controlado
             if (!_http.DefaultRequestHeaders.TryAddWithoutValidation("X-Auth-Token", tokenApi))
             {
                 throw new InvalidOperationException("No se pudo configurar la cabecera X-Auth-Token.");
@@ -80,7 +71,6 @@ namespace Backend_CSharp.Controllers
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            //llamo al helper para pedir la clasificación de forma segura
             var res = await PedirDatosApi("competitions/PD/standings", "clasificación");
 
             //si el helper ya trae error preparado, lo devuelvo directamente
@@ -91,7 +81,6 @@ namespace Backend_CSharp.Controllers
                 //de la respuesta extraigo standings -> [0] -> table
                 var tabla = res.Datos.GetProperty("standings")[0].GetProperty("table");
 
-                //devuelvo solo la tabla al frontend
                 return Ok(tabla);
             }
             catch (Exception)
@@ -109,17 +98,13 @@ namespace Backend_CSharp.Controllers
             //valido que el id sea mayor de 0
             if (id <= 0)
             {
-                //si no lo es, devuelvo error de validación
                 return BadRequest(new { error = "El id del equipo debe ser mayor que 0." });
             }
 
-            //llamo al helper para pedir el equipo por id
             var res = await PedirDatosApi($"teams/{id}", "equipos");
 
-            //si viene error del helper, lo devuelvo tal cual
             if (res.Error != null) return res.Error;
 
-            //si todo va bien, devuelvo el JSON completo del equipo
             return Ok(res.Datos);
         }
 
@@ -132,7 +117,6 @@ namespace Backend_CSharp.Controllers
                 //hago petición GET al proveedor externo y deserializo en dynamic
                 var datos = await _http.GetFromJsonAsync<dynamic>(ruta);
 
-                //si se obtuvo respuesta correcta, devuelvo datos sin error
                 return new RespuestaApi { Datos = datos };
             }
             catch (HttpRequestException)

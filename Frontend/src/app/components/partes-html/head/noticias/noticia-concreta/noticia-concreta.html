@@ -1,41 +1,29 @@
-<!-- DIV GENERAL -->
 <div class="container py-5 text-white">
-  <!-- SI HAY NOTICIA -->
   @if (noticia()) {
-    <!-- APARTADO NOTICIAS -->
     <div class="row justify-content-center">
-      <!-- ESTRUCTURA NOTICIAS -->
       <div class="col-lg-10 col-xl-8">
-        <!-- ENLACE PARA VOLVER AL DASHBOARD -->
         <a
           routerLink="/dashboard"
           class="text-danger text-decoration-none fw-bold mb-4 d-inline-block"
         >
-          <!-- ICONO -->
           <i class="bi bi-arrow-left me-2"></i> Volver a la Grada
         </a>
 
-        <!-- CABECERA DE LA NOTICIA -->
         <header class="mb-4">
-          <!-- BADGE CON LA CATEGORÍA -->
           <span class="badge bg-danger text-uppercase mb-3 px-3 py-2 rounded-1 shadow-sm">
             {{ noticia()!.categoria }}
           </span>
 
-          <!-- TÍTULO DE LA NOTICIA -->
           <h1 class="display-5 fw-bold fst-italic mb-3 leading-tight">
             {{ noticia()!.titulo }}
           </h1>
 
-          <!-- DIV PARA DATOS DE AUTOR Y FECHA -->
           <div
             class="d-flex flex-wrap gap-4 text-white-50 small fw-semibold pb-3 border-bottom border-secondary border-opacity-50"
           >
-            <!-- AUTOR -->
             <span>
               <i class="bi bi-person-circle text-danger me-1"></i> {{ noticia()!.autor }}
             </span>
-            <!-- FECHA DE PUBLICACIÓN -->
             <span>
               <i class="bi bi-calendar-event text-danger me-1"></i>
               {{ noticia()!.fechaPublicacion }}
@@ -43,9 +31,7 @@
           </div>
         </header>
 
-        <!-- DIV IMAGEN -->
         <div class="mb-5 position-relative">
-          <!-- IMAGEN DE LA NOTICIA -->
           <img
             [src]="noticia()!.imagenUrl"
             [alt]="noticia()!.titulo"
@@ -54,37 +40,28 @@
           />
         </div>
 
-        <!-- CONTENIDO DE LA NOTICIA -->
         <article class="fs-5 lh-lg text-white opacity-75" style="white-space: pre-line">
           {{ noticia()!.contenido }}
         </article>
 
-        <!-- BOTÓN PARA VER MÁS NOTICIAS -->
         <div class="mt-5 pt-4 border-top border-secondary border-opacity-50 text-center">
-          <!-- BOTÓN REDIRECCIÓN A APARTADO NOTICIAS -->
           <button
             routerLink="/noticias"
             class="btn btn-outline-light px-4 py-2 rounded-pill fw-bold"
           >
-            <!-- ICONO -->
             <i class="bi bi-grid-fill me-2"></i> Ver más noticias
           </button>
         </div>
       </div>
     </div>
-    <!-- SI NO HAY NOTICIAS -->
   } @else {
-    <!-- DIV GENERAL SIN NOTICIAS -->
     <div class="text-center py-5 my-5">
-      <!-- SPINNER -->
       <div
         class="spinner-border text-danger mb-3"
         role="status"
         style="width: 3rem; height: 3rem"
       ></div>
-      <!-- MENSAJE DE CARGA -->
       <h3 class="text-white">Cargando la exclusiva...</h3>
-      <!-- SUBTÍTULO -->
       <p class="text-white-50">Conectando con la sala de prensa</p>
     </div>
   }

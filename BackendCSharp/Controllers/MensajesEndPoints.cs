@@ -13,32 +13,24 @@ namespace Backend_CSharp.Controllers;
 [Route("/api/mensajes")]
 public class MensajesController : ControllerBase
 {
-    //acceso a la tabla "mensajes" de MongoDB a través del servicio MongoDbService
     private readonly IMongoCollection<Mensaje> _mensajes;
 
-    //acceso a la tabla "usuarios" de MongoDB a través del servicio MongoDbService
     private readonly IMongoCollection<Usuario> _usuarios;
 
     public MensajesController(MongoDbService mongo)
     {
-        //le pido al servicio la tabla "mensajes" usando el modelo Mensaje
         _mensajes = mongo.GetCollection<Mensaje>("mensajes");
-        //le pido al servicio la tabla "usuarios" usando el modelo Usuario
         _usuarios = mongo.GetCollection<Usuario>("usuarios");
     }
 
     //OBTENER LOS MENSAJES DE UN PARTIDO
     //método GET - api/mensajes/partido/{partidoId}
-    //defino cómo acabará la ruta con "partido/{partidoId}" para diferenciarlo del método que obtiene un mensaje específico
     [HttpGet("partido/{partidoId}")]
     //devuelvo una lista de mensajes que se corresponden con el partidoId recibido por ruta
     public async Task<ActionResult<List<Mensaje>>> GetMensajesPorPartido(int partidoId)
     {
-        //recojo todos los mensajes del partido buscando por partidoId
         var mensajes = await _mensajes.Find(m => m.PartidoId == partidoId)
-            //ordeno por fecha
             .SortBy(m => m.Fecha)
-            //convierto a lista
             .ToListAsync();
 
         //si no hay mensajes, devuelvo un array vacío para que directamente no salga nada
@@ -46,16 +38,13 @@ public class MensajesController : ControllerBase
 
         //guardo los id de los usuarios de ese array de mensajes
         var usuarioIds = mensajes
-            //selecciono el campo UsuarioId de cada mensaje
             .Select(m => m.UsuarioId)
             //filtro para quedarme solo con los id que no sean nulos o vacíos o espacios
             .Where(id => !string.IsNullOrWhiteSpace(id))
             //quito los id repetidos para optimizar la consulta a usuarios
             .Distinct()
-            //convierto a lista para usarla en la consulta a usuarios
             .ToList();
 
-        //guardo los usuarios de los mensajes por su id
         var usuarios = await _usuarios
             .Find(Builders<Usuario>.Filter.In(u => u.Id, usuarioIds))
             .ToListAsync();
@@ -68,26 +57,20 @@ public class MensajesController : ControllerBase
         //les añado el nombre de usuario e imagen de perfil a cada mensaje
         foreach (var mensaje in mensajes)
         {
-            //uso el diccionario en memoria para asignar datos del usuario
             if (usuariosPorId.TryGetValue(mensaje.UsuarioId, out var usuario))
             {
-                //si encuentro el usuario, le asigno su nombre
                 mensaje.NombreUsuario = usuario.Nombre;
-                //y su imagen de perfil
                 mensaje.ImagenPerfil = usuario.ImagenPerfil;
             }
         }
 
-        //devuelvo los mensajes
         return Ok(mensajes);
     }
 
     //CREAR COMENTARIO
     //método POST - api/mensajes
     [HttpPost]
-    //este endpoint requiere autenticación, por lo que el token debe ser enviado en la cabecera Authorization
     [Authorize]
-    //recibo un DTO con el texto del mensaje y el id del partido al que se refiere
     public async Task<IActionResult> Post([FromBody] MensajeSend frontendMensaje)
     {
         //guardo en la variable userId el primer claim que tenga el tipo NameIdentifier,
@@ -96,7 +79,6 @@ public class MensajesController : ControllerBase
 
       //VALIDACIONES
         //VALIDACIÓN TOKEN
-        //valido la variable userId si es nula
         if (userId == null)
         {
             //si es null es que el token no es válido o no tiene el claim "id"
@@ -105,7 +87,6 @@ public class MensajesController : ControllerBase
         }
 
         //VALIDACIÓN MODELO
-        //valido que cumpla las validaciones del modelo
         if (!ModelState.IsValid){
             return BadRequest(ModelState);
         }
@@ -126,10 +107,8 @@ public class MensajesController : ControllerBase
         }
 
         //CREAR MENSAJE
-        //creo un nuevo objeto Mensaje con los datos recibidos y el userId del token
         var nuevoMensaje = new Mensaje
         {
-            //id del partido recibido por el frontend
             PartidoId = frontendMensaje.PartidoId,
             //id del usuario obtenido del token
             UsuarioId = userId,
@@ -139,10 +118,8 @@ public class MensajesController : ControllerBase
             Fecha = DateTime.UtcNow
         };
 
-        //inserto el nuevo mensaje en la colección de mensajes de MongoDB
         await _mensajes.InsertOneAsync(nuevoMensaje);
 
-        //devuelvo un mensaje de éxito
         return Ok(new { message = "Comentario a�adido correctamente"});
     }
 

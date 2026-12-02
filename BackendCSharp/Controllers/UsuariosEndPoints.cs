@@ -6,7 +6,7 @@ using Backend_CSharp.Services;
 using System.ComponentModel.DataAnnotations;
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
-using Microsoft.Extensions.Configuration; // IMPORTANTE: Para poder leer los secretos
+using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
@@ -50,29 +50,21 @@ public class UsuariosController : ControllerBase
     //minutos de duración del token JWT
     private readonly int _jwtMinutes;
 
-    //constructor del controlador
     public UsuariosController(MongoDbService mongo, IConfiguration config, IEmailService emailService, ILogger<UsuariosController> logger)
     {
-        //me conecto a la colección Usuarios
         _usuarios = mongo.GetCollection<Usuario>("usuarios");
 
-        //me conecto a la colección porras
         _porras = mongo.GetCollection<Porra>("porras");
 
-        //me conecto a la colección de registros pendientes de verificación
         _registrosPendientes = mongo.GetCollection<RegistroPendiente>("registros_pendientes");
 
-        //guardo acceso a configuración
         _config = config;
 
-        //guardo servicio de email
         _emailService = emailService;
 
-        //guardo logger
         _logger = logger;
 
       //CONFIGURACIÓN JWT (SIMPLE)
-        //leo la clave y minutos de expiración desde configuración
         var jwtKey = _config["Jwt:Key"];
         var jwtMinutesRaw = _config["Jwt:ExpiresMinutes"];
 
@@ -84,7 +76,6 @@ public class UsuariosController : ControllerBase
             throw new InvalidOperationException("JWT no está configurado correctamente en el servidor.");
         }
 
-        //transformo la clave de texto a clave de firma
         _jwtSecurityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
     }
 
@@ -127,7 +118,6 @@ public class UsuariosController : ControllerBase
         var expira = DateTime.UtcNow.AddMinutes(_jwtMinutes);
 
         //CREACIÓN DEL JWT
-        //monto token con claims + expiración + firma
         var token = new JwtSecurityToken(
             claims: claims,
             expires: expira,
@@ -135,10 +125,8 @@ public class UsuariosController : ControllerBase
         );
 
         //SERIALIZACIÓN A STRING
-        //paso token a string para devolverlo al frontend
         var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
 
-        //DEVUELVO token y fecha de expiración
         return (tokenString, expira);
     }
 
@@ -147,9 +135,7 @@ public class UsuariosController : ControllerBase
     [HttpGet("ranking")]
     public async Task<ActionResult> GetRanking()
     {
-        //busco todos los usuarios sin filtro
         var top100 = await _usuarios.Find(_ => true)
-            //ordeno primero por puntos descendente
             .SortByDescending(u => u.Puntos)
             //si hay empate a puntos, ordeno por acertadas descendente
             .ThenByDescending(u => u.Acertadas)
@@ -165,10 +151,8 @@ public class UsuariosController : ControllerBase
                 Porras = u.Porras,
                 ImagenPerfil = u.ImagenPerfil,
             })
-            //convierto el resultado a lista
             .ToListAsync();
 
-        //devuelvo el ranking
         return Ok(top100);
     }
 
@@ -184,16 +168,13 @@ public class UsuariosController : ControllerBase
             return Forbid();
         }
 
-        //busco el usuario por id
         var usuario = await _usuarios.Find(u => u.Id == id).FirstOrDefaultAsync();
 
-        //si no existe, devuelvo 404
         if (usuario == null) return NotFound("Usuario no encontrado");
 
         //calculo posición general real para devolverla actualizada
         int posicionCalculada = await CalcularPosicionGeneralAsync(usuario);
 
-        //devuelvo perfil sin contraseña
         return Ok(new
         {
             id = usuario.Id,
@@ -214,7 +195,6 @@ public class UsuariosController : ControllerBase
     [HttpPost("login")]
     public async Task<ActionResult<Usuario>> Login([FromBody] LoginRequest request)
     {
-        //valido que email y contraseña no vengan vacíos
         if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
         {
             return BadRequest(new { error = "Email y contraseña son obligatorios." });
@@ -223,7 +203,6 @@ public class UsuariosController : ControllerBase
         //normalizo el email igual que en registro para evitar errores por mayúsculas/minúsculas
         var emailLogin = request.Email.Trim().ToLowerInvariant();
 
-        //busco usuario por email
         var usuario = await _usuarios.Find(u => u.Email == emailLogin).FirstOrDefaultAsync();
 
         //si no existe usuario o contraseña incorrecta, devuelvo unauthorized
@@ -232,13 +211,11 @@ public class UsuariosController : ControllerBase
             return Unauthorized(new { error = "Email o contraseña incorrectas." });
         }
 
-        //genero token JWT para sesión autenticada
         var jwt = GenerarTokenJwtSimple(usuario);
 
         //calculo posición general para devolverla actualizada
         int posicionCalculada = await CalcularPosicionGeneralAsync(usuario);
 
-        //devuelvo token y datos de sesión
         return Ok(new
         {
             token = jwt.token,
@@ -256,30 +233,19 @@ public class UsuariosController : ControllerBase
     }
 
     // 3. CREAR USUARIO (Registro)
-    //DTO para recibir datos desde frontend en JSON
     public class RegisterRequest
     {
-        //propiedad Email que llega desde frontend
-        //verificación email
         [Required(ErrorMessage = "El email es obligatorio")]
-        //valida formato correcto de email
         [EmailAddress(ErrorMessage = "Email no válido")]
-        //campo donde se guarda el email
         public string Email { get; set; } = null!;
 
-        //propiedad Password que llega desde frontend
-        //verificación password
         [Required(ErrorMessage = "Debes introducir una contraseña")]
-        //valida longitud mínima de contraseña
         [MinLength(8, ErrorMessage = "La contraseña debe tener al menos 8 caracteres")]
         [RegularExpression(@"^(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$", ErrorMessage = "La contraseña debe tener al menos 8 caracteres, una mayúscula y un carácter especial")]
         //campo donde se guarda la contraseña en claro (antes de hashear)
         public string Password { get; set; } = null!;
 
-        //propiedad Name que llega desde frontend
-        //verificación nombre
         [Required(ErrorMessage = "El nombre es obligatorio")]
-        //campo donde se guarda el nombre
         public string Name { get; set; } = null!;
     }
 
@@ -338,10 +304,8 @@ public class UsuariosController : ControllerBase
     }
 
     //ACTUALIZAR NOMBRE DE USUARIO
-    //DTO para recibir el nuevo nombre desde el body
     public class UpdateNameRequest
     {
-        //el nuevo nombre es obligatorio
         [Required(ErrorMessage = "El nombre de usuario no puede estar vacío.")]
         public string NombreNuevo { get; set; } = null!;
     }
@@ -357,21 +321,18 @@ public class UsuariosController : ControllerBase
             return Forbid();
         }
 
-        //limpio y valido nombre nuevo
         var nombreNuevo = request.NombreNuevo?.Trim();
         if (string.IsNullOrWhiteSpace(nombreNuevo))
         {
             return BadRequest(new { error = "El nombre de usuario no puede estar vacío." });
         }
 
-        //compruebo existencia de usuario
         var existe = await _usuarios.Find(u => u.Id == id).AnyAsync();
         if (!existe)
         {
             return NotFound(new { message = "Usuario no encontrado" });
         }
 
-        //actualizo solo el nombre
         var update = Builders<Usuario>.Update
             .Set(u => u.Nombre, nombreNuevo);
 
@@ -395,7 +356,6 @@ public class UsuariosController : ControllerBase
             return Forbid();
         }
 
-        //elimino el documento de usuario
         var resultado = await _usuarios.DeleteOneAsync(u => u.Id == id);
 
         //si no se eliminó ninguno, no existía
@@ -423,7 +383,6 @@ public class UsuariosController : ControllerBase
             return Forbid();
         }
 
-        //valido que venga archivo
         if (archivo == null || archivo.Length == 0)
         {
             return BadRequest(new { error = "No se ha enviado ninguna imagen." });
@@ -467,7 +426,6 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "Formato de imagen no permitido. Usa JPG, PNG o WEBP." });
         }
 
-        //leo configuración cloudinary
         string cloudName = _config["Cloudinary:CloudName"];
         string apiKey = _config["Cloudinary:ApiKey"];
         string apiSecret = _config["Cloudinary:ApiSecret"];
@@ -480,7 +438,6 @@ public class UsuariosController : ControllerBase
             return StatusCode(500, new { error = "Cloudinary no está configurado correctamente en el servidor." });
         }
 
-        //configuro cliente cloudinary
         Account cuenta = new Account(cloudName, apiKey, apiSecret);
         Cloudinary cloudinary = new Cloudinary(cuenta);
 
@@ -511,7 +468,6 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = uploadResult.Error.Message });
         }
 
-        //guardo url en usuario
         string urlImagen = uploadResult.SecureUrl.ToString();
 
         var updateDefinition = Builders<Usuario>.Update.Set(u => u.ImagenPerfil, urlImagen);
@@ -533,7 +489,6 @@ public class UsuariosController : ControllerBase
             return Forbid();
         }
 
-        //valido que venga password actual
         if (string.IsNullOrWhiteSpace(request.CurrentPassword))
         {
             return BadRequest(new { error = "Debes indicar tu contraseña actual." });
@@ -545,7 +500,6 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "La nueva contraseña debe tener al menos 8 caracteres, una mayúscula y un carácter especial." });
         }
 
-        //busco usuario
         var usuario = await _usuarios.Find(u => u.Id == id).FirstOrDefaultAsync();
 
         if (usuario == null)
@@ -553,7 +507,6 @@ public class UsuariosController : ControllerBase
             return NotFound(new { message = "Usuario no encontrado" });
         }
 
-        //valido password actual
         if (!BCrypt.Net.BCrypt.Verify(request.CurrentPassword, usuario.Password))
         {
             return Unauthorized(new { error = "La contraseña actual no es correcta." });
@@ -565,12 +518,10 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "La nueva contraseña debe ser diferente a la actual." });
         }
 
-        //hasheo nueva contraseña
         string hashPassword = BCrypt.Net.BCrypt.HashPassword(request.NuevaPassword);
 
         var updateDefinition = Builders<Usuario>.Update.Set(u => u.Password, hashPassword);
 
-        //actualizo en base de datos
         var resultado = await _usuarios.UpdateOneAsync(u => u.Id == id, updateDefinition);
 
         if (resultado.MatchedCount == 0)

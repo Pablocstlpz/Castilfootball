@@ -17,39 +17,28 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
   styleUrl: './partido.css',
 })
 export class PartidoTS {
-  //coger el id del partido de la URL
   private route = inject(ActivatedRoute);
 
-  //inyectar el servicio de jornada para obtener los datos del partido
   private jornadaService = inject(JornadaServices);
 
-  //inyectar el router
   private router = inject(Router);
 
-  //definir una variable signal para almacenar los datos del partido
   partido = signal<Partido | null>(null);
   //true si la API no encuentra el partido
   noEncontrado = signal(false);
 
-  //definir una signal para almacenar los mensajes del chat del partido
   mensajes = signal<Mensaje[]>([]);
 
-  //inyectar el servicio de mensajes para obtener y publicar mensajes en el chat
   private mensajesService = inject(MensajesServices);
 
-  //inyectar el servicio de autenticación para obtener el usuario en sesión
   private authService = inject(Authentication);
-  //inyectar snackBar para avisos al usuario
   private snackBar = inject(MatSnackBar);
 
-  //al iniciar el componente
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
-      //llamar a la función para obtener los datos del partido por su id
       this.obtenerPartido(id);
-      //llamar a la función para obtener los mensajes del chat del partido
       this.obtenerMensajes(parseInt(id));
     }
   }
@@ -68,7 +57,6 @@ export class PartidoTS {
   obtenerMensajes(partidoId: number) {
     this.mensajesService.getMensajesPorPartido(partidoId).subscribe({
       next: (mensajes) => {
-        //actualizar la signal con los mensajes obtenidos
         this.mensajes.set(mensajes);
       },
       error: (error) => {
@@ -111,7 +99,6 @@ export class PartidoTS {
     if (input) {
       this.mensajesService.addMensaje(nuevoMensaje, this.partido()!.id).subscribe({
         next: () => {
-          //actualizar la lista de mensajes para incluir el nuevo mensaje
           this.obtenerMensajes(this.partido()!.id);
         },
         error: (error) => {

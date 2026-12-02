@@ -8,17 +8,14 @@ import { Mensaje } from '../interfaces/mensaje';
   providedIn: 'root',
 })
 export class MensajesServices {
-  // defino la URL base de la API sacada del environment
   private URL = environment.apiUrl;
 
-  // defino las opciones HTTP para indicar que enviamos JSON
   private httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
     }),
   };
 
-  //inyecto el HttpClient para realizar las peticiones HTTP a la API
   private http = inject(HttpClient);
 
   // 1. OBTENER TODOS LOS MENSAJES DE UN PARTIDO

@@ -1,4 +1,4 @@
-import { Component, signal, inject, OnInit, computed } from '@angular/core'; // Importamos computed
+import { Component, signal, inject, OnInit, computed } from '@angular/core';
 import { TitleCasePipe, DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -20,16 +20,11 @@ export class Perfil implements OnInit {
 
   private readonly passwordPolicyRegex = /^(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$/;
 
-  //inyecto el servicio de usuarios para poder obtener los datos del usuario
   private usuariosService = inject(UsuariosServices);
-  //inyecto el servicio de autenticación para poder obtener el usuario en sesión
   private authService = inject(Authentication);
-  //inyecto el router para poder redirigir al login si no hay un usuario en sesión
   private router = inject(Router);
-  //inyecto snackbar para avisos simples
   private snackBar = inject(MatSnackBar);
 
-  //signal para almacenar los datos del usuario en sesión
   usuario = signal<{
     id: string;
     nombre: string;
@@ -51,7 +46,6 @@ export class Perfil implements OnInit {
     return 0;
   });
 
-  //al cargar el componente
   ngOnInit() {
     const sesionIniciada = this.authService.obtenerUsuarioSesion();
 
@@ -95,13 +89,10 @@ export class Perfil implements OnInit {
   //FUNCIONES DEL PERFIL
 
   /**
-   * @function subirFotoPerfil
    * @description Obtiene el archivo seleccionado por el usuario y llama a
    * UsuariosServices para subirlo al backend. Actualiza el signal para mostrar la foto.
    * @param {Event} event El evento del input file que contiene la imagen.
-   * @returns {void} No devuelve ningún valor.
    */
-  //función para subir la foto de perfil a la base de datos
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
 
@@ -110,10 +101,8 @@ export class Perfil implements OnInit {
 
       this.usuariosService.uploadAvatar(this.usuario()!.id, archivo).subscribe({
         next: (data) => {
-          // Actualizamos el signal con la nueva URL (esto disparará el computed de precisión automáticamente si fuera necesario)
           this.usuario.update((prev) => (prev ? { ...prev, imagenPerfil: data.url } : null));
 
-          // Actualizamos la sesión
           const u = this.usuario()!;
           // Recupero el token actual para no perder autorización al guardar cambios en sesión
           const tokenActual = this.authService.obtenerTokenSesion() ?? undefined;
@@ -141,9 +130,7 @@ export class Perfil implements OnInit {
 
   //función para cambiar el nombre del usuario
   cambiarNombre(nombreNuevo: string) {
-    //cojo el usuario de la sesión
     const usuarioSesion = this.usuario();
-    //limpio espacios del nombre
     const nombreLimpio = nombreNuevo.trim();
 
     //si no hay usuario en sesión, corto la ejecución
@@ -171,16 +158,12 @@ export class Perfil implements OnInit {
       return;
     }
 
-    //variable que guarda el id
     const id = this.usuario()!.id;
 
-    //llamo al servicio para actualizar el nombre
     this.usuariosService.updateUsuario(id, nombreLimpio).subscribe({
       next: () => {
-        //actualizo el signal local
         this.usuario.update((prev) => (prev ? { ...prev, nombre: nombreLimpio } : prev));
 
-        //actualizo la sesión local
         const usuarioActual = this.usuario()!;
         // Recupero el token actual para mantener la sesión autenticada
         const tokenActual = this.authService.obtenerTokenSesion() ?? undefined;
@@ -204,7 +187,6 @@ export class Perfil implements OnInit {
         });
       },
       error: (error) => {
-        //si falla, muestro error
         console.error('Error al actualizar el nombre:', error);
         this.snackBar.open('No se pudo actualizar el nombre.', 'Cerrar', {
           duration: 3000,

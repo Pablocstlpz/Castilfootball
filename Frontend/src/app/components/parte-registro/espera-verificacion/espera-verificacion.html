@@ -1,11 +1,8 @@
-<!-- DIV GENERAL -->
 <div class="container-fluid flex-grow-1 py-5 d-flex align-items-center justify-content-center px-4">
-  <!-- DIV DEL RECUADRO DE ESPERA DE VERIFICACIÓN -->
   <div
     class="card card-login-custom shadow-lg border-0 rounded-4 p-4 p-sm-5 text-center"
     style="max-width: 500px; width: 100%"
   >
-    <!-- ICONO DE CORREO -->
     <div
       class="mx-auto d-flex align-items-center justify-content-center rounded-circle border border-4 border-secondary border-opacity-25 mb-4"
       style="
@@ -19,16 +16,13 @@
       📧
     </div>
 
-    <!-- TÍTULO -->
     <h2 class="fw-bold text-white mb-3">Revisa tu correo</h2>
 
-    <!-- DESCRIPCIÓN PRINCIPAL -->
     <p class="text-secondary-custom mb-4">
       Te hemos enviado un enlace de verificación. Tienes
       <strong class="text-white">15 minutos</strong> para confirmar tu cuenta.
     </p>
 
-    <!-- MENSAJE DE SPAM -->
     <div
       class="rounded-3 p-4 mb-4 text-start border border-secondary shadow-sm"
       style="background-color: #0a0a0a"
@@ -42,7 +36,6 @@
       </p>
     </div>
 
-    <!-- BOTÓN REENVIAR CORREO -->
     <div class="d-grid mb-3">
       <button
         class="btn btn-outline-custom py-3 fw-bold text-decoration-none"
@@ -53,7 +46,6 @@
       </button>
     </div>
 
-    <!-- MENSAJE DE FEEDBACK -->
     @if (mensajeFeedback) {
       <div
         class="mb-3 small fw-semibold"
@@ -63,7 +55,6 @@
       </div>
     }
 
-    <!-- BOTÓN VOLVER AL INICIO -->
     <div class="d-grid">
       <button routerLink="/" class="btn btn-outline-custom py-3 fw-bold text-decoration-none">
         Volver al inicio

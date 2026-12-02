@@ -7,7 +7,6 @@
             class="d-inline-flex align-items-center justify-content-center bg-secondary bg-opacity-25 rounded-circle mb-3 mx-auto"
             style="width: 60px; height: 60px"
           >
-            <!-- IF PARA MOSTRAR FOTO O NO -->
             @if (ranking()[1].imagenPerfil) {
               <img
                 [src]="ranking()[1].imagenPerfil"
@@ -46,7 +45,6 @@
             class="d-inline-flex align-items-center justify-content-center bg-danger rounded-circle mb-3 mx-auto shadow"
             style="width: 80px; height: 80px"
           >
-            <!-- IF PARA MOSTRAR FOTO O ICONO -->
             @if (ranking()[0].imagenPerfil) {
               <img
                 [src]="ranking()[0].imagenPerfil"
@@ -81,7 +79,6 @@
             class="d-inline-flex align-items-center justify-content-center bg-secondary bg-opacity-25 rounded-circle mb-3 mx-auto"
             style="width: 60px; height: 60px"
           >
-            <!-- IF PARA MOSTRAR FOTO O ICONO -->
             @if (ranking()[2].imagenPerfil) {
               <img
                 [src]="ranking()[2].imagenPerfil"
@@ -126,7 +123,6 @@
 
       <ul class="list-group list-group-flush">
         @for (jugador of ranking().slice(3); track jugador.id; let i = $index) {
-          <!-- PONER COLOR QUE SE VEA BIEN -->
           <li
             class="list-group-item text-white border-secondary py-3 d-flex align-items-center"
             [ngClass]="{
@@ -137,7 +133,6 @@
             <div class="row w-100 align-items-center m-0">
               <div class="col-3 col-md-2 text-center fw-bold text-white-50 fs-5">#{{ i + 4 }}</div>
               <div class="col-5 col-md-6 d-flex align-items-center gap-2 gap-md-3">
-                <!-- IF PARA SI TIENE FOTO O NO -->
                 @if (jugador!.imagenPerfil) {
                   <img
                     [src]="jugador.imagenPerfil"

@@ -1,4 +1,4 @@
-using Backend_CSharp.Data; // MongoDbService
+using Backend_CSharp.Data;
 using Backend_CSharp.Services;
 using System.Text.Json;
 using Microsoft.AspNetCore.RateLimiting;
@@ -88,7 +88,6 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Habilitar la caché en memoria (IMemoryCache)
 builder.Services.AddMemoryCache();
 
 //CONFIGURACIÓN DE JWT (MODO SIMPLE)
@@ -217,7 +216,6 @@ app.MapGet("/", () => "¡Bienvenido al Backend de C#!");
 //comprobación de salud para Docker
 app.MapGet("/api/salud", () => Results.Ok(new { estado = "ok" }));
 
-// ¡Arranca el servidor!
 app.Run();
 
 //necesario para que las pruebas de integración puedan arrancar la API (WebApplicationFactory<Program>)
