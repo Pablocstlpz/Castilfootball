@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><g transform="translate(256 256) scale(0.98) skewX(-8) translate(-282 -250)">
+    <!-- torre: almenas, muro superior y pilar -->
+    <path d="M96 0h54v40h36v-40h54v40h36v-40h54v40h64v60H176v397H96Z" fill="#FF4B44"/>
+    <!-- la C: anillo claro y anillo de color, abiertos a la derecha -->
+    <path d="M436.0 420.8 A188 188 0 1 1 436.0 179.2" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+    <path d="M413.0 401.6 A158 158 0 1 1 413.0 198.4" fill="none" stroke="#FF4B44" stroke-width="30"/>
+    <!-- balón -->
+    <clipPath id="bf"><circle cx="292" cy="300" r="116"/></clipPath>
+    <circle cx="292" cy="300" r="125" fill="#0A0A0A"/>
+    <circle cx="292" cy="300" r="116" fill="#FFFFFF"/>
+    <g clip-path="url(#bf)"><path d="M292.0 230.0 L257.8 205.1 L270.8 164.9 L313.2 164.9 L326.2 205.1 Z" fill="#FF4B44"/><path d="M358.6 278.4 L371.7 238.1 L414.0 238.1 L427.1 278.4 L392.8 303.2 Z" fill="#FF4B44"/><path d="M333.1 356.6 L375.5 356.6 L388.5 396.9 L354.3 421.8 L320.1 396.9 Z" fill="#FF4B44"/><path d="M250.9 356.6 L263.9 396.9 L229.7 421.8 L195.5 396.9 L208.5 356.6 Z" fill="#FF4B44"/><path d="M225.4 278.4 L191.2 303.2 L156.9 278.4 L170.0 238.1 L212.3 238.1 Z" fill="#FF4B44"/></g>
+    <path d="M292.0 256.0 L333.8 286.4 L317.9 335.6 L266.1 335.6 L250.2 286.4 Z" fill="#FF4B44"/>
+  </g></svg>

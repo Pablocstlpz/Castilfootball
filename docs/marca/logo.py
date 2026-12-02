@@ -38,6 +38,8 @@ def svg(cuerpo, fondo=None, vb='0 0 512 512', w=512, h=512, rx=0):
 
 open('simbolo.svg','w').write(svg(simbolo()))
 open('icono.svg','w').write(svg(simbolo(), fondo=NEGRO, rx=96))
+# favicon: sin fondo y con el símbolo ocupando todo el cuadrado (a 16-32 px cada píxel cuenta)
+open('favicon.svg','w').write(svg(simbolo(id_='bf').replace('scale(0.84)', 'scale(0.98)', 1)))
 import re
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -97,10 +99,12 @@ print('ancho horizontal', ancho)
 import cairosvg
 from PIL import Image
 os.makedirs('salida', exist_ok=True)
-for nombre in ('simbolo', 'icono', 'logo-horizontal', 'logo-horizontal-claro', 'og'):
+for nombre in ('simbolo', 'icono', 'favicon', 'logo-horizontal', 'logo-horizontal-claro', 'og'):
     os.replace(f'{nombre}.svg', f'salida/{nombre}.svg')
 cairosvg.svg2png(url='salida/og.svg', write_to='salida/og.png', output_width=1200)
 for n in (180, 192, 512):
     cairosvg.svg2png(url='salida/icono.svg', write_to=f'salida/icono-{n}.png', output_width=n)
-cairosvg.svg2png(url='salida/icono.svg', write_to='salida/icono-48.png', output_width=48)
-Image.open('salida/icono-48.png').save('salida/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+# favicon en PNG con transparencia (y el mismo dibujo en favicon.ico, que piden los navegadores por defecto)
+for n in (16, 32, 48, 192):
+    cairosvg.svg2png(url='salida/favicon.svg', write_to=f'salida/favicon-{n}.png', output_width=n)
+Image.open('salida/favicon-48.png').save('salida/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
