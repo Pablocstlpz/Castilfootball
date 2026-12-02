@@ -14,6 +14,7 @@ using System.IdentityModel.Tokens.Jwt;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using System.Text.RegularExpressions;
+using Backend_CSharp.Middlewares;
 
 namespace Backend_CSharp.Controllers;
 
@@ -285,6 +286,7 @@ public class UsuariosController : ControllerBase
     //metodo POST
     //limitado por IP: cada registro envía un correo y no quiero que se use para mandar spam
     [EnableRateLimiting("EmailRateLimit")]
+    [BloqueadoEnDemo]
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] RegisterRequest request)
     {
@@ -345,6 +347,7 @@ public class UsuariosController : ControllerBase
     }
 
     [Authorize]
+    [BloqueadoEnDemo]
     [HttpPut("{id}")]
     public async Task<IActionResult> Put(string id, [FromBody] UpdateNameRequest request)
     {
@@ -382,6 +385,7 @@ public class UsuariosController : ControllerBase
     // 5. BORRAR USUARIO (PERFIL)
     // DELETE: /api/usuarios/{id}
     [Authorize]
+    [BloqueadoEnDemo]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(string id)
     {
@@ -409,6 +413,7 @@ public class UsuariosController : ControllerBase
     // 6. SUBIR AVATAR
     // POST: /api/usuarios/{id}/avatar
     [Authorize]
+    [BloqueadoEnDemo]
     [HttpPost("{id}/avatar")]
     public async Task<IActionResult> SubirAvatar(string id, IFormFile archivo)
     {
@@ -518,6 +523,7 @@ public class UsuariosController : ControllerBase
     // 7. ACTUALIZAR CONTRASEÑA (PERFIL)
     // PUT: /api/usuarios/password/{id}
     [Authorize]
+    [BloqueadoEnDemo]
     [HttpPut("password/{id}")]
     public async Task<IActionResult> ActualizarPassword(string id, [FromBody] PasswordUpdateRequest request)
     {
@@ -586,6 +592,7 @@ public class UsuariosController : ControllerBase
 
     //limitado por IP por el mismo motivo que el registro: envía un correo
     [EnableRateLimiting("EmailRateLimit")]
+    [BloqueadoEnDemo]
     [HttpPost("reenviar-verificacion")]
     public async Task<IActionResult> ReenviarVerificacion([FromBody] ReenviarVerificacionRequest request)
     {

@@ -5,6 +5,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UsuariosServices } from '../../../../services/usuarios';
 import { Authentication } from '../../../../services/authentication';
 import Swal from 'sweetalert2';
+import { environment } from '../../../../../environments/environments';
 
 @Component({
   selector: 'app-perfil',
@@ -14,6 +15,9 @@ import Swal from 'sweetalert2';
   styleUrl: './perfil.css',
 })
 export class Perfil implements OnInit {
+  //en la demo no se editan las cuentas (el backend también lo bloquea)
+  protected readonly demo = environment.demo;
+
   private readonly passwordPolicyRegex = /^(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$/;
 
   //inyecto el servicio de usuarios para poder obtener los datos del usuario

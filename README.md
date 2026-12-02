@@ -6,7 +6,18 @@ Aplicación web de **porras sobre los partidos de LaLiga**: cada usuario pronost
 
 Proyecto final del CFGS de **Desarrollo de Aplicaciones Web** (I.E.S. Trassierra, Córdoba, 2026). Desarrollo individual, frontend y backend.
 
-**Stack:** Angular 21 · ASP.NET Core (.NET 10) · MongoDB · JWT · xUnit · GitHub Actions
+**Stack:** Angular 21 · ASP.NET Core (.NET 10) · MongoDB · JWT · xUnit · GitHub Actions · Docker
+
+## Demo
+
+**[castilfootball.pablosrv.com](https://castilfootball.pablosrv.com)**
+
+| Cuenta | Contraseña |
+|---|---|
+| `demo@castilfootball.local` | `Demo2026!` |
+| `invitado@castilfootball.local` | `Demo2026!` |
+
+Los datos se reinician cada hora en punto. En la demo no se pueden crear cuentas ni modificar las de prueba; todo lo demás (porras, comentarios, ranking) funciona igual.
 
 ---
 
@@ -52,6 +63,20 @@ flowchart LR
 - **Índices únicos en MongoDB** (email de usuario y una porra por usuario y partido), además de la comprobación en el código, para cubrir peticiones simultáneas.
 - **Rate limiting**: 5 intentos de login por minuto, y 5 envíos de correo cada 15 minutos (registro y reenvío de verificación).
 
+### Modo demo
+
+Con `Demo:Activo = true` (lo activa `docker-compose.demo.yml`):
+
+- `DemoReinicioWorker` borra los datos y los vuelve a sembrar al arrancar y cada hora en punto. La semilla incluye dos cuentas de prueba, ocho jugadores ficticios y porras ya puntuadas sobre los últimos partidos reales terminados, además de comentarios y noticias. Los ids de usuario son fijos: un token emitido antes del reinicio sigue siendo válido.
+- `[BloqueadoEnDemo]` responde 403 en registro, cambio de nombre o contraseña, avatar y borrado de cuenta. Así la demo no envía correos y el siguiente visitante encuentra las cuentas igual.
+- El frontend se compila con `--configuration demo`: la API va por `/api` (mismo origen, nginx reenvía al backend), aparece un aviso fijo y el login ofrece las cuentas de prueba.
+- Con `Proxy:Activo = true`, la API toma la IP real del visitante de `X-Forwarded-For`. Así el rate limit se aplica a cada visitante y no a la IP del proxy.
+
+```bash
+JWT_KEY=... FOOTBALL_API_KEY=... URL_PUBLICA=http://localhost:8080 \
+  docker compose -f docker-compose.demo.yml up -d --build
+```
+
 ## Pruebas y CI
 
 ```bash
@@ -61,8 +86,9 @@ dotnet test Proyecto-Angular.sln
 - **Reglas de puntuación** y de apertura del partido (pruebas unitarias).
 - **API de porras** de extremo a extremo contra un MongoDB real temporal (EphemeralMongo), con football-data.org simulada: crear, 401 sin token, 422 con el partido empezado, 400 con un partido inexistente y 404 con la porra de otro usuario.
 - **Procesador de resultados**: puntos y estadísticas correctos, y que procesar dos veces no duplica los puntos.
+- **Modo demo**: la semilla deja cuentas que pueden entrar y estadísticas coherentes con sus porras; el reinicio borra lo que hicieron los visitantes; el bloqueo responde 403 solo con la demo activa.
 
-En cada push, GitHub Actions compila y prueba el backend, y pasa ESLint, Prettier y el build de producción del frontend.
+En cada push, GitHub Actions compila y prueba el backend, pasa ESLint, Prettier y el build de producción del frontend, y construye las imágenes Docker de la demo.
 
 ## Ejecutar en local
 
@@ -109,7 +135,8 @@ La aplicación queda en `http://localhost:4200`.
 ```
 BackendCSharp/          API ASP.NET Core
   Controllers/          usuarios, porras, mensajes, noticias, jornada, clasificación
-  Services/             football-data.org, puntuación y procesador de resultados, email
+  Services/             football-data.org, puntuación, procesador de resultados, demo, email
+  Middlewares/          bloqueo de acciones en modo demo
   Models/  Data/        entidades y acceso a MongoDB
 BackendCSharp.Tests/    pruebas xUnit (unitarias y de integración)
 Frontend/               SPA Angular
@@ -117,6 +144,7 @@ Frontend/               SPA Angular
   src/app/services/     un servicio por recurso de la API
   src/app/guards/  interceptors/
 .github/workflows/      CI
+docker-compose.demo.yml demo: MongoDB + API + nginx
 ```
 
 ## Limitaciones conocidas

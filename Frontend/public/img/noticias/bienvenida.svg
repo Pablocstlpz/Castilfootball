@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4b44"/><stop offset="1" stop-color="#7a0f0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="6">
+    <rect x="60" y="60" width="1080" height="510" rx="6"/>
+    <line x1="600" y1="60" x2="600" y2="570"/>
+    <circle cx="600" cy="315" r="95"/>
+    <rect x="60" y="195" width="150" height="240"/>
+    <rect x="990" y="195" width="150" height="240"/>
+  </g>
+  <circle cx="600" cy="315" r="8" fill="#ffffff" fill-opacity="0.35"/>
+  <text x="600" y="365" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="700" fill="#ffffff">DEMO</text>
+</svg>

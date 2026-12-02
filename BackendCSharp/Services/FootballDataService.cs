@@ -7,8 +7,11 @@ namespace Backend_CSharp.Services;
 //estado de un partido que necesito para validar porras
 public record EstadoPartido(int Id, DateTime FechaUtc, string Estado);
 
+//equipo de un partido (nombre y escudo, como los guarda la porra)
+public record EquipoPartido(string Nombre, string Escudo);
+
 //resultado final de un partido terminado
-public record ResultadoPartido(int Id, int GolesHome, int GolesAway);
+public record ResultadoPartido(int Id, int GolesHome, int GolesAway, DateTime FechaUtc, EquipoPartido Home, EquipoPartido Away);
 
 //CLIENTE DE FOOTBALL-DATA.ORG
 //lo usan dos sitios (el controlador de porras y el procesador de resultados),
@@ -94,9 +97,29 @@ public class FootballDataService
                 continue;
             }
 
-            resultados.Add(new ResultadoPartido(partido.GetProperty("id").GetInt32(), home.GetInt32(), away.GetInt32()));
+            resultados.Add(new ResultadoPartido(
+                partido.GetProperty("id").GetInt32(),
+                home.GetInt32(),
+                away.GetInt32(),
+                partido.TryGetProperty("utcDate", out var fecha) ? fecha.GetDateTime().ToUniversalTime() : DateTime.MinValue,
+                LeerEquipo(partido, "homeTeam"),
+                LeerEquipo(partido, "awayTeam")));
         }
 
         return resultados;
+    }
+
+    //nombre y escudo de un equipo; vacíos si la API no los trae
+    private static EquipoPartido LeerEquipo(JsonElement partido, string campo)
+    {
+        if (!partido.TryGetProperty(campo, out var equipo) || equipo.ValueKind != JsonValueKind.Object)
+        {
+            return new EquipoPartido(string.Empty, string.Empty);
+        }
+
+        static string Texto(JsonElement e, string nombre) =>
+            e.TryGetProperty(nombre, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString()! : string.Empty;
+
+        return new EquipoPartido(Texto(equipo, "name"), Texto(equipo, "crest"));
     }
 }

@@ -1,0 +1,55 @@
+# DEMO PÚBLICA DE CASTILFOOTBALL
+# MongoDB propio + API en modo demo + frontend (nginx). Solo se publica el frontend,
+# y solo en la IP interna de Docker del servidor: lo expone el túnel de Cloudflare.
+#
+# Variables (en el entorno del stack o en un .env que no se sube):
+#   JWT_KEY            clave larga y aleatoria
+#   FOOTBALL_API_KEY   API key de football-data.org
+#   URL_PUBLICA        p. ej. https://castilfootball.pablosrv.com
+#   PUERTO_WEB         p. ej. 172.17.0.1:18098
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - datos_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./BackendCSharp
+    pull_policy: build
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__MongoDb: mongodb://mongo:27017
+      MongoDbSettings__DatabaseName: castilfootball_demo
+      Jwt__Key: ${JWT_KEY:?falta JWT_KEY}
+      Jwt__ExpiresMinutes: "120"
+      FootballApi__ApiKey: ${FOOTBALL_API_KEY:?falta FOOTBALL_API_KEY}
+      Cors__AllowedOrigins__0: ${URL_PUBLICA:-http://localhost:8080}
+      AppSettings__FrontendUrl: ${URL_PUBLICA:-http://localhost:8080}
+      Demo__Activo: "true"
+      Demo__ReinicioMinutos: "60"
+      Proxy__Activo: "true"
+
+  web:
+    build:
+      context: ./Frontend
+      args:
+        CONFIGURACION: demo
+    pull_policy: build
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${PUERTO_WEB:-127.0.0.1:8080}:80"
+
+volumes:
+  datos_mongo:

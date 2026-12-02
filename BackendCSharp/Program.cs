@@ -6,6 +6,7 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,6 +39,31 @@ builder.Services.AddScoped<ProcesadorResultadosService>();
 if (builder.Configuration.GetValue("Puntuacion:Activo", true))
 {
     builder.Services.AddHostedService<ProcesadorResultadosWorker>();
+}
+
+//MODO DEMO
+//siembra datos de ejemplo y los reinicia cada hora; las acciones con [BloqueadoEnDemo] responden 403
+builder.Services.AddScoped<DemoSemillaService>();
+if (builder.Configuration.GetValue("Demo:Activo", false))
+{
+    builder.Services.AddHostedService<DemoReinicioWorker>();
+}
+
+//DETRÁS DE UN PROXY (nginx del frontend en el despliegue con Docker)
+//sin esto, el rate limit por IP vería siempre la IP del proxy y todos los visitantes
+//compartirían el mismo límite. Solo se activa con Proxy:Activo = true, porque confiar
+//en X-Forwarded-For sin un proxy delante permitiría falsear la IP
+var detrasDeProxy = builder.Configuration.GetValue("Proxy:Activo", false);
+if (detrasDeProxy)
+{
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        options.ForwardLimit = 1;
+        //la API no publica puertos: solo le llega tráfico del nginx de la red de Docker
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+    });
 }
 
 // Configura CORS con allowlist de orígenes permitidos
@@ -167,6 +193,11 @@ await app.Services.GetRequiredService<MongoDbService>().CrearIndicesAsync(app.Lo
 
 // --- 2. CONFIGURACIÓN DE REGLAS (MIDDLEWARE) ---
 
+if (detrasDeProxy)
+{
+    app.UseForwardedHeaders();
+}
+
 // Activa la política de CORS que creamos arriba
 app.UseCors("FrontendOrigins");
 
@@ -182,6 +213,9 @@ app.MapControllers();
 
 //indicar en localhost:5000/ que se ha accedido al backend
 app.MapGet("/", () => "¡Bienvenido al Backend de C#!");
+
+//comprobación de salud para Docker
+app.MapGet("/api/salud", () => Results.Ok(new { estado = "ok" }));
 
 // ¡Arranca el servidor!
 app.Run();

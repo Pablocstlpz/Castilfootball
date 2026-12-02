@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { environment } from '../../../../environments/environments';
 import {
   FormBuilder,
   FormControl,
@@ -35,6 +36,9 @@ import { Authentication } from '../../../services/authentication';
   styleUrl: './formularioregistro.css',
 })
 export class Registro implements OnInit {
+  //en la demo el registro está desactivado (el backend también lo bloquea)
+  protected readonly demo = environment.demo;
+
   public userForm!: FormGroup;
   public hidePassword: boolean = true;
 

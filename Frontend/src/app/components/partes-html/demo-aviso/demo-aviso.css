@@ -1,0 +1,16 @@
+.demo-aviso {
+  background-color: #1f1500;
+  color: #ffd27a;
+  border-bottom: 1px solid #5c4300;
+}
+
+.demo-aviso a {
+  color: #ffd27a;
+}
+
+.demo-aviso code {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0 0.35rem;
+  border-radius: 0.25rem;
+}
