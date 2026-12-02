@@ -176,4 +176,4 @@ docker-compose.demo.yml demo: MongoDB + API + nginx
 
 ## Autor
 
-**Pablo M. Del Castillo López** · [GitHub](https://github.com/Pablocstlpz) · [LinkedIn](https://www.linkedin.com/in/pablo-m-del-castillo-l%C3%B3pez-5145aa3b8)
+**Pablo M. Del Castillo López** · [GitHub](https://github.com/Pablocstlpz) · [LinkedIn](https://www.linkedin.com/in/pablo-del-castillo-lopez)
