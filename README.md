@@ -21,6 +21,20 @@ Los datos se reinician cada hora en punto. En la demo no se pueden crear cuentas
 
 ---
 
+## Capturas
+
+![Panel del usuario](docs/capturas/dashboard.png)
+
+| | |
+|---|---|
+| ![Jornada](docs/capturas/jornada.png) | ![Hacer una porra](docs/capturas/porra.png) |
+| ![Ranking](docs/capturas/ranking.png) | ![Partido con comentarios](docs/capturas/partido.png) |
+| ![Mis porras](docs/capturas/mis-porras.png) | ![Clasificación de LaLiga](docs/capturas/clasificacion.png) |
+
+<p align="center"><img src="docs/capturas/movil.png" alt="Versión móvil" width="260"></p>
+
+Capturas hechas automáticamente con Playwright sobre la demo ([`docs/capturas`](docs/capturas)).
+
 ## Funcionalidades
 
 - **Registro con verificación por email**: el alta queda pendiente hasta abrir el enlace (caduca a los 15 minutos), con reenvío del correo.
