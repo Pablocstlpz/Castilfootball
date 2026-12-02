@@ -11,7 +11,7 @@
 
 Aplicación web de **porras sobre los partidos de LaLiga**: cada usuario pronostica el marcador de los partidos de la jornada, el sistema puntúa los pronósticos cuando terminan los partidos y mantiene un ranking general. Incluye clasificación de la liga, fichas de equipo, noticias y comentarios por partido.
 
-Proyecto final del CFGS de **Desarrollo de Aplicaciones Web** (I.E.S. Trassierra, Córdoba, 2026). Desarrollo individual, frontend y backend.
+Proyecto personal desarrollado durante mis prácticas del CFGS de **Desarrollo de Aplicaciones Web** (2026). Desarrollo individual, frontend y backend.
 
 **Stack:** Angular 21 · ASP.NET Core (.NET 10) · MongoDB · JWT · xUnit · GitHub Actions · Docker
 
