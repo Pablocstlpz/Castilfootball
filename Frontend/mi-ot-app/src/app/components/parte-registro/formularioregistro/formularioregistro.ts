@@ -105,9 +105,7 @@ export class Registro implements OnInit {
 
   crearUsuarioRegistro(usuario: Usuario): void {
     this.usuarioServicios.addUsuario(usuario).subscribe({
-      next: (response) => {
-        console.log('Registro iniciado:', response);
-
+      next: () => {
         setTimeout(() => {
           this.router.navigate(['/espera-verificacion'], {
             state: { fromRegistro: true, email: usuario.email },

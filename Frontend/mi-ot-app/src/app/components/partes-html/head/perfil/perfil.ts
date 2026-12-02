@@ -99,20 +99,13 @@ export class Perfil implements OnInit {
    */
   //funcion para subir la foto de perfil a la base de datos
   onFileSelected(event: Event) {
-    console.log('🟢 1. Se ha detectado una selección de archivo.');
-
     const input = event.target as HTMLInputElement;
 
     if (input.files && input.files.length > 0) {
       const archivo = input.files[0];
-      console.log('🟢 2. Archivo capturado:', archivo.name, 'Tamaño:', archivo.size);
-
-      console.log('🟢 3. Enviando la petición al backend de C#...');
 
       this.usuariosService.uploadAvatar(this.usuario()!.id, archivo).subscribe({
         next: (data) => {
-          console.log('🟢 4. ¡ÉXITO! Cloudinary respondió con esta URL:', data.url);
-
           // Actualizamos el signal con la nueva URL (esto disparará el computed de precisión automáticamente si fuera necesario)
           this.usuario.update((prev) => (prev ? { ...prev, imagenPerfil: data.url } : null));
 
@@ -139,8 +132,6 @@ export class Perfil implements OnInit {
       });
 
       input.value = '';
-    } else {
-      console.log('🟡 No se detectó ningún archivo dentro del input.');
     }
   }
 

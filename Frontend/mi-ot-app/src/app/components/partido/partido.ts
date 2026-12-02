@@ -120,8 +120,7 @@ export class PartidoTS {
 
     if (input) {
       this.mensajesService.addMensaje(nuevoMensaje, this.partido()!.id).subscribe({
-        next: (response) => {
-          console.log(response.message);
+        next: () => {
           //actualizar la lista de mensajes para incluir el nuevo mensaje
           this.obtenerMensajes(this.partido()!.id);
         },

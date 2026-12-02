@@ -46,7 +46,9 @@ export class EsperaVerificacion implements OnInit, OnDestroy {
     this.mensajeFeedback = '';
 
     this.http
-      .post<{ message: string }>(
+      .post<{
+        message: string;
+      }>(
         `${environment.apiUrl}/usuarios/reenviar-verificacion`,
         JSON.stringify({ email: this.email }),
         { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) },

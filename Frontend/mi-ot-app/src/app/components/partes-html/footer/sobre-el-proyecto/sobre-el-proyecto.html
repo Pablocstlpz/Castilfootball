@@ -8,8 +8,8 @@
         CastilFootball: Gamificación y Gestión Deportiva
       </h1>
       <p class="text-secondary-custom fs-5 mb-0" style="max-width: 850px">
-        Plataforma Full-Stack diseñada para la gestión de pronósticos deportivos, integrando módulos
-        de interacción social y procesamiento de datos en tiempo real.
+        Plataforma Full-Stack para hacer porras sobre los partidos de LaLiga, con ranking de
+        usuarios, comentarios por partido y datos reales obtenidos de una API externa.
       </p>
       <hr class="border-secondary opacity-25 w-25 mt-4 mb-0" />
     </div>
@@ -24,26 +24,26 @@
       <div class="mb-4">
         <h3 class="h6 fw-bold text-white text-uppercase">Pronósticos y Jornadas</h3>
         <p class="text-secondary-custom small">
-          El núcleo del sistema permite realizar apuestas sobre marcadores de fútbol real. La
-          aplicación consume datos de una API externa para validar resultados y cerrar jornadas de
-          forma asíncrona, permitiendo un control total sobre el estado de cada "porra".
+          El núcleo del sistema permite pronosticar el marcador de partidos reales. La aplicación
+          consume una API externa para obtener jornadas y resultados, y el servidor rechaza
+          cualquier pronóstico de un partido que ya ha empezado.
         </p>
       </div>
 
       <div class="mb-4">
         <h3 class="h6 fw-bold text-white text-uppercase">Algoritmo de Ranking</h3>
         <p class="text-secondary-custom small">
-          Implementación de una lógica de puntuación automatizada (3 puntos por acierto exacto, 1
-          por tendencia). El sistema recalcula la clasificación global tras cada partido,
-          gestionando criterios de desempate por volumen de aciertos.
+          Puntuación automática (3 puntos por acierto exacto, 1 por acertar el signo). Un proceso en
+          segundo plano puntúa las porras de los partidos terminados cada 10 minutos, y el ranking
+          desempata por número de aciertos.
         </p>
       </div>
 
       <div>
         <h3 class="h6 fw-bold text-white text-uppercase">Chat e Interacción Social</h3>
         <p class="text-secondary-custom small">
-          Módulo de comunicación en tiempo real segmentado por partido, junto a un panel de noticias
-          dinámico que centraliza la actualidad deportiva para el usuario.
+          Comentarios separados por partido para los usuarios registrados, junto a un panel de
+          noticias con la actualidad de la liga.
         </p>
       </div>
     </div>
@@ -73,8 +73,8 @@
       >
         <h3 class="h6 fw-bold text-white text-uppercase mb-2">Diseño de API</h3>
         <p class="footer-text-muted small mb-0">
-          Uso de <strong>DTOs</strong> para la transferencia de datos y desacoplamiento de la base
-          de datos. Gestión centralizada de excepciones y respuestas HTTP semánticas.
+          <strong>DTOs</strong> con validación en el servidor, comprobación de propiedad en cada
+          recurso y códigos HTTP semánticos (401, 404, 422, 429).
         </p>
       </div>
     </div>
@@ -108,21 +108,24 @@
 <section class="container py-5 border-top border-secondary border-opacity-10 text-center">
   <div class="row justify-content-center">
     <div class="col-lg-6">
-      <h2 class="h3 fw-bold text-white mb-2">Pablo Castillo</h2>
+      <h2 class="h3 fw-bold text-white mb-2">Pablo M. Del Castillo López</h2>
       <p class="text-secondary-custom mb-4">
-        Estudiante de Desarrollo de Aplicaciones Web (DAW) en el <strong>I.E.S. Trassierra</strong>.
+        Desarrollador full-stack. Proyecto final del CFGS de Desarrollo de Aplicaciones Web en el
+        <strong>I.E.S. Trassierra</strong>.
       </p>
       <div class="d-flex justify-content-center gap-3">
         <a
-          href="TU_ENLACE_GITHUB"
+          href="https://github.com/Pablocstlpz"
           target="_blank"
+          rel="noopener noreferrer"
           class="btn btn-outline-light px-4 py-2 fw-bold text-uppercase rounded-1 small"
         >
           <i class="bi bi-github me-2"></i> GitHub
         </a>
         <a
-          href="TU_ENLACE_LINKEDIN"
+          href="https://www.linkedin.com/in/pablo-m-del-castillo-l%C3%B3pez-5145aa3b8"
           target="_blank"
+          rel="noopener noreferrer"
           class="btn btn-laliga px-4 py-2 fw-bold text-uppercase rounded-1 small"
         >
           <i class="bi bi-linkedin me-2"></i> LinkedIn

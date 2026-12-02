@@ -132,7 +132,6 @@ export class UsuariosServices {
   //MANEJO DE ERRORES
   private handleError(error: HttpErrorResponse) {
     //muestro el error por consola
-    console.log(error);
 
     //extraigo mensaje de error en este orden: error simple, modelstate, message o genérico
     const backendError = error.error;
