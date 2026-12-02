@@ -4,7 +4,10 @@ import { Authentication } from '../services/authentication';
 
 @Injectable({ providedIn: 'root' })
 export class NoAuthGuard implements CanActivate {
-  constructor(private authService: Authentication, private router: Router) {}
+  constructor(
+    private authService: Authentication,
+    private router: Router,
+  ) {}
 
   canActivate(): boolean | UrlTree {
     if (this.authService.haySesionActiva()) {

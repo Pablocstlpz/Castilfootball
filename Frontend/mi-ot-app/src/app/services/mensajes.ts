@@ -41,7 +41,6 @@ export class MensajesServices {
 
   // MANEJO DE ERRORES (Igual que en tus otros servicios)
   private handleError(error: HttpErrorResponse) {
-    console.log(error);
     const errorMessage = error.error?.message || 'Error desconocido al procesar la solicitud';
     return throwError(() => new Error(errorMessage));
   }

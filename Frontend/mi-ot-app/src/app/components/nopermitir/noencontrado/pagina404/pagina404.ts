@@ -7,6 +7,4 @@ import { RouterLink } from '@angular/router';
   templateUrl: './pagina404.html',
   styleUrl: './pagina404.css',
 })
-export class Pagina404 {
-
-}
+export class Pagina404 {}

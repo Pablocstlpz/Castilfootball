@@ -6,6 +6,4 @@ import { Component } from '@angular/core';
   templateUrl: './creacionespera.html',
   styleUrl: './creacionespera.css',
 })
-export class Creacionespera {
-
-}
+export class Creacionespera {}

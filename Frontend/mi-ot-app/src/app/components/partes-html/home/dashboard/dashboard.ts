@@ -138,7 +138,6 @@ export class Dashboard {
         //me quedo con las 3 primeras
         data = data.slice(0, 3);
 
-        console.log('Porras del usuario:', data);
         this.porrasUsuario.set(data);
       },
       error: (error) => {

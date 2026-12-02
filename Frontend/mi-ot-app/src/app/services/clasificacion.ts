@@ -43,7 +43,6 @@ export class ClasificacionServices {
   //MANEJO DE ERRORES
   private handleError(error: HttpErrorResponse) {
     //m muestro el error por consola
-    console.log(error);
 
     //extraigo el mensaje de error de la respuesta del backend, o uso un mensaje genérico si no está disponible
     const errorMessage = error.error?.message || 'Error desconocido al procesar la solicitud';

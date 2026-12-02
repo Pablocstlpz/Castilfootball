@@ -48,7 +48,6 @@ export class RankingGeneralJugadores implements OnInit {
 
         //guardo el ranking de jugadores ordenado en el signal
         this.ranking.set(rankingOrdenado);
-        console.log(this.ranking());
       },
       //si hay error
       error: (error) => {

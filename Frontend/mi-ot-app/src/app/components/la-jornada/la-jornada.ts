@@ -58,8 +58,6 @@ export class LaJornada {
       next: (data) => {
         //cuando recibo los datos, los guardo en el signal
         this.laJornada.set(data);
-
-        console.log(this.laJornada());
       },
       error: (error) => {
         //si hay un error, lo muestro por consola
@@ -74,8 +72,6 @@ export class LaJornada {
       next: (data) => {
         //cuando recibo los datos, los guardo en el signal
         this.laJornada.set(data);
-
-        console.log(this.laJornada());
       },
       error: (error) => {
         //si hay un error, lo muestro por consola
@@ -206,8 +202,7 @@ export class LaJornada {
     };
 
     this.porraService.addPorra(nuevaPorra).subscribe({
-      next: (response) => {
-        console.log('Porra guardada exitosamente:', response);
+      next: () => {
         this.cerrarModalPorra();
         this.snackBar.open('Se ha guardado la porra correctamente', 'Cerrar', {
           duration: 3000,
@@ -215,9 +210,13 @@ export class LaJornada {
           verticalPosition: 'top',
         });
       },
-      error: (error) => {
-        console.error('Error al guardar la porra:', error);
-        // Aquí podrías mostrar un mensaje de error al usuario
+      error: (error: Error) => {
+        //el backend explica el motivo (partido empezado, porra repetida...)
+        this.snackBar.open(error.message, 'Cerrar', {
+          duration: 4000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+        });
       },
     });
   }
@@ -239,17 +238,20 @@ export class LaJornada {
     };
 
     this.porraService.updatePorra(porra.id, porraActualizada).subscribe({
-      next: (response) => {
-        console.log('Porra actualizada exitosamente:', response);
+      next: () => {
         this.cerrarModalPorra();
         this.snackBar.open('Se ha actualizado tu porra correctamente', 'Cerrar', {
           duration: 3000,
-          horizontalPosition: 'right', // Lo dejé como lo tenías, aunque arriba usas 'right'
+          horizontalPosition: 'right',
           verticalPosition: 'top',
         });
       },
-      error: (error) => {
-        console.error('Error al actualizar la porra:', error);
+      error: (error: Error) => {
+        this.snackBar.open(error.message, 'Cerrar', {
+          duration: 4000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+        });
       },
     });
   }
@@ -261,7 +263,6 @@ export class LaJornada {
   buscarPorraUsuarioPartido(partidoId: number, usuarioId: string) {
     this.porraService.getPorraUsuarioPartido(partidoId, usuarioId).subscribe({
       next: (porra) => {
-        console.log('Porra encontrada:', porra);
         this.porraExistente.set(porra);
         this.modoEdicionPorra.set(true);
         this.golesHome.set(porra.golesHome);

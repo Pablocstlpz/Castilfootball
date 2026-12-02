@@ -114,7 +114,7 @@ export class Login {
    * @function buscarUsuarioCorreo
    * @description Busca un usuario en el backend por su correo y contraseña.
    * Si el usuario existe y las credenciales son correctas, guarda la información del
-   * usuario en sessionStorage y redirige a la página de inicio del operario.
+   * usuario en sessionStorage y redirige al panel del usuario.
    * Si las credenciales son incorrectas o el usuario no existe,
    * redirige a la página de login fallido.
    *
@@ -162,14 +162,12 @@ export class Login {
         );
         //temporizo la redireccion
         setTimeout(() => {
-          //redirecciono a la pagina de inicio del operario
+          //redirecciono al panel del usuario
           this.router.navigate(['/dashboard']);
         }, 700); // Redirige después de 0,7 segundos
       },
       //si hay un error
-      error: (error) => {
-        //lo muestro por consola
-        console.log(error);
+      error: () => {
         //temporizo la redireccion
         setTimeout(() => {
           //redirecciono a la pagina de login de nuevo para que el usuario pueda intentarlo de nuevo
