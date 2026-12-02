@@ -15,8 +15,9 @@ namespace Backend_CSharp.Controllers
         {
             //configuro el HttpClient con la URL base y el token de autenticación
             _http = http;
-            _http.BaseAddress = new Uri("https://api.football-data.org/v4/");
-            _http.DefaultRequestHeaders.Add("X-Auth-Token", config["FootballApi:ApiKey"]);
+            //la URL base y la cabecera salen de la configuración, igual que en el resto de la API
+            _http.BaseAddress = new Uri(config["FootballApi:BaseUrl"] ?? "https://api.football-data.org/v4/");
+            _http.DefaultRequestHeaders.Add(config["FootballApi:TokenHeader"] ?? "X-Auth-Token", config["FootballApi:ApiKey"]);
         }
 
         //OBTENER DATOS DE LA LIGA
@@ -103,10 +104,11 @@ namespace Backend_CSharp.Controllers
                 //la respuesta ya es el partido, asi que devuelvo directamente el resultado
                 return Ok(partido);
             }
-            catch (HttpRequestException ex)
+            catch (HttpRequestException)
             {
                 //controlo error en caso de que no se encuentre el partido con el id o haya algun otro error en la peticion
-                return NotFound(new { mensaje = $"No se encontró el partido con ID {id}", error = ex.Message });
+                //no devuelvo ex.Message: puede contener detalles internos de la petición
+                return NotFound(new { message = $"No se encontró el partido con ID {id}" });
             }
         }
     }

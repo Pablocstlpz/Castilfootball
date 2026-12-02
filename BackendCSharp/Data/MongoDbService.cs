@@ -1,3 +1,4 @@
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace Backend_CSharp.Data;
@@ -39,5 +40,36 @@ public class MongoDbService
     public IMongoCollection<T> GetCollection<T>(string name)
     {
         return _db.GetCollection<T>(name);
+    }
+
+    //CREAR ÍNDICES AL ARRANCAR
+    //si ya hay datos duplicados el índice no se puede crear: lo registro y la app arranca igual
+    public async Task CrearIndicesAsync(ILogger logger)
+    {
+        var indices = new (string Coleccion, CreateIndexModel<BsonDocument> Indice)[]
+        {
+            ("usuarios", new CreateIndexModel<BsonDocument>(
+                Builders<BsonDocument>.IndexKeys.Ascending("Email"),
+                new CreateIndexOptions { Unique = true, Name = "email_unico" })),
+            ("porras", new CreateIndexModel<BsonDocument>(
+                Builders<BsonDocument>.IndexKeys.Ascending("UsuarioId").Ascending("PartidoId"),
+                new CreateIndexOptions { Unique = true, Name = "porra_unica_por_partido" })),
+            ("porras", new CreateIndexModel<BsonDocument>(
+                Builders<BsonDocument>.IndexKeys.Ascending("Procesada").Ascending("PartidoId"),
+                new CreateIndexOptions { Name = "pendientes_por_partido" }))
+        };
+
+        foreach (var (coleccion, indice) in indices)
+        {
+            try
+            {
+                await _db.GetCollection<BsonDocument>(coleccion).Indexes.CreateOneAsync(indice);
+            }
+            //también capturo el TimeoutException de cuando no hay conexión con MongoDB
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "No se pudo crear el índice {Indice} en {Coleccion}", indice.Options.Name, coleccion);
+            }
+        }
     }
 }

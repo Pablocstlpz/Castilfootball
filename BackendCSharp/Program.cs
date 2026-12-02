@@ -28,6 +28,18 @@ builder.Services.AddHttpClient<Backend_CSharp.Controllers.ClasificacionControlle
 builder.Services.AddSingleton<MongoDbService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 
+//cliente de football-data.org compartido por el controlador de porras y el procesador de resultados
+builder.Services.AddHttpClient<FootballDataService>(client => client.Timeout = TimeSpan.FromSeconds(15));
+
+//PUNTUACIÓN AUTOMÁTICA
+//cada 10 minutos (Puntuacion:IntervaloMinutos) puntúa las porras de los partidos terminados
+builder.Services.AddScoped<ProcesadorResultadosService>();
+//Puntuacion:Activo permite apagar el trabajo (por ejemplo en las pruebas)
+if (builder.Configuration.GetValue("Puntuacion:Activo", true))
+{
+    builder.Services.AddHostedService<ProcesadorResultadosWorker>();
+}
+
 // Configura CORS con allowlist de orígenes permitidos
 var allowedOrigins = builder.Configuration
     .GetSection("Cors:AllowedOrigins")
@@ -109,6 +121,23 @@ builder.Services.AddRateLimiter(options =>
             });
     });
 
+    //POLITICA PARA ENDPOINTS QUE ENVÍAN CORREOS (registro y reenvío de verificación)
+    //evita que se usen para mandar correos masivos desde mi servidor SMTP
+    options.AddPolicy("EmailRateLimit", httpContext =>
+    {
+        var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: ip,
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,                     // 5 correos
+                Window = TimeSpan.FromMinutes(15),   // cada 15 minutos
+                QueueLimit = 0,
+                AutoReplenishment = true
+            });
+    });
+
     //POLITICA PARA ENDPOINTS PUBLICOS DE CLASIFICACION
     //evita abuso/spam de consultas en rutas públicas
     options.AddPolicy("ClasificacionRateLimit", httpContext =>
@@ -131,6 +160,11 @@ builder.Services.AddRateLimiter(options =>
 
 var app = builder.Build();
 
+//ÍNDICES ÚNICOS
+//el código ya comprueba los duplicados, pero dos peticiones a la vez podrían colarse;
+//el índice único es la garantía final (email de usuario y una porra por usuario y partido)
+await app.Services.GetRequiredService<MongoDbService>().CrearIndicesAsync(app.Logger);
+
 // --- 2. CONFIGURACIÓN DE REGLAS (MIDDLEWARE) ---
 
 // Activa la política de CORS que creamos arriba
@@ -152,3 +186,5 @@ app.MapGet("/", () => "¡Bienvenido al Backend de C#!");
 // ¡Arranca el servidor!
 app.Run();
 
+//necesario para que las pruebas de integración puedan arrancar la API (WebApplicationFactory<Program>)
+public partial class Program { }
