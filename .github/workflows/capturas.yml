@@ -1,0 +1,44 @@
+name: Capturas de la demo
+
+# Hace capturas de https://castilfootball.pablosrv.com con Playwright.
+# En una PR que toque docs/capturas, las sube como commit a la propia rama de la PR.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - docs/capturas/**
+      - .github/workflows/capturas.yml
+
+permissions:
+  contents: write
+
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Playwright y Chromium
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Capturas
+        run: node docs/capturas/capturas.mjs
+        env:
+          SALIDA: docs/capturas
+
+      - name: Subir capturas a la rama de la PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898309+github-actions[bot]@users.noreply.github.com"
+          git add docs/capturas/*.png
+          git diff --cached --quiet || git commit -m "docs: capturas de la demo"
+          git push
