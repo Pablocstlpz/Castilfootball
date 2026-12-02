@@ -10,5 +10,5 @@ import { Footer } from './components/partes-html/footer/footer';
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('mi-ot-app');
+  protected readonly title = signal('castilfootball');
 }
