@@ -43,3 +43,6 @@ logs/
 
 # --- Pruebas ---
 **/TestResults/
+
+# --- Marca: salida del generador del logo ---
+docs/marca/salida/

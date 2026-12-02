@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/logo-horizontal.svg">
+    <img src="docs/marca/logo-horizontal-claro.svg" alt="CastilFootball" width="420">
+  </picture>
+</p>
+
 # CastilFootball
 
 [![CI](https://github.com/Pablocstlpz/Castilfootball/actions/workflows/ci.yml/badge.svg)](https://github.com/Pablocstlpz/Castilfootball/actions/workflows/ci.yml)
