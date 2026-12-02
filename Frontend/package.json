@@ -1,5 +1,5 @@
 {
-  "name": "mi-ot-app",
+  "name": "castilfootball",
   "version": "0.0.0",
   "scripts": {
     "preinstall": "node -e \"const ua = process.env.npm_config_user_agent || ''; if (!ua.includes('pnpm')) { console.error('Este proyecto usa pnpm. Ejecuta: pnpm install'); process.exit(1); }\"",

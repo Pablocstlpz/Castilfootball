@@ -1,170 +1,130 @@
-# CastilFootball - Proyecto Full Stack (Angular + ASP.NET Core + MongoDB)
+# CastilFootball
 
-> Aplicación web full stack para gestión de usuarios, autenticación, jornada de fútbol, porras, ranking, noticias y chat por partido.
+[![CI](https://github.com/Pablocstlpz/Castilfootball/actions/workflows/ci.yml/badge.svg)](https://github.com/Pablocstlpz/Castilfootball/actions/workflows/ci.yml)
 
-## Demo y contexto
+Aplicación web de **porras sobre los partidos de LaLiga**: cada usuario pronostica el marcador de los partidos de la jornada, el sistema puntúa los pronósticos cuando terminan los partidos y mantiene un ranking general. Incluye clasificación de la liga, fichas de equipo, noticias y comentarios por partido.
 
-Este proyecto se ha desarrollado como parte de mi formación en DAW para consolidar conocimientos de frontend, backend, seguridad, APIs externas y modelado de datos.
+Proyecto final del CFGS de **Desarrollo de Aplicaciones Web** (I.E.S. Trassierra, Córdoba, 2026). Desarrollo individual, frontend y backend.
 
-- Estado: funcional en entorno local
-- Enfoque: aprendizaje práctico y mejora progresiva de calidad
-- Objetivo: mostrar capacidad de desarrollo full stack de extremo a extremo
-
-## Tecnologías utilizadas
-
-### Frontend
-
-- Angular 21 (standalone components)
-- TypeScript + RxJS
-- Angular Router (guards y rutas protegidas)
-- Angular Material + Bootstrap + Font Awesome
-- SweetAlert2
-- ESLint + Prettier
-- Gestor de paquetes: pnpm
-
-### Backend
-
-- ASP.NET Core Web API (.NET 10)
-- MongoDB.Driver
-- JWT Bearer Authentication
-- BCrypt para hashing de contraseñas
-- Rate Limiting (protección anti fuerza bruta)
-- Integración con API externa de fútbol
-- Cloudinary (gestión de avatar)
-
-### Base de datos
-
-- MongoDB
-- Colecciones principales: usuarios, porras, mensajes, noticias
-
-## Arquitectura y conceptos que aplico
-
-- Separación frontend/backend por carpetas y responsabilidades
-- API REST con controladores por dominio
-- DTOs y validación de entrada
-- Autorización basada en token JWT
-- Ownership checks para evitar acceso a recursos de otros usuarios
-- Manejo centralizado de errores HTTP en servicios frontend
-- Sesión cliente en sessionStorage con verificación de token activo
-- Prevención de N+1 en consultas de mensajes (carga en bloque)
-- Ordenación por DateTime real en backend
-- Configuración con appsettings + user secrets
-
-## Funcionalidades implementadas
-
-- Registro y login de usuarios
-- Gestión de perfil (nombre, avatar, contraseña)
-- Ranking de jugadores
-- Consulta de jornada y partidos
-- Creación/actualización de porras por usuario
-- Historial de porras
-- Chat/comentarios por partido
-- Módulo de noticias
-
-## Seguridad y robustez (puntos clave)
-
-- Contraseñas hasheadas con BCrypt
-- Política de contraseña reforzada:
-  - mínimo 8 caracteres
-  - al menos 1 mayúscula
-  - al menos 1 carácter especial
-- Endpoints protegidos con [Authorize]
-- Validación de ownership en recursos sensibles (porras/perfil)
-- JWT con validación de expiración
-- AuthGuard validando sesión activa real (no solo presencia en storage)
-- Rate limiting en login
-- Validaciones backend para evitar entradas inconsistentes
-
-## Estructura del repositorio
-
-- BackendCSharp/: API ASP.NET Core
-- Frontend/mi-ot-app/: cliente Angular
-- Proyecto-Angular.sln: solución del proyecto
-
-## Cómo ejecutar en local
-
-### 1) Backend
-
-```bash
-dotnet restore BackendCSharp/Backend-CSharp.csproj
-dotnet run --project BackendCSharp/Backend-CSharp.csproj
-```
-
-API por defecto:
-
-- http://localhost:5000
-
-### 2) Frontend
-
-```bash
-pnpm --dir Frontend/mi-ot-app install
-pnpm --dir Frontend/mi-ot-app start
-```
-
-Cliente por defecto:
-
-- http://localhost:4200
-
-## Variables y configuración
-
-Configurar en backend (appsettings o user secrets):
-
-- ConnectionStrings:MongoDb
-- Jwt:Key
-- Jwt:ExpiresMinutes
-- FootballApi:BaseUrl
-- FootballApi:ApiKey
-- Cloudinary:CloudName
-- Cloudinary:ApiKey
-- Cloudinary:ApiSecret
-
-Importante:
-
-- No subir secretos reales al repositorio
-- Usar valores de ejemplo en archivos públicos
-
-## Calidad de código y mejoras aplicadas
-
-- Unificación de entorno frontend con pnpm
-- Limpieza de métodos frontend sin endpoint backend real
-- Corrección de rutas inválidas para evitar 404
-- Eliminación de dependencia duplicada por CDN en index
-- Conversión de fechas de mensajes a DateTime en backend
-- Validación adicional de mensajes tras trim
-
-## Capturas (añadir)
-
-Sugerencia de secciones visuales para portfolio:
-
-- Login y registro
-- Dashboard
-- Jornada y porras
-- Chat de partido
-- Perfil de usuario
-
-## Lo que demuestra este proyecto
-
-- Capacidad para diseñar y mantener un sistema full stack
-- Integración de autenticación/autorización real
-- Manejo de estado de sesión y flujo de usuario
-- Consumo e integración de API externa
-- Identificación y corrección de problemas de seguridad y rendimiento
-- Trabajo iterativo con refactor y hardening del código
-
-## Próximas mejoras (si se quisiera llevar a producción)
-
-- Endurecer política CORS para orígenes concretos
-- Cache y resiliencia avanzada en llamadas a API externa de jornada
-- Validación server-side de hora de partido antes de aceptar porras
-- Telemetría y logging estructurado
-- Tests automatizados e integración continua
-
-## Autor
-
-- Nombre: Pablo Manuel Del Castillo López
-- GitHub: [Tu GitHub]
-- LinkedIn: [Tu LinkedIn]
+**Stack:** Angular 21 · ASP.NET Core (.NET 10) · MongoDB · JWT · xUnit · GitHub Actions
 
 ---
 
-Si quieres, te preparo también una versión "README corto" (1 pantalla) para recruiters y otra "README técnico" más largo para desarrolladores.
+## Funcionalidades
+
+- **Registro con verificación por email**: el alta queda pendiente hasta abrir el enlace (caduca a los 15 minutos), con reenvío del correo.
+- **Login con JWT** y rutas protegidas en el frontend (guards) y en la API (`[Authorize]`).
+- **Porras**: un pronóstico por usuario y partido, editable hasta que empieza el partido. El servidor comprueba la hora real del partido; el frontend solo oculta el botón.
+- **Puntuación automática**: un proceso en segundo plano revisa cada 10 minutos los partidos terminados y puntúa las porras (+3 por el marcador exacto, +1 por acertar el signo 1X2).
+- **Ranking** de los 100 mejores por puntos, con desempate por número de aciertos, y posición del usuario en su perfil.
+- **Datos reales de LaLiga** desde [football-data.org](https://www.football-data.org/): jornada actual, partidos, clasificación y equipos.
+- **Comentarios por partido** para usuarios registrados.
+- **Perfil**: cambiar nombre, contraseña y avatar (subido a Cloudinary, con validación de tipo y tamaño) y borrar la cuenta.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  A[Angular 21<br/>SPA] -- REST + JWT --> B[ASP.NET Core<br/>Web API]
+  B --> M[(MongoDB)]
+  B --> F[football-data.org]
+  B --> C[Cloudinary]
+  B --> S[SMTP]
+  W[ProcesadorResultadosWorker<br/>cada 10 min] --> F
+  W --> M
+```
+
+| Capa | Tecnología |
+|---|---|
+| Frontend | Angular 21 (standalone, signals, lazy loading), TypeScript 5.9, RxJS, Angular Material, Bootstrap 5, SweetAlert2 |
+| Backend | ASP.NET Core Web API (.NET 10), controladores por dominio, `BackgroundService` |
+| Datos | MongoDB (driver oficial 3.7) |
+| Seguridad | JWT Bearer, BCrypt, rate limiting por IP, CORS con lista de orígenes |
+| Integraciones | football-data.org v4, Cloudinary, SMTP con MailKit |
+| Calidad | xUnit + `WebApplicationFactory` + EphemeralMongo, ESLint, Prettier, GitHub Actions |
+
+### Decisiones técnicas
+
+- **La identidad sale del token, nunca del cuerpo ni de la URL.** Pedir la porra o el historial de otro usuario responde **404**, no 403: así no se confirma que el recurso existe.
+- **Las reglas de negocio se validan en el servidor.** Crear o editar una porra de un partido ya empezado responde `422 PARTIDO_CERRADO`, aunque la petición se haga a mano.
+- **Puntuación idempotente.** Cada porra se marca como procesada con una actualización condicional (`Procesada == false`). Si dos pasadas coinciden, los puntos no se suman dos veces.
+- **Límites de la API externa.** El plan gratuito de football-data.org permite 10 peticiones por minuto. Los partidos se guardan 2 minutos en caché, y el procesador pide todos los resultados de la temporada en una sola llamada.
+- **Índices únicos en MongoDB** (email de usuario y una porra por usuario y partido), además de la comprobación en el código, para cubrir peticiones simultáneas.
+- **Rate limiting**: 5 intentos de login por minuto, y 5 envíos de correo cada 15 minutos (registro y reenvío de verificación).
+
+## Pruebas y CI
+
+```bash
+dotnet test Proyecto-Angular.sln
+```
+
+- **Reglas de puntuación** y de apertura del partido (pruebas unitarias).
+- **API de porras** de extremo a extremo contra un MongoDB real temporal (EphemeralMongo), con football-data.org simulada: crear, 401 sin token, 422 con el partido empezado, 400 con un partido inexistente y 404 con la porra de otro usuario.
+- **Procesador de resultados**: puntos y estadísticas correctos, y que procesar dos veces no duplica los puntos.
+
+En cada push, GitHub Actions compila y prueba el backend, y pasa ESLint, Prettier y el build de producción del frontend.
+
+## Ejecutar en local
+
+**Requisitos:** .NET 10 SDK, Node.js 22, pnpm 10, una base de datos MongoDB (local o Atlas) y una API key gratuita de [football-data.org](https://www.football-data.org/client/register).
+
+### 1. Backend
+
+Los secretos van en [user-secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets), nunca en `appsettings.json`:
+
+```bash
+cd BackendCSharp
+dotnet user-secrets set "ConnectionStrings:MongoDb" "mongodb://localhost:27017"
+dotnet user-secrets set "Jwt:Key" "una-clave-larga-de-al-menos-32-caracteres"
+dotnet user-secrets set "FootballApi:ApiKey" "tu-api-key"
+dotnet run
+```
+
+La API queda en `http://localhost:5000`. Para el registro con email y los avatares hacen falta también `EmailSettings:*` (SMTP) y `Cloudinary:*`.
+
+| Clave | Para qué |
+|---|---|
+| `ConnectionStrings:MongoDb` | Conexión a MongoDB |
+| `MongoDbSettings:DatabaseName` | Nombre de la base de datos |
+| `Jwt:Key`, `Jwt:ExpiresMinutes` | Firma y duración del token |
+| `FootballApi:BaseUrl`, `FootballApi:ApiKey` | API de datos de LaLiga |
+| `Cloudinary:CloudName`, `ApiKey`, `ApiSecret` | Subida de avatares |
+| `EmailSettings:*` | SMTP para los correos de verificación |
+| `AppSettings:BaseUrl`, `AppSettings:FrontendUrl` | URLs del enlace de verificación y de la redirección |
+| `Cors:AllowedOrigins` | Orígenes permitidos (por defecto `http://localhost:4200`) |
+| `Puntuacion:Activo`, `Puntuacion:IntervaloMinutos` | Proceso de puntuación automática |
+
+### 2. Frontend
+
+```bash
+cd Frontend
+pnpm install
+pnpm start
+```
+
+La aplicación queda en `http://localhost:4200`.
+
+## Estructura
+
+```
+BackendCSharp/          API ASP.NET Core
+  Controllers/          usuarios, porras, mensajes, noticias, jornada, clasificación
+  Services/             football-data.org, puntuación y procesador de resultados, email
+  Models/  Data/        entidades y acceso a MongoDB
+BackendCSharp.Tests/    pruebas xUnit (unitarias y de integración)
+Frontend/               SPA Angular
+  src/app/components/   pantallas por zona
+  src/app/services/     un servicio por recurso de la API
+  src/app/guards/  interceptors/
+.github/workflows/      CI
+```
+
+## Limitaciones conocidas
+
+- Los comentarios se cargan al abrir el partido; no hay WebSockets ni refresco automático.
+- No hay recuperación de contraseña.
+- Las noticias son de solo lectura: no hay panel para publicarlas.
+
+## Autor
+
+**Pablo M. Del Castillo López** · [GitHub](https://github.com/Pablocstlpz) · [LinkedIn](https://www.linkedin.com/in/pablo-m-del-castillo-l%C3%B3pez-5145aa3b8)

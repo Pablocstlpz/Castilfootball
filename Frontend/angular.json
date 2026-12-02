@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ngproyecto": {
+    "castilfootball": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ngproyecto:build:production"
+              "buildTarget": "castilfootball:build:production"
             },
             "development": {
-              "buildTarget": "ngproyecto:build:development"
+              "buildTarget": "castilfootball:build:development"
             }
           },
           "defaultConfiguration": "development"

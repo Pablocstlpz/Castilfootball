@@ -1,7 +1,0 @@
--Revisar validaciones y mejorar errores
-
--Comentar codigos
-
--Boton de visibilidad contraseñas
-
--Echar vistazo general a todo
