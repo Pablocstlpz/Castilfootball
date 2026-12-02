@@ -4,6 +4,7 @@ using Backend_CSharp.Data;
 using Backend_CSharp.Models;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using Backend_CSharp.Services;
 
 namespace Backend_CSharp.Controllers;
 
@@ -14,11 +15,48 @@ public class PorrasController : ControllerBase
 {
     //acceso a la tabla "porras" de MongoDB a traves del servicio MongoDbService
     private readonly IMongoCollection<Porra> _porras;
+    //cliente de la API de fútbol para comprobar que el partido no ha empezado
+    private readonly FootballDataService _football;
+    private readonly ILogger<PorrasController> _logger;
 
-    public PorrasController(MongoDbService mongo)
+    public PorrasController(MongoDbService mongo, FootballDataService football, ILogger<PorrasController> logger)
     {
         //le pedimos al servicio la tabla "porras" usando el modelo Porra
         _porras = mongo.GetCollection<Porra>("porras");
+        _football = football;
+        _logger = logger;
+    }
+
+    //COMPROBAR QUE EL PARTIDO ADMITE PRONÓSTICOS
+    //la hora del partido se comprueba en el servidor: el frontend solo oculta el botón,
+    //y eso no impide enviar la petición a mano cuando el partido ya ha empezado
+    //devuelve null si el partido está abierto, o la respuesta de error si no lo está
+    private async Task<IActionResult?> ComprobarPartidoAbiertoAsync(int partidoId)
+    {
+        EstadoPartido? partido;
+        try
+        {
+            partido = await _football.ObtenerPartidoAsync(partidoId, HttpContext.RequestAborted);
+        }
+        catch (HttpRequestException ex)
+        {
+            //si la API externa falla no dejo pasar la porra sin comprobarla
+            _logger.LogWarning(ex, "No se pudo consultar el partido {PartidoId}", partidoId);
+            return StatusCode(StatusCodes.Status503ServiceUnavailable,
+                new { message = "No se ha podido comprobar el partido. Inténtalo de nuevo en unos minutos." });
+        }
+
+        if (partido == null)
+        {
+            return BadRequest(new { message = "El partido no existe.", tipo = "REFERENCIA_INVALIDA" });
+        }
+
+        if (!FootballDataService.AdmitePronosticos(partido, DateTime.UtcNow))
+        {
+            return UnprocessableEntity(new { message = "El partido ya ha empezado: no se admiten más pronósticos.", tipo = "PARTIDO_CERRADO" });
+        }
+
+        return null;
     }
 
     //CREAR PORRA
@@ -62,7 +100,14 @@ public class PorrasController : ControllerBase
         if (porraExistente != null)
         {
             //si ya hay una porra para ese usuario y ese partido, no se puede crear otra, devuelvo un error
-            return BadRequest(new { error = "Ya hay una porra creada para este partido" });
+            return BadRequest(new { message = "Ya hay una porra creada para este partido" });
+        }
+
+        //compruebo que el partido existe y todavía no ha empezado
+        var partidoCerrado = await ComprobarPartidoAbiertoAsync(porraFrontend.PartidoId);
+        if (partidoCerrado != null)
+        {
+            return partidoCerrado;
         }
 
         //CREAR PORRA
@@ -142,15 +187,21 @@ public class PorrasController : ControllerBase
         if (existe == null)
         {
             //devuelvo un error de no encontrado
-            return NotFound(new { error = "Porra no encontrada." });
+            return NotFound(new { message = "Porra no encontrada." });
         }
 
         //VALIDACION DE PROPIEDAD, solo el usuario que creó la porra puede actualizarla
-        //compruebo el id del token con el de la porra
+        //si es de otro usuario respondo 404, igual que si no existiera, para no confirmar que existe
         if (existe.UsuarioId != usuarioId)
         {
-            //si no coinciden, devuelvo un error de prohibido
-            return Forbid("No puedes actualizar la porra de otro usuario");
+            return NotFound(new { message = "Porra no encontrada." });
+        }
+
+        //el partido sale de la porra guardada, no del cuerpo: no se puede cambiar de partido
+        var partidoCerrado = await ComprobarPartidoAbiertoAsync(existe.PartidoId);
+        if (partidoCerrado != null)
+        {
+            return partidoCerrado;
         }
 
         //si la porra existe y el usuario es el propietario, actualizo los campos de goles y equipos con los datos del DTO recibido
@@ -187,7 +238,7 @@ public class PorrasController : ControllerBase
         if (resultado.ModifiedCount == 0)
         {
             //devuelvo un error de mala solicitud
-            return BadRequest(new { error = "No se pudo actualizar el pronóstico." });
+            return BadRequest(new { message = "No se pudo actualizar el pronóstico." });
         }
 
         //si se actualizó correctamente, devuelvo un mensaje de éxito
@@ -218,8 +269,8 @@ public class PorrasController : ControllerBase
         //compruebo el id del token con el de la porra
         if (usuarioIdToken != usuarioId)
         {
-            //si no coinciden, devuelvo un error de prohibido
-            return Forbid("No puedes ver porras de otro usuario");
+            //si no coinciden respondo 404: Forbid("texto") toma el texto como esquema de autenticación y acaba en 500
+            return NotFound(new { message = "Porra no encontrada." });
         }
 
         //busco la porra que tenga el mismo
@@ -234,7 +285,7 @@ public class PorrasController : ControllerBase
         if (porra == null)
         {
             //devuelvo un error de no encontrado
-            return NotFound(new { message = "El usuario no tiene porra en este partido todavía." });
+            return NotFound(new { message = "El usuario no ha apostado en este partido todavía." });
         }
 
         //si la porra existe y el usuario es el propietario, devuelvo la porra
@@ -265,8 +316,8 @@ public class PorrasController : ControllerBase
         //compruebo el id del token con el de la porra
         if (usuarioIdToken != usuarioId)
         {
-            //si no coinciden, devuelvo un error de prohibido
-            return Forbid("No puedes ver el historial de porras de otro usuario");
+            //si no coinciden respondo 404: Forbid("texto") toma el texto como esquema de autenticación y acaba en 500
+            return NotFound(new { message = "Historial no encontrado." });
         }
 
         //busco las porras de este usuario en orden descendente

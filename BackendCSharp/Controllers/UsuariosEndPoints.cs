@@ -283,6 +283,8 @@ public class UsuariosController : ControllerBase
     }
 
     //metodo POST
+    //limitado por IP: cada registro envía un correo y no quiero que se use para mandar spam
+    [EnableRateLimiting("EmailRateLimit")]
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] RegisterRequest request)
     {
@@ -582,6 +584,8 @@ public class UsuariosController : ControllerBase
         public string Email { get; set; } = null!;
     }
 
+    //limitado por IP por el mismo motivo que el registro: envía un correo
+    [EnableRateLimiting("EmailRateLimit")]
     [HttpPost("reenviar-verificacion")]
     public async Task<IActionResult> ReenviarVerificacion([FromBody] ReenviarVerificacionRequest request)
     {
@@ -622,17 +626,17 @@ public class UsuariosController : ControllerBase
     public async Task<IActionResult> VerificarEmail([FromQuery] string token)
     {
         if (string.IsNullOrWhiteSpace(token))
-            return Redirect("http://localhost:4200/verificar-email?status=invalido");
+            return Redirect(UrlResultadoVerificacion("invalido"));
 
         var registro = await _registrosPendientes.Find(r => r.Token == token).FirstOrDefaultAsync();
 
         if (registro == null)
-            return Redirect("http://localhost:4200/verificar-email?status=invalido");
+            return Redirect(UrlResultadoVerificacion("invalido"));
 
         if (registro.Expira < DateTime.UtcNow)
         {
             await _registrosPendientes.DeleteOneAsync(r => r.Id == registro.Id);
-            return Redirect("http://localhost:4200/verificar-email?status=expirado");
+            return Redirect(UrlResultadoVerificacion("expirado"));
         }
 
         var nuevoUsuario = new Usuario
@@ -657,12 +661,25 @@ public class UsuariosController : ControllerBase
         catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey)
         {
             await _registrosPendientes.DeleteOneAsync(r => r.Id == registro.Id);
-            return Redirect("http://localhost:4200/verificar-email?status=invalido");
+            return Redirect(UrlResultadoVerificacion("invalido"));
         }
 
         await _registrosPendientes.DeleteOneAsync(r => r.Id == registro.Id);
 
-        return Redirect("http://localhost:4200/verificar-email?status=ok");
+        return Redirect(UrlResultadoVerificacion("ok"));
+    }
+
+    //URL DEL FRONTEND PARA EL RESULTADO DE LA VERIFICACIÓN
+    //sale de AppSettings:FrontendUrl para que funcione igual en local y desplegado
+    private string UrlResultadoVerificacion(string estado)
+    {
+        var frontend = _config["AppSettings:FrontendUrl"];
+        if (string.IsNullOrWhiteSpace(frontend))
+        {
+            frontend = "http://localhost:4200";
+        }
+
+        return $"{frontend.TrimEnd('/')}/verificar-email?status={estado}";
     }
 
     //CALCULAR POSICION GENERAL DEL USUARIO
