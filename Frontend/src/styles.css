@@ -138,7 +138,7 @@ main.pagina > :not(router-outlet) {
   color: #ffffff !important;
 }
 
-/* AQUÍ ESTÁ EL CAMBIO PARA QUE SE VEA EL TEXTO */
+/* texto del pie de las tarjetas, más claro para que se lea sobre fondo oscuro */
 .feature-card .footer-text-muted {
   color: #eeeeee !important;
   font-size: 0.9rem;
@@ -374,7 +374,7 @@ tr:hover {
   background-color: #f9f9f9;
 }
 
-/* Sobrescribe el color de fondo por defecto de Bootstrap para que el degradado de tu tarjeta se vea a través de la tabla */
+/* Sobrescribe el color de fondo por defecto de Bootstrap para que el degradado de la tarjeta se vea a través de la tabla */
 .table-dark {
   --bs-table-bg: transparent;
   --bs-table-hover-bg: rgba(255, 255, 255, 0.05);

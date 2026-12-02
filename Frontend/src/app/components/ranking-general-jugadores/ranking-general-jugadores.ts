@@ -39,11 +39,11 @@ export class RankingGeneralJugadores implements OnInit {
 
   //FUNCIONES DEL RANKING GENERAL DE JUGADORES
 
-  //funcion para obtener el ranking de jugadores desde el servicio de usuarios y almacenarlo en el signal
+  //función para obtener el ranking de jugadores desde el servicio de usuarios y almacenarlo en el signal
   obtenerRankingJugadores() {
     this.usuariosService.getUsuariosRanking().subscribe({
       next: (data) => {
-        // AÑADIDO: Ordenamos el array basándonos en la "posicionGeneral" que calculó el Trigger de la BD, por si el backend lo devuelve desordenado
+        // ordeno por "posicionGeneral" por si el backend lo devuelve desordenado
         const rankingOrdenado = data.sort((a, b) => a.posicionGeneral - b.posicionGeneral);
 
         //guardo el ranking de jugadores ordenado en el signal

@@ -8,11 +8,11 @@ using Microsoft.AspNetCore.Identity.Data;
 namespace Backend_CSharp.Controllers;
 
 [ApiController]
-//ruta que tendran en comun todos los endpoints de este controlador
+//ruta que tendrán en común todos los endpoints de este controlador
 [Route("/api/noticias")]
 public class NoticiasController : ControllerBase
 {
-    //acceso a la tabla "noticias" de MongoDB a traves del servicio MongoDbService
+    //acceso a la tabla "noticias" de MongoDB a través del servicio MongoDbService
     private readonly IMongoCollection<Noticia> _noticias;
 
     public NoticiasController(MongoDbService mongo)
@@ -22,7 +22,7 @@ public class NoticiasController : ControllerBase
     }
 
     //LISTAR TODAS LAS NOTICIAS
-    //metodo GET - /api/noticias
+    //método GET - /api/noticias
     [HttpGet]
     public async Task<ActionResult<List<Noticia>>> Get()
     {
@@ -39,7 +39,7 @@ public class NoticiasController : ControllerBase
     }
 
     //OBTENER NOTICIA POR ID
-    //metodo GET - /api/noticias/{id}
+    //método GET - /api/noticias/{id}
     [HttpGet("{id}")]
     //recibo el id de la noticia por la url
     public async Task<ActionResult<Noticia>> Get(string id)
@@ -47,7 +47,7 @@ public class NoticiasController : ControllerBase
         //busco la noticia por su id, si no lo encuentra guardo null
         var noticia = await _noticias.Find(u => u.Id == id).FirstOrDefaultAsync();
 
-        //si la noticia es null, devuelvo un mensaje de que no se encontro la noticia
+        //si la noticia es null, devuelvo un mensaje de que no se encontró la noticia
         if (noticia == null) return NotFound("Noticia no encontrado");
 
         //si la encuentra, la devuelvo

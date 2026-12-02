@@ -39,14 +39,14 @@
       </ul>
 
       <div class="d-flex gap-3">
-        <!-- SI HAY USUARIO EN SESION -->
+        <!-- SI HAY USUARIO EN SESIÓN -->
         @if (usuario()) {
           <!-- MUESTRO BOTONES DE SALIR Y PERFIL -->
           <button (click)="logout()" class="btn btn-outline-custom px-4">Salir</button>
           <button routerLink="/perfil" class="btn btn-laliga px-4">Perfil</button>
-          <!-- SI NO HAY USUARIO EN SESION -->
+          <!-- SI NO HAY USUARIO EN SESIÓN -->
         } @else {
-          <!-- MUESTRO BOTONES DE INICIAR SESION Y REGISTRARSE -->
+          <!-- MUESTRO BOTONES DE INICIAR SESIÓN Y REGISTRARSE -->
           <button routerLink="/login" class="btn btn-outline-custom px-4">Entrar</button>
           <button routerLink="/registro" class="btn btn-laliga px-4">Únete</button>
         }

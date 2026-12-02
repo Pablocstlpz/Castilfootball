@@ -4,7 +4,7 @@ using System.Net.Http.Json;
 namespace Backend_CSharp.Controllers
 {
     [ApiController]
-    //ruta que tendran en comun todos los endpoints de este controlador
+    //ruta que tendrán en común todos los endpoints de este controlador
     [Route("api/jornada")]
     public class JornadaController : ControllerBase
     {
@@ -21,26 +21,26 @@ namespace Backend_CSharp.Controllers
         }
 
         //OBTENER DATOS DE LA LIGA
-        //metodo GET - api/jornada/actual
-        //defino como acabara la ruta con "actual" para diferenciarlo del metodo que obtiene una jornada especifica
+        //método GET - api/jornada/actual
+        //defino cómo acabará la ruta con "actual" para diferenciarlo del método que obtiene una jornada específica
         [HttpGet("actual")]
         public async Task<IActionResult> GetJornadaActual()
         {
             //averiguo jornada actual de la API
-            //creo una variable para almacenar la informacion de la liga
+            //creo una variable para almacenar la información de la liga
             var infoLiga = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>("competitions/PD");
             //extraigo la jornada actual de la propiedad "currentSeason" -> "currentMatchday" que me da un entero
             int jornadaHoy = infoLiga.GetProperty("currentSeason").GetProperty("currentMatchday").GetInt32();
 
-            //busco datos de la jornada recibida en en el entero
-            //uso el mismo endpoint que en el metodo anterior pero con la jornada actual
+            //busco datos de la jornada recibida en el entero
+            //uso el mismo endpoint que en el método anterior pero con la jornada actual
             var dataPartidos = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"competitions/PD/matches?matchday={jornadaHoy}");
 
             //obtengo solo los partidos "matches" de la respuesta anterior (la de la jornada actual)
             var soloPartidos = dataPartidos.GetProperty("matches");
 
             //compruebo si han finalizado los partidos
-            //bolean iniciado a true
+            //booleano iniciado a true
             bool todosTerminados = true;
             //recorro los partidos
             foreach (var partido in soloPartidos.EnumerateArray())
@@ -50,19 +50,19 @@ namespace Backend_CSharp.Controllers
                 //comparo si es "FINISHED"
                 if (status != "FINISHED")
                 {
-                    //si lo es, cambio el bolean a false
+                    //si lo es, cambio el booleano a false
                     todosTerminados = false;
                     //salgo del bucle porque no hace falta seguir comprobando
                     break;
                 }
             }
 
-            //si estan teminados, busco los datos de la siguiente jornada
+            //si están terminados, busco los datos de la siguiente jornada
             if (todosTerminados)
             {
                 //+1 a la jornada actual guardada
                 jornadaHoy++;
-                //peticion a la API con la jornada siguiente
+                //petición a la API con la jornada siguiente
                 var dataPartidosSiguiente = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"competitions/PD/matches?matchday={jornadaHoy}");
                 //extraigo solo los partidos "matches" de la respuesta (la de la jornada siguiente)
                 soloPartidos = dataPartidosSiguiente.GetProperty("matches");
@@ -73,13 +73,13 @@ namespace Backend_CSharp.Controllers
         }
 
         //OBTENER PARTIDOS DE UNA JORNADA ESPECÍFICA
-        //metodo GET - api/jornada/{matchday}
+        //método GET - api/jornada/{matchday}
         //defino el dato que recibo en la ruta entre llaves, en este caso un entero llamado matchday
         [HttpGet("{matchday}")]
-        //recibo el entero matchday en el metodo para usarlo en la peticion a la API
+        //recibo el entero matchday en el método para usarlo en la petición a la API
         public async Task<IActionResult> GetJornadaEspecifica(int matchday)
         {
-            //hago peticion a la API con la jornada en especifico
+            //hago petición a la API con la jornada en específico
             var dataPartidos = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"competitions/PD/matches?matchday={matchday}");
 
             //extraigo solo los partidos "matches" de la respuesta
@@ -90,10 +90,10 @@ namespace Backend_CSharp.Controllers
         }
 
         //OBTENER PARTIDO POR ID
-        //Metodo GET - api/jornada/partido/{id}
-        //defino la ruta con "partido" para diferenciarlo de los otros metodos y el id entre llaves para recibirlo como parametro
+        //Método GET - api/jornada/partido/{id}
+        //defino la ruta con "partido" para diferenciarlo de los otros métodos y el id entre llaves para recibirlo como parámetro
         [HttpGet("partido/{id}")]
-        //recibo el id del partido en el metodo para usarlo en la peticion a la API
+        //recibo el id del partido en el método para usarlo en la petición a la API
         public async Task<IActionResult> GetDetallePartido(int id)
         {
             try
@@ -101,12 +101,12 @@ namespace Backend_CSharp.Controllers
                 //llamo al endpoint de la API que me da los datos de un partido concreto con su id
                 var partido = await _http.GetFromJsonAsync<System.Text.Json.JsonElement>($"matches/{id}");
 
-                //la respuesta ya es el partido, asi que devuelvo directamente el resultado
+                //la respuesta ya es el partido, así que devuelvo directamente el resultado
                 return Ok(partido);
             }
             catch (HttpRequestException)
             {
-                //controlo error en caso de que no se encuentre el partido con el id o haya algun otro error en la peticion
+                //controlo error en caso de que no se encuentre el partido con el id o haya algún otro error en la petición
                 //no devuelvo ex.Message: puede contener detalles internos de la petición
                 return NotFound(new { message = $"No se encontró el partido con ID {id}" });
             }

@@ -16,7 +16,7 @@ public class Noticia
 
     //DATOS BÁSICOS
     //título principal de la noticia
-    [BsonElement("titulo")] // <--- Aquí está la magia
+    [BsonElement("titulo")] // en MongoDB el campo se llama "titulo"
     [Required(ErrorMessage = "El título es obligatorio")]
     public string Titulo { get; set; } = null!;
 

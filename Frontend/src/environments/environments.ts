@@ -1,4 +1,4 @@
-//URL que se usara en los servicios para consumir el backend
+//URL que se usará en los servicios para consumir el backend
 //en el build "demo" este fichero se sustituye por environments.demo.ts (angular.json)
 export const environment = {
   production: false,

@@ -37,8 +37,8 @@ export class LaJornada {
   //defino un signal para almacenar cuando haya respuestas
   laJornada = signal<Partido[] | null>(null);
 
-  //defino variables signal para la ventana modal de las porras, cuando
-  //en una porra, cojeran los datos del partido que se haya seleccionado
+  //defino variables signal para la ventana modal de las porras: al abrir
+  //una porra, guardan los datos del partido seleccionado
   partidoSeleccionado = signal<Partido | null>(null);
   //el resultado que define el usuario
   golesHome = signal(0);
@@ -52,7 +52,7 @@ export class LaJornada {
     this.obtenerJornadaActual();
   }
 
-  //creo funcion para averiguar la jornada actual
+  //creo función para averiguar la jornada actual
   obtenerJornadaActual() {
     this.jornadaService.getJornadaActual().subscribe({
       next: (data) => {
@@ -66,7 +66,7 @@ export class LaJornada {
     });
   }
 
-  //creo funcion para buscar otra jornada por su número de jornada
+  //creo función para buscar otra jornada por su número de jornada
   buscarJornada(matchday: string) {
     this.jornadaService.getJornada(matchday).subscribe({
       next: (data) => {
@@ -80,10 +80,10 @@ export class LaJornada {
     });
   }
 
-  //funcion que abre la ventana modal de las porras, le paso el partido al que se le da
-  //click en el boton de la porra
+  //función que abre la ventana modal de las porras, le paso el partido al que se le da
+  //clic en el botón de la porra
   abrirModalPorra(partido: Partido) {
-    // --- NUEVO: VALIDACIÓN DE UX ---
+    // --- VALIDACIÓN DE UX ---
     // Comprobamos si el partido ya empezó antes de dejarle abrir el modal
     const fechaPartido = new Date(partido.utcDate);
     const ahora = new Date();
@@ -102,9 +102,9 @@ export class LaJornada {
     }
     // -------------------------------
 
-    //guardo el partido que se le da click en partido seleccionado
+    //guardo el partido al que se le da clic en partido seleccionado
     this.partidoSeleccionado.set(partido);
-    //hago que cada vez que se abra una ventana modal,los goles se reinicien a 0
+    //hago que cada vez que se abra una ventana modal, los goles se reinicien a 0
     this.golesHome.set(0);
     this.golesAway.set(0);
     this.porraExistente.set(null);
@@ -119,7 +119,7 @@ export class LaJornada {
     this.buscarPorraUsuarioPartido(partido.id, usuario.id);
   }
 
-  //funcion para definir goles
+  //función para definir goles
   updateGoles(equipo: 'home' | 'away', cambio: number) {
     if (equipo === 'home') {
       const nuevoValor = this.golesHome() + cambio;
@@ -130,13 +130,13 @@ export class LaJornada {
     }
   }
 
-  //funcion para enviar la porra por el boton, llamara la funcion de
+  //función para enviar la porra por el botón, llamará a la función de
   //enviar al backend
   confirmarPorra() {
     const partido = this.partidoSeleccionado();
     if (!partido) return;
 
-    // --- NUEVO: DOBLE VALIDACIÓN DE SEGURIDAD ---
+    // --- DOBLE VALIDACIÓN ---
     // Por si el usuario dejó la ventana modal abierta mucho tiempo y el partido empezó
     const fechaPartido = new Date(partido.utcDate);
     const ahora = new Date();
@@ -160,7 +160,7 @@ export class LaJornada {
     this.guardarPorra();
   }
 
-  //funcion para cerrar la ventana modal de porra
+  //función para cerrar la ventana modal de porra
   cerrarModalPorra() {
     this.botonCerrarModalPorra?.nativeElement.click();
     this.partidoSeleccionado.set(null);
@@ -169,7 +169,7 @@ export class LaJornada {
     this.modoEdicionPorra.set(false);
   }
 
-  //funcion para guardar porra en el backend
+  //función para guardar porra en el backend
   guardarPorra() {
     const usuario = this.authService.obtenerUsuarioSesion();
     const partido = this.partidoSeleccionado();
@@ -221,7 +221,7 @@ export class LaJornada {
     });
   }
 
-  //funcion para actualizar porra en el backend
+  //función para actualizar porra en el backend
   actualizarPorra() {
     const porra = this.porraExistente();
 
@@ -257,7 +257,7 @@ export class LaJornada {
   }
 
   //buscar porra de un usuario para un partido,
-  //esta funcion se podria usar para mostrar la
+  //esta función se podría usar para mostrar la
   //porra que ha hecho el usuario en la ventana modal,
   //si es que ya ha hecho una porra para ese partido
   buscarPorraUsuarioPartido(partidoId: number, usuarioId: string) {

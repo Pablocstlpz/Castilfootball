@@ -1,4 +1,4 @@
-//INTERFAZ PARA LOS DATOS DE UN EQUIPO EN LA CLASIFICACION
+//INTERFAZ PARA LOS DATOS DE UN EQUIPO EN LA CLASIFICACIÓN
 export interface Equipo {
   position: number;
   playedGames: number;

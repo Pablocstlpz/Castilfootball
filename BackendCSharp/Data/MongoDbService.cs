@@ -11,19 +11,19 @@ public class MongoDbService
     {
         //cojo el connection string desde configuración para no dejarlo fijo en código
         var connectionString = config.GetConnectionString("MongoDb");
-        //si viene vacio
+        //si viene vacío
         if (string.IsNullOrWhiteSpace(connectionString))
         {
             //lanzo un error claro al arrancar para que el desarrollador sepa que falta configurar esto
             throw new InvalidOperationException("Falta configurar ConnectionStrings:MongoDb en appsettings o user-secrets.");
         }
 
-        //leo desde la configuracion el nombre de la base de datos
+        //leo desde la configuración el nombre de la base de datos
         var databaseName = config["MongoDbSettings:DatabaseName"];
-        //si viene vacio
+        //si viene vacío
         if (string.IsNullOrWhiteSpace(databaseName))
         {
-            //lanzo un warning controlado al arrancar para avisar que se usará el nombre por defecto
+            //lanzo un warning controlado al arrancar para avisar de que se usará el nombre por defecto
             databaseName = "MiProyectoDB";
         }
 
@@ -35,8 +35,8 @@ public class MongoDbService
     }
 
     // EL MÉTODO GENÉRICO: 
-    // Este es el que usarás desde fuera para "agarrar" cualquier tabla.
-    // Solo le pasas el modelo <T> y el nombre de la colección.
+    // se usa desde los controladores para obtener cualquier colección:
+    // basta con pasarle el modelo <T> y el nombre de la colección.
     public IMongoCollection<T> GetCollection<T>(string name)
     {
         return _db.GetCollection<T>(name);

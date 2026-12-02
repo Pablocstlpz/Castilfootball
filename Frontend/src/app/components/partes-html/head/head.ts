@@ -22,7 +22,7 @@ export class Head implements OnInit {
 
   //al cargar el componente
   ngOnInit(): void {
-    //actualizo el usuario de la sesion para comprobar si sigue estndo logueado
+    //actualizo el usuario de la sesión para comprobar si sigue estando logueado
     this.actualizarUsuarioSesion();
 
     //el header no se destruye entre rutas,
@@ -36,22 +36,22 @@ export class Head implements OnInit {
 
   /**
    * @function actualizarUsuarioSesion
-   * @description Actualiza el signal del usuario con los datos de sesion
+   * @description Actualiza el signal del usuario con los datos de sesión
    * actuales obtenidos desde Authentication.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion que comprueba si hay un usuario logueado
+  //función que comprueba si hay un usuario logueado
   actualizarUsuarioSesion(): void {
     this.usuario.set(this.authService.obtenerUsuarioSesion());
   }
 
   /**
    * @function logout
-   * @description Cierra la sesion del usuario actual, limpia el estado local
+   * @description Cierra la sesión del usuario actual, limpia el estado local
    * del signal usuario y redirige a la ruta principal.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion para cerrar sesión, que borra el usuario de la sesión y redirige al login
+  //función para cerrar sesión, que borra el usuario de la sesión y redirige al login
   logout() {
     this.authService.cerrarSesion();
     this.usuario.set(null);

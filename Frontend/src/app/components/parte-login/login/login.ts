@@ -63,7 +63,7 @@ export class Login {
     });
   }
 
-  /**getter's */
+  /**getters */
   //getters del usuario
   get email() {
     return this.userForm.get('email') as FormControl;
@@ -74,11 +74,11 @@ export class Login {
 
   //al cargar el componente
   ngOnInit(): void {
-    //llamo a la funcion de comprobarUsuarioLogueado
+    //llamo a la función de comprobarUsuarioLogueado
     this.comprobarUsuarioLogueado();
   }
 
-  //cuando se da click a registrar:
+  //cuando se hace clic en registrar:
   //rellena el formulario con una cuenta de prueba de la demo
   usarCuentaDemo(email: string): void {
     this.userForm.setValue({ email, password: this.demo.password });
@@ -99,17 +99,17 @@ export class Login {
 
   //FUNCIONES DEL LOGIN
 
-  //funcion de comprobacion de usuario logueado
+  //función de comprobación de usuario logueado
   /**
    * @function comprobarUsuarioLogueado
    * @description Comprueba si existe un usuario en la sesión actual. Si hay un
-   * usuario autenticado en sessionStorage, redirige a la ruta de acceso correcto
+   * usuario autenticado en sessionStorage, redirige a la ruta de acceso correcta
    * para evitar que vuelva a la pantalla de login.
    *
    * @returns {void} No devuelve ningún valor.
    */
   comprobarUsuarioLogueado() {
-    //recojo de la sesion el usuario
+    //recojo de la sesión el usuario
     const usuarioLocal = this.authentication.obtenerUsuarioSesion();
     //si hay usuario (no es null)
     if (usuarioLocal) {
@@ -118,7 +118,7 @@ export class Login {
     }
   }
 
-  //funcion de busqueda de usuario por correo y contraseña
+  //función de búsqueda de usuario por correo y contraseña
   /**
    * @function buscarUsuarioCorreo
    * @description Busca un usuario en el backend por su correo y contraseña.
@@ -132,14 +132,14 @@ export class Login {
    * @returns {void} No devuelve ningún valor.
    */
   buscarUsuarioCorreo(email: string, password: string) {
-    //hago la peticion al backend para obtener el usuario por correo y contraseña
+    //hago la petición al backend para obtener el usuario por correo y contraseña
     this.usuarioServicios.getUsuarioCorreo(email, password).subscribe({
       next: (response) => {
         //cojo el nombre de usuario de la respuesta del backend
         const nombreUsuario = response.nombre;
         //cojo el id de usuario de la respuesta del backend
         const idUsuario = response.id;
-        //cojo las estadisticas del usuario de la respuesta del backend
+        //cojo las estadísticas del usuario de la respuesta del backend
         const puntosUsuario = response.puntos;
         //cojo las porras del usuario de la respuesta del backend
         const porrasUsuario = response.porras;
@@ -149,14 +149,14 @@ export class Login {
         const falladasUsuario = response.falladas;
         //cojo las porras nulas del usuario de la respuesta del backend
         const nulasUsuario = response.nulas;
-        //cojo la posicion general del usuario de la respuesta del backend
+        //cojo la posición general del usuario de la respuesta del backend
         const posicionGeneralUsuario = response.posicionGeneral;
         //cojo la url de la imagen de perfil del usuario de la respuesta del backend
         const imagenPerfilUsuario = response.imagenPerfil;
         //cojo el token JWT de la respuesta del backend
         const tokenUsuario = response.token;
 
-        //guardo el usuario en la sesionStorage para poder usarlo en otros componentes
+        //guardo el usuario en el sessionStorage para poder usarlo en otros componentes
         this.authentication.guardarUsuarioSesion(
           nombreUsuario,
           idUsuario,
@@ -169,7 +169,7 @@ export class Login {
           imagenPerfilUsuario,
           tokenUsuario,
         );
-        //temporizo la redireccion
+        //temporizo la redirección
         setTimeout(() => {
           //redirecciono al panel del usuario
           this.router.navigate(['/dashboard']);
@@ -177,9 +177,9 @@ export class Login {
       },
       //si hay un error
       error: () => {
-        //temporizo la redireccion
+        //temporizo la redirección
         setTimeout(() => {
-          //redirecciono a la pagina de login de nuevo para que el usuario pueda intentarlo de nuevo
+          //redirecciono a la página de login de nuevo para que el usuario pueda intentarlo de nuevo
           this.router.navigate(['/loginfallido']);
         }, 700); // Redirige después de 0,7 segundos
       },

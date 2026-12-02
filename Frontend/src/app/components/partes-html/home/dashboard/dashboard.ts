@@ -33,7 +33,7 @@ export class Dashboard {
     posicionGeneral: number;
   } | null>(null);
 
-  //creo signal de la clasificacion de la liga para mostrarla en el dashboard
+  //creo signal de la clasificación de la liga para mostrarla en el dashboard
   clasificacion = signal<Equipo[]>([]);
 
   //creo un signal para almacenar las noticias que se van a mostrar en la página
@@ -42,23 +42,23 @@ export class Dashboard {
   //creo signal para porras del usuario
   porrasUsuario = signal<Porra[]>([]);
 
-  //cargo la clasificacion de la liga
+  //cargo la clasificación de la liga
   serviciosClasificacion = inject(ClasificacionServices);
 
   //cargo las noticias para mostrarlas en el dashboard
   noticiasServices = inject(NoticiasServices);
 
   ngOnInit() {
-    //guardo si hay un usuario en la sesion
+    //guardo si hay un usuario en la sesión
     this.usuario.set(this.authService.obtenerUsuarioSesion());
 
-    //llamo a la funcion de obtener la clasificacion
+    //llamo a la función de obtener la clasificación
     this.obtenerEquiposLiga();
 
-    //llamo a la funcion de obtener las noticias
+    //llamo a la función de obtener las noticias
     this.obtenerNoticias();
 
-    //llamo a la funcion de obtener las porras del usuario
+    //llamo a la función de obtener las porras del usuario
     this.obtenerPorrasUsuario();
   }
 
@@ -66,20 +66,20 @@ export class Dashboard {
 
   /**
    * @function obtenerEquiposLiga
-   * @description Obtiene la clasificacion de la liga desde ClasificacionServices,
-   * selecciona los primeros 5 equipos y actualiza el signal clasificacion para
+   * @description Obtiene la clasificación de la liga desde ClasificacionServices,
+   * selecciona los primeros 5 equipos y actualiza el signal `clasificacion` para
    * mostrarlos en el dashboard. Si ocurre un error, lo registra en consola.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion para obtener los primeros 5 equipos de la clasificacion
+  //función para obtener los primeros 5 equipos de la clasificación
   obtenerEquiposLiga() {
-    //llamo al servcio y uso el metodo de obtener  la clasificacion
+    //llamo al servicio y uso el método de obtener la clasificación
     this.serviciosClasificacion.getLiga().subscribe({
       next: (data) => {
-        //guardo en data solo los primeros 5 equipos de la clasificacion para mostrar los en el dashboard
+        //guardo en data solo los primeros 5 equipos de la clasificación para mostrarlos en el dashboard
         data = data.slice(0, 5);
 
-        //inserto en el signal de la clasificacion los datos obtenidos
+        //inserto en el signal de la clasificación los datos obtenidos
         this.clasificacion.set(data);
       },
       //si hay un error
@@ -93,11 +93,11 @@ export class Dashboard {
   /**
    * @function obtenerNoticias
    * @description Obtiene las noticias desde NoticiasServices, selecciona las
-   * 2 mas recientes y actualiza el signal noticias para mostrarlas en el
+   * 2 más recientes y actualiza el signal noticias para mostrarlas en el
    * dashboard. Si ocurre un error, lo registra en consola.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion que obtiene 2 noticias para mostrarlas en el dashboard
+  //función que obtiene 2 noticias para mostrarlas en el dashboard
   obtenerNoticias() {
     //cuando el componente se inicializa, llamamos al servicio para obtener las noticias y las almacenamos en el signal
     this.noticiasServices.getNoticias().subscribe({
@@ -125,13 +125,13 @@ export class Dashboard {
    * @function obtenerPorrasUsuario
    * @description Obtiene las 3 porras más recientes del usuario que está logueado en la sesión
    * y las guarda en el signal `porrasUsuario` para mostrarlas en el dashboard.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion para obtener las porras del usuario logueado
+  //función para obtener las porras del usuario logueado
   obtenerPorrasUsuario() {
     this.porraService.getPorrasPorUsuario(this.usuario()!.id).subscribe({
       next: (data) => {
-        //ordeno las porras de mas reciente a mas antigua
+        //ordeno las porras de más reciente a más antigua
         data = data.sort(
           (a, b) => new Date(b.fechaPorra).getTime() - new Date(a.fechaPorra).getTime(),
         );

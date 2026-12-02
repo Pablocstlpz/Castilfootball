@@ -101,7 +101,7 @@ export class UsuariosServices {
     // Creo un objeto FormData, que es el formato estándar HTML para enviar archivos por internet
     const formData = new FormData();
 
-    // Añado el archivo al FormData. El nombre 'archivo' DEBE coincidir con el parámetro (IFormFile archivo) de tu controlador C#
+    // Añado el archivo al FormData. El nombre 'archivo' DEBE coincidir con el parámetro (IFormFile archivo) del controlador de C#
     formData.append('archivo', archivo);
 
     // Hago el POST. IMPORTANTE: NO le paso this.httpOptions porque Angular necesita calcular automáticamente el Content-Type para archivos (multipart/form-data)

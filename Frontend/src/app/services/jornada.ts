@@ -8,7 +8,7 @@ import { Partido } from '../interfaces/partido';
   providedIn: 'root',
 })
 export class JornadaServices {
-  //defino la URL base de la API para las peticiones relacionadas con la clasificación de la liga
+  //defino la URL base de la API para las peticiones relacionadas con las jornadas y los partidos
   private URL = environment.apiUrl;
 
   //defino las opciones HTTP para las peticiones, incluyendo los encabezados necesarios
@@ -24,9 +24,9 @@ export class JornadaServices {
 
   //OBTENER JORNADA ACTUAL
   getJornadaActual(): Observable<Partido[]> {
-    // El método getUsuarios devuelve un Observable que emitirá un array de objetos Usuario. Este método se encarga de realizar una petición GET al endpoint correspondiente para obtener la lista de usuarios.
+    // devuelve los partidos de la jornada actual (GET /api/jornada/actual)
     return this.http.get<Partido[]>(`${this.URL}/jornada/actual`).pipe(
-      map((response) => response), // Aseguramos que la respuesta se trate como un array de Usuario
+      map((response) => response), // la respuesta ya es el array de partidos
       catchError(this.handleError),
     );
   }
@@ -40,16 +40,16 @@ export class JornadaServices {
 
   //OBTENER OTRA JORNADA
   getJornada(matchday: string): Observable<Partido[]> {
-    // El método getUsuarios devuelve un Observable que emitirá un array de objetos Usuario. Este método se encarga de realizar una petición GET al endpoint correspondiente para obtener la lista de usuarios.
+    // devuelve los partidos de la jornada indicada (GET /api/jornada/{matchday})
     return this.http.get<Partido[]>(`${this.URL}/jornada/${matchday}`).pipe(
-      map((response) => response), // Aseguramos que la respuesta se trate como un array de Usuario
+      map((response) => response), // la respuesta ya es el array de partidos
       catchError(this.handleError),
     );
   }
 
   //MANEJO DE ERRORES
   private handleError(error: HttpErrorResponse) {
-    //m muestro el error por consola
+    //muestro el error por consola
 
     //extraigo el mensaje de error de la respuesta del backend, o uso un mensaje genérico si no está disponible
     const errorMessage = error.error?.message || 'Error desconocido al procesar la solicitud';

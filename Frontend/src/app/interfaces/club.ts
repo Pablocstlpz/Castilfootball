@@ -12,7 +12,7 @@ export interface Club {
   venue: string;
   lastUpdated: string;
 
-  //apartado area que contiene datos
+  //apartado `area` que contiene datos
   area: {
     id: number;
     name: string;
@@ -21,7 +21,7 @@ export interface Club {
   };
 
   //apartado de competiciones activas, que es un array de objetos
-  //con datos de cada competicion
+  //con datos de cada competición
   runningCompetitions: {
     id: number;
     name: string;

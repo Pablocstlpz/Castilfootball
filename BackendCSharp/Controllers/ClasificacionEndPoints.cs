@@ -5,7 +5,7 @@ using System.Net.Http.Json;
 namespace Backend_CSharp.Controllers
 {
     [ApiController]
-    //ruta base comun para todos los endpoints de este controlador
+    //ruta base común para todos los endpoints de este controlador
     [Route("api/clasificacion")]
     //activo limitador de peticiones para este controlador
     [EnableRateLimiting("ClasificacionRateLimit")]
@@ -32,7 +32,7 @@ namespace Backend_CSharp.Controllers
             //guardo en la variable de clase el cliente HTTP inyectado
             _http = http;
 
-            //VERIFICACION BASE URL FOOTBALL API
+            //VERIFICACIÓN BASE URL FOOTBALL API
             //leo la url base desde configuración
             var urlApi = config["FootballApi:BaseUrl"];
 
@@ -51,7 +51,7 @@ namespace Backend_CSharp.Controllers
             //asigno la base address al cliente HTTP
             _http.BaseAddress = uriApi;
 
-            //VERIFICACION API KEY FOOTBALL API
+            //VERIFICACIÓN API KEY FOOTBALL API
             //leo la api key desde configuración
             var tokenApi = config["FootballApi:ApiKey"];
 
@@ -75,8 +75,8 @@ namespace Backend_CSharp.Controllers
             }
         }
 
-        //OBTENER CLASIFICACION
-        //metodo GET - api/clasificacion
+        //OBTENER CLASIFICACIÓN
+        //método GET - api/clasificacion
         [HttpGet]
         public async Task<IActionResult> Get()
         {
@@ -102,7 +102,7 @@ namespace Backend_CSharp.Controllers
         }
 
         //OBTENER DATOS DE UN EQUIPO
-        //metodo GET - api/clasificacion/{id}
+        //método GET - api/clasificacion/{id}
         [HttpGet("{id}")]
         public async Task<IActionResult> GetEquipo(int id)
         {
@@ -123,7 +123,7 @@ namespace Backend_CSharp.Controllers
             return Ok(res.Datos);
         }
 
-        //HELPER COMUN PARA LLAMADAS HTTP EXTERNAS
+        //HELPER COMÚN PARA LLAMADAS HTTP EXTERNAS
         //centralizo aquí el try/catch para evitar repetir lógica en cada endpoint
         private async Task<RespuestaApi> PedirDatosApi(string ruta, string contexto)
         {

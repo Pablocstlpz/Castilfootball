@@ -37,12 +37,12 @@ export class NoticiaConcreta {
 
   /**
    * @function obtenerNoticiaConcreta
-   * @description Obtiene una noticia especifica desde NoticiasServices usando
+   * @description Obtiene una noticia específica desde NoticiasServices usando
    * su identificador y actualiza el signal noticia con el resultado.
    * @param {string} id Identificador de la noticia que se quiere consultar.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion para buscar una noticia en concreto por su id
+  //función para buscar una noticia en concreto por su id
   obtenerNoticiaConcreta(id: string) {
     //llamo al servicio para obtener la noticia por su ID
     this.noticiasServices.getNoticia(id).subscribe({

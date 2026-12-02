@@ -32,7 +32,7 @@ public class Usuario
     [MinLength(8, ErrorMessage = "La contraseña debe tener al menos 8 caracteres")]
     public string Password { get; set; } = null!;
 
-    //ESTADISTICAS USUARIO
+    //ESTADÍSTICAS USUARIO
     //puntos totales acumulados
     public int Puntos { get; set; } = 0;
 

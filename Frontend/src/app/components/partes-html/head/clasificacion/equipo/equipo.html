@@ -18,7 +18,7 @@
 
         <!-- DATOS DEL EQUIPO -->
         <div class="col-md-8 text-center text-md-start">
-          <!-- AREA DEL EQUIPO -->
+          <!-- ÁREA DEL EQUIPO -->
           <div
             class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-2"
           >
@@ -39,7 +39,7 @@
               ><i class="bi bi-person-badge-fill text-danger me-1"></i>
               {{ club()!.coach!.name }}</span
             >
-            <!-- FECHA DE FUNDACION -->
+            <!-- FECHA DE FUNDACIÓN -->
             <span
               ><i class="bi bi-calendar-event-fill text-danger me-1"></i> Est.
               {{ club()!.founded }}</span
@@ -58,7 +58,7 @@
     <div class="row g-3 mb-5">
       <!-- FOR PARA RECORRER LAS COMPETICIONES -->
       @for (comp of club()!.runningCompetitions; track comp.id) {
-        <!-- TARJETA DE CADA COMPETICION -->
+        <!-- TARJETA DE CADA COMPETICIÓN -->
         <div class="col-md-4">
           <!-- IMAGEN DEL EMBLEMA -->
           <div
@@ -72,9 +72,9 @@
               class="object-fit-contain"
             />
             <div>
-              <!-- NOMBRE DE LA COMPETICION -->
+              <!-- NOMBRE DE LA COMPETICIÓN -->
               <h6 class="fw-bold text-uppercase mb-0">{{ comp.name }}</h6>
-              <!-- TIPO DE COMPETICION -->
+              <!-- TIPO DE COMPETICIÓN -->
               <small class="text-uppercase opacity-75">{{ comp.type }}</small>
             </div>
           </div>
@@ -91,7 +91,7 @@
       @for (jugador of club()!.squad; track jugador.id) {
         <!-- TARJETA DE CADA JUGADOR -->
         <div class="col-sm-6 col-md-3">
-          <!-- POSICION -->
+          <!-- POSICIÓN -->
           <div class="card bg-dark text-white border-secondary p-3 h-100">
             <span
               class="badge border border-danger text-danger bg-danger bg-opacity-25 mb-3 align-self-start"

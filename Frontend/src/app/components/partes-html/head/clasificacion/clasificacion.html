@@ -2,7 +2,7 @@
 <div class="container py-5 text-white">
   <!-- DIV SUPERIOR -->
   <div class="d-flex justify-content-between align-items-end mb-4">
-    <!-- TITULO -->
+    <!-- TÍTULO -->
     <h2 class="fw-bold fst-italic text-decoration-underline mb-0">Clasificación LaLiga</h2>
     <!-- BADGE EN VIVO -->
     <span class="badge btn-laliga rounded-5">En vivo</span>
@@ -31,9 +31,9 @@
 
       <!-- CUERPO TABLA -->
       <tbody>
-        <!-- FOR PARA RECORRER LOS EQUIPOS OBENIDOS EN EL TS -->
+        <!-- FOR PARA RECORRER LOS EQUIPOS OBTENIDOS EN EL TS -->
         @for (equipo of clasificacion(); track equipo.team.id) {
-          <!-- TR CON NGCLASS PARA DETERMINAR LOS COLORES Y CON REDIRECCION A DATOS DE UN EQUIPO CONCRETO -->
+          <!-- TR CON NGCLASS PARA DETERMINAR LOS COLORES Y CON REDIRECCIÓN A DATOS DE UN EQUIPO CONCRETO -->
           <tr
             [ngClass]="{
               'table-primary': equipo.position <= 4,
@@ -44,7 +44,7 @@
             [routerLink]="['/clasificacion', equipo.team.id]"
             style="cursor: pointer"
           >
-            <!-- TD POSICION -->
+            <!-- TD POSICIÓN -->
             <td class="fw-bold">{{ equipo.position }}</td>
 
             <!-- TD ESCUDO Y NOMBRE DEL EQUIPO -->
@@ -72,7 +72,7 @@
             <td>{{ equipo.goalsFor }}</td>
             <td>{{ equipo.goalsAgainst }}</td>
 
-            <!-- TD DIFERENCIA DE GOLES Y COLORES SEGUN POSITIVO O NEGATIVO -->
+            <!-- TD DIFERENCIA DE GOLES Y COLORES SEGÚN POSITIVO O NEGATIVO -->
             <td
               class="fw-bold"
               [ngClass]="{
@@ -86,9 +86,9 @@
             <!-- TD PUNTOS -->
             <td class="fw-bold fs-5">{{ equipo.points }}</td>
           </tr>
-          <!-- SI ESTA VACIO -->
+          <!-- SI ESTÁ VACÍO -->
         } @empty {
-          <!-- MOSTRAR MENSAJE CARGANDO CLASIFICACION -->
+          <!-- MOSTRAR MENSAJE CARGANDO CLASIFICACIÓN -->
           <tr>
             <td colspan="10" class="py-5 text-center">
               <div class="spinner-border text-danger mb-2" role="status"></div>

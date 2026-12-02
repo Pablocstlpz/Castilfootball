@@ -19,7 +19,7 @@ using Backend_CSharp.Middlewares;
 namespace Backend_CSharp.Controllers;
 
 [ApiController]
-//ruta base comun para todos los endpoints de este controlador
+//ruta base común para todos los endpoints de este controlador
 [Route("/api/usuarios")]
 public class UsuariosController : ControllerBase
 {
@@ -71,7 +71,7 @@ public class UsuariosController : ControllerBase
         //guardo logger
         _logger = logger;
 
-      //CONFIGURACION JWT (SIMPLE)
+      //CONFIGURACIÓN JWT (SIMPLE)
         //leo la clave y minutos de expiración desde configuración
         var jwtKey = _config["Jwt:Key"];
         var jwtMinutesRaw = _config["Jwt:ExpiresMinutes"];
@@ -88,7 +88,7 @@ public class UsuariosController : ControllerBase
         _jwtSecurityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
     }
 
-    //VALIDACION DE PROPIEDAD DEL USUARIO (JWT)
+    //VALIDACIÓN DE PROPIEDAD DEL USUARIO (JWT)
     //compruebo que el id del token sea igual al id de la ruta
     private bool EsMismoUsuarioToken(string id)
     {
@@ -126,7 +126,7 @@ public class UsuariosController : ControllerBase
         //el token dura los minutos configurados en Jwt:ExpiresMinutes
         var expira = DateTime.UtcNow.AddMinutes(_jwtMinutes);
 
-        //CREACION DEL JWT
+        //CREACIÓN DEL JWT
         //monto token con claims + expiración + firma
         var token = new JwtSecurityToken(
             claims: claims,
@@ -134,7 +134,7 @@ public class UsuariosController : ControllerBase
             signingCredentials: creds
         );
 
-        //SERIALIZACION A STRING
+        //SERIALIZACIÓN A STRING
         //paso token a string para devolverlo al frontend
         var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
 
@@ -143,7 +143,7 @@ public class UsuariosController : ControllerBase
     }
 
     //LISTAR RANKING
-    //metodo GET - /api/usuarios/ranking
+    //método GET - /api/usuarios/ranking
     [HttpGet("ranking")]
     public async Task<ActionResult> GetRanking()
     {
@@ -173,7 +173,7 @@ public class UsuariosController : ControllerBase
     }
 
     //OBTENER PERFIL PROPIO
-    //metodo GET - /api/usuarios/{id}
+    //método GET - /api/usuarios/{id}
     [Authorize]
     [HttpGet("{id}")]
     public async Task<ActionResult> Get(string id)
@@ -209,7 +209,7 @@ public class UsuariosController : ControllerBase
     }
 
     //LOGIN
-    //metodo POST - /api/usuarios/login
+    //método POST - /api/usuarios/login
     [EnableRateLimiting("LoginRateLimit")]
     [HttpPost("login")]
     public async Task<ActionResult<Usuario>> Login([FromBody] LoginRequest request)
@@ -260,7 +260,7 @@ public class UsuariosController : ControllerBase
     public class RegisterRequest
     {
         //propiedad Email que llega desde frontend
-        //verificacion email
+        //verificación email
         [Required(ErrorMessage = "El email es obligatorio")]
         //valida formato correcto de email
         [EmailAddress(ErrorMessage = "Email no válido")]
@@ -268,7 +268,7 @@ public class UsuariosController : ControllerBase
         public string Email { get; set; } = null!;
 
         //propiedad Password que llega desde frontend
-        //verificacion password
+        //verificación password
         [Required(ErrorMessage = "Debes introducir una contraseña")]
         //valida longitud mínima de contraseña
         [MinLength(8, ErrorMessage = "La contraseña debe tener al menos 8 caracteres")]
@@ -277,13 +277,13 @@ public class UsuariosController : ControllerBase
         public string Password { get; set; } = null!;
 
         //propiedad Name que llega desde frontend
-        //verificacion nombre
+        //verificación nombre
         [Required(ErrorMessage = "El nombre es obligatorio")]
         //campo donde se guarda el nombre
         public string Name { get; set; } = null!;
     }
 
-    //metodo POST
+    //método POST
     //limitado por IP: cada registro envía un correo y no quiero que se use para mandar spam
     [EnableRateLimiting("EmailRateLimit")]
     [BloqueadoEnDemo]
@@ -429,21 +429,21 @@ public class UsuariosController : ControllerBase
             return BadRequest(new { error = "No se ha enviado ninguna imagen." });
         }
 
-      //VERIFICACION DE USUARIO
+      //VERIFICACIÓN DE USUARIO
         var existeUsuario = await _usuarios.Find(u => u.Id == id).AnyAsync();
         if (!existeUsuario)
         {
             return NotFound(new { error = "Usuario no encontrado." });
         }
 
-      //VERIFICACION DE TAMAÑO
+      //VERIFICACIÓN DE TAMAÑO
         const long maxTamanoBytes = 2 * 1024 * 1024;
         if (archivo.Length > maxTamanoBytes)
         {
             return BadRequest(new { error = "La imagen supera el tamaño máximo permitido (2MB)." });
         }
 
-      //VERIFICACION DE TIPO MIME Y EXTENSION
+      //VERIFICACIÓN DE TIPO MIME Y EXTENSIÓN
         var tiposPermitidos = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "image/jpeg",
@@ -472,7 +472,7 @@ public class UsuariosController : ControllerBase
         string apiKey = _config["Cloudinary:ApiKey"];
         string apiSecret = _config["Cloudinary:ApiSecret"];
 
-      //VERIFICACION DE CONFIGURACION CLOUDINARY
+      //VERIFICACIÓN DE CONFIGURACIÓN CLOUDINARY
         if (string.IsNullOrWhiteSpace(cloudName) ||
             string.IsNullOrWhiteSpace(apiKey) ||
             string.IsNullOrWhiteSpace(apiSecret))
@@ -581,8 +581,8 @@ public class UsuariosController : ControllerBase
         return Ok(new { message = "Contraseña actualizada correctamente" });
     }
 
-    //REENVIAR CORREO DE VERIFICACION
-    //metodo POST - /api/usuarios/reenviar-verificacion
+    //REENVIAR CORREO DE VERIFICACIÓN
+    //método POST - /api/usuarios/reenviar-verificacion
     public class ReenviarVerificacionRequest
     {
         [Required]
@@ -628,7 +628,7 @@ public class UsuariosController : ControllerBase
     }
 
     //VERIFICAR EMAIL
-    //metodo GET - /api/usuarios/verificar?token=XXXX
+    //método GET - /api/usuarios/verificar?token=XXXX
     [HttpGet("verificar")]
     public async Task<IActionResult> VerificarEmail([FromQuery] string token)
     {
@@ -689,7 +689,7 @@ public class UsuariosController : ControllerBase
         return $"{frontend.TrimEnd('/')}/verificar-email?status={estado}";
     }
 
-    //CALCULAR POSICION GENERAL DEL USUARIO
+    //CALCULAR POSICIÓN GENERAL DEL USUARIO
     //centralizo este cálculo para no repetir la misma consulta en varios endpoints
     private async Task<int> CalcularPosicionGeneralAsync(Usuario usuario)
     {

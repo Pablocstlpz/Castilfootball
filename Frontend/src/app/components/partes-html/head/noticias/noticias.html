@@ -62,14 +62,14 @@
 
           <!-- CONTENIDO MEDIO -->
           <div class="card-body p-4 d-flex flex-column">
-            <!-- TITULO -->
+            <!-- TÍTULO -->
             <h5 class="fw-bold fst-italic mb-3">{{ news.titulo }}</h5>
             <!-- RESUMEN -->
             <p class="text-white-50 small mb-4 flex-grow-1">{{ news.resumen }}</p>
 
-            <!-- BOTON -->
+            <!-- BOTÓN -->
             <div class="mt-auto">
-              <!-- BOTON REDIRECCION A LA PROPIA NOTICIA -->
+              <!-- BOTÓN REDIRECCIÓN A LA PROPIA NOTICIA -->
               <button
                 [routerLink]="['/noticias', news.id]"
                 class="btn btn-danger w-100 fw-bold text-uppercase mb-4 shadow-sm"
@@ -84,7 +84,7 @@
                 <!-- AUTOR -->
                 <span><i class="bi bi-person-fill text-danger me-1"></i> {{ news.autor }}</span>
 
-                <!-- FECHA DE PUBLICACION -->
+                <!-- FECHA DE PUBLICACIÓN -->
                 <span
                   ><i class="bi bi-calendar3 text-danger me-1"></i>
                   {{ news.fechaPublicacion }}</span
@@ -94,10 +94,10 @@
           </div>
         </div>
       </div>
-      <!-- SI ESTA VACIO -->
+      <!-- SI ESTÁ VACÍO -->
     } @empty {
       @if (cargando()) {
-        <!-- MUESTRO QUE ESTA CARGANDO LA ACTUALIDAD -->
+        <!-- MUESTRO QUE ESTÁ CARGANDO LA ACTUALIDAD -->
         <div class="col-12 text-center py-5">
           <div class="spinner-border text-danger mb-3" role="status"></div>
           <h4 class="text-white">Cargando la actualidad...</h4>

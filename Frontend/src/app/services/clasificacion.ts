@@ -24,11 +24,11 @@ export class ClasificacionServices {
   //inyecto el HttpClient para realizar las peticiones HTTP a la API
   private http = inject(HttpClient);
 
-  //OBTENER CLASIFICACION DE LA LIGA
+  //OBTENER CLASIFICACIÓN DE LA LIGA
   getLiga(): Observable<Equipo[]> {
-    // El método getUsuarios devuelve un Observable que emitirá un array de objetos Usuario. Este método se encarga de realizar una petición GET al endpoint correspondiente para obtener la lista de usuarios.
+    // devuelve la tabla de clasificación de LaLiga (GET /api/clasificacion), ya ordenada por puntos
     return this.http.get<Equipo[]>(`${this.URL}/clasificacion`).pipe(
-      map((response) => response), // Aseguramos que la respuesta se trate como un array de Usuario
+      map((response) => response), // la respuesta ya es el array de equipos
       catchError(this.handleError),
     );
   }
@@ -42,7 +42,7 @@ export class ClasificacionServices {
 
   //MANEJO DE ERRORES
   private handleError(error: HttpErrorResponse) {
-    //m muestro el error por consola
+    //muestro el error por consola
 
     //extraigo el mensaje de error de la respuesta del backend, o uso un mensaje genérico si no está disponible
     const errorMessage = error.error?.message || 'Error desconocido al procesar la solicitud';

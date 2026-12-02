@@ -9,11 +9,11 @@ using Backend_CSharp.Services;
 namespace Backend_CSharp.Controllers;
 
 [ApiController]
-//ruta que tendran en comun todos los endpoints de este controlador
+//ruta que tendrán en común todos los endpoints de este controlador
 [Route("/api/porras")]
 public class PorrasController : ControllerBase
 {
-    //acceso a la tabla "porras" de MongoDB a traves del servicio MongoDbService
+    //acceso a la tabla "porras" de MongoDB a través del servicio MongoDbService
     private readonly IMongoCollection<Porra> _porras;
     //cliente de la API de fútbol para comprobar que el partido no ha empezado
     private readonly FootballDataService _football;
@@ -60,27 +60,27 @@ public class PorrasController : ControllerBase
     }
 
     //CREAR PORRA
-    //metodo POST - /api/porras
+    //método POST - /api/porras
     [HttpPost]
-    //este endpoint requiere autenticacion, por lo que el token debe ser enviado en la cabecera Authorization
+    //este endpoint requiere autenticación, por lo que el token debe ser enviado en la cabecera Authorization
     [Authorize]
-    //recibo el DTO PorraSend desde el cuerpo de la solicitud, que contiene los datos que el usuario quiere hacer la porra
+    //recibo el DTO PorraSend desde el cuerpo de la solicitud, que contiene los datos con los que el usuario quiere hacer la porra
     public async Task<IActionResult> Post([FromBody] PorraSend porraFrontend)
     {
         //guardo en la variable userId el primer claim que tenga el tipo NameIdentifier,
         //que es el claim que se asigna al generar el token con el id del usuario
         var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-        //VALIDACION TOKEN
+        //VALIDACIÓN TOKEN
         //valido la variable usuarioId si es nula
         if (usuarioId == null)
         {
             //si es null es que el token no es válido o no tiene el claim "id"
-            //a si que devuelvo un error de autorización
+            //así que devuelvo un error de autorización
             return Unauthorized(new { message = "Token inválido" });
         }
 
-        //VALIDACION MODELO
+        //VALIDACIÓN MODELO
         //valido que cumpla las validaciones del modelo
         if (!ModelState.IsValid)
         {
@@ -146,7 +146,7 @@ public class PorrasController : ControllerBase
             PuntosGanados = 0
         };
 
-        //guardo en la coleccion de porras de MongoDB la nueva porra creada
+        //guardo en la colección de porras de MongoDB la nueva porra creada
         await _porras.InsertOneAsync(nuevaPorra);
 
         //devuelvo un mensaje de éxito y la porra creada
@@ -154,9 +154,9 @@ public class PorrasController : ControllerBase
     }
 
     //ACTUALIZAR PORRA
-    //metodo PUT - /api/porras/{id}
+    //método PUT - /api/porras/{id}
     [HttpPut("{id}")]
-    //este endpoint requiere autenticacion, por lo que el token debe ser enviado en la cabecera Authorization
+    //este endpoint requiere autenticación, por lo que el token debe ser enviado en la cabecera Authorization
     [Authorize]
     //recibo el id de la porra por URL y el DTO PorraSend desde el cuerpo de la solicitud, que contiene los datos actualizados de la porra
     public async Task<IActionResult> Put(string id, [FromBody] PorraSend porraActualizada)
@@ -169,11 +169,11 @@ public class PorrasController : ControllerBase
         if (usuarioId == null)
         {
             //si es null es que el token no es válido o no tiene el claim "id"
-            //a si que devuelvo un error de autorización
+            //así que devuelvo un error de autorización
             return Unauthorized(new { message = "Token inválido" });
         }
 
-        //VALIDACION MODELO
+        //VALIDACIÓN MODELO
         //valido que cumpla las validaciones del modelo
         if (!ModelState.IsValid)
         {
@@ -190,7 +190,7 @@ public class PorrasController : ControllerBase
             return NotFound(new { message = "Porra no encontrada." });
         }
 
-        //VALIDACION DE PROPIEDAD, solo el usuario que creó la porra puede actualizarla
+        //VALIDACIÓN DE PROPIEDAD, solo el usuario que creó la porra puede actualizarla
         //si es de otro usuario respondo 404, igual que si no existiera, para no confirmar que existe
         if (existe.UsuarioId != usuarioId)
         {
@@ -205,7 +205,7 @@ public class PorrasController : ControllerBase
         }
 
         //si la porra existe y el usuario es el propietario, actualizo los campos de goles y equipos con los datos del DTO recibido
-        //podria solo actualizar los goles ya que siempre seran los mismos equipos por el id
+        //podría solo actualizar los goles ya que siempre serán los mismos equipos por el id
         //pero hay algunos equipos en otras ligas que no tienen escudos o se les cambia
         var update = Builders<Porra>.Update
             //actualizo los goles pronosticados para equipo Home, que vienen del frontend
@@ -246,9 +246,9 @@ public class PorrasController : ControllerBase
     }
 
     //OBTENER PORRA POR USUARIO Y PARTIDO
-    //metodo GET - /api/porras/partido/{partidoId}/usuario/{usuarioId}
+    //método GET - /api/porras/partido/{partidoId}/usuario/{usuarioId}
     [HttpGet("partido/{partidoId}/usuario/{usuarioId}")]
-    //este endpoint requiere autenticacion, por lo que el token debe ser enviado en la cabecera Authorization
+    //este endpoint requiere autenticación, por lo que el token debe ser enviado en la cabecera Authorization
     [Authorize]
     //recibo el id del partido y el id del usuario por URL para buscar la porra de ese usuario en ese partido
     public async Task<ActionResult<Porra>> GetPorraUsuarioPartido(int partidoId, string usuarioId)
@@ -261,11 +261,11 @@ public class PorrasController : ControllerBase
         if (usuarioIdToken == null)
         {
             //si es null es que el token no es válido o no tiene el claim "id"
-            //a si que devuelvo un error de autorización
+            //así que devuelvo un error de autorización
             return Unauthorized(new { message = "Token inválido" });
         }
 
-        //VALIDACION DE PROPIEDAD, solo el usuario que creó la porra puede actualizarla
+        //VALIDACIÓN DE PROPIEDAD, solo el usuario que creó la porra puede actualizarla
         //compruebo el id del token con el de la porra
         if (usuarioIdToken != usuarioId)
         {
@@ -293,9 +293,9 @@ public class PorrasController : ControllerBase
     }
 
     //OBTENER TODAS LAS PORRAS DE UN USUARIO
-    //metodo GET - /api/porras/usuario/{usuarioId}
+    //método GET - /api/porras/usuario/{usuarioId}
     [HttpGet("usuario/{usuarioId}")]
-    //este endpoint requiere autenticacion, por lo que el token debe ser enviado en la cabecera Authorization
+    //este endpoint requiere autenticación, por lo que el token debe ser enviado en la cabecera Authorization
     [Authorize]
     //recibo el id del usuario por URL para buscar todas las porras de ese usuario
     public async Task<ActionResult<List<Porra>>> GetPorrasPorUsuario(string usuarioId)
@@ -308,11 +308,11 @@ public class PorrasController : ControllerBase
         if (usuarioIdToken == null)
         {
             //si es null es que el token no es válido o no tiene el claim "id"
-            //a si que devuelvo un error de autorización
+            //así que devuelvo un error de autorización
             return Unauthorized(new { message = "Token inválido" });
         }
 
-        //VALIDACION DE PROPIEDAD, solo el usuario que creó la porra puede actualizarla
+        //VALIDACIÓN DE PROPIEDAD, solo el usuario que creó la porra puede actualizarla
         //compruebo el id del token con el de la porra
         if (usuarioIdToken != usuarioId)
         {
@@ -325,7 +325,7 @@ public class PorrasController : ControllerBase
             .SortByDescending(p => p.FechaPorra)
             .ToListAsync();
 
-        //devuelvo las porras, si no hay se devuelve una lista vacia
+        //devuelvo las porras, si no hay se devuelve una lista vacía
         return Ok(porras);
     }
 }

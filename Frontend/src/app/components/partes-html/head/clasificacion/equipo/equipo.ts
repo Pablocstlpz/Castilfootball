@@ -35,12 +35,12 @@ export class Equipo {
 
   //FUNCIONES DE EQUIPO
 
-  //funcion que llama al metodo para obetener los datos del equipo del ID que se le pasa
+  //función que llama al método para obtener los datos del equipo del ID que se le pasa
   obtenerDatosEquipo(id: string) {
     //llamo al método getClub para obtener los datos del club y mostrarlos en el componente
     this.serviciosClasificacion.getClub(id).subscribe({
       next: (data) => {
-        //guardo en el signal la noticia recibida
+        //guardo en el signal los datos del club recibidos
         this.club.set(data);
       },
       //si falla

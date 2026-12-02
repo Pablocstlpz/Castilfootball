@@ -46,16 +46,16 @@ export class Noticias {
   /**
    * @function obtenerNoticias
    * @description Obtiene las noticias desde NoticiasServices, las ordena por
-   * fecha de publicacion de mas reciente a mas antigua y actualiza el signal
+   * fecha de publicación de más reciente a más antigua y actualiza el signal
    * noticias para mostrarlas en la vista.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion que obtiene las noticias desde el servicio de noticias y las almacena en el signal
+  //función que obtiene las noticias desde el servicio de noticias y las almacena en el signal
   obtenerNoticias() {
     //cuando el componente se inicializa, llamamos al servicio para obtener las noticias y las almacenamos en el signal
     this.noticiasServices.getNoticias().subscribe({
       next: (data) => {
-        //ordenamos las noticias por fecha de publicacion, mostrando primero las mas recientes
+        //ordenamos las noticias por fecha de publicación, mostrando primero las más recientes
         data.sort(
           (a, b) => new Date(b.fechaPublicacion).getTime() - new Date(a.fechaPublicacion).getTime(),
         );

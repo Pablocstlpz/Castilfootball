@@ -42,7 +42,7 @@ export class Perfil implements OnInit {
     imagenPerfil?: string;
   } | null>(null);
 
-  // --- MEJORA: Usamos computed para que la precisión se recalcule SOLA si el usuario cambia ---
+  // computed: la precisión se recalcula sola cada vez que cambia el usuario
   precision = computed(() => {
     const u = this.usuario();
     if (u && u.porras > 0) {
@@ -60,11 +60,11 @@ export class Perfil implements OnInit {
     }
   }
 
-  // --- MODIFICADO: Ahora pide los datos al backend para tener los puntos y posición reales ---
+  // pide los datos al backend para tener los puntos y la posición reales
   obtenerDatosUsuario(id: string) {
     this.usuariosService.getUsuario(id).subscribe({
       next: (user) => {
-        // Guardamos los datos frescos del servidor (con el ranking y puntos actualizados por el Trigger)
+        // Guardamos los datos frescos del servidor (con los puntos y la posición que calcula el backend)
         this.usuario.set(user);
 
         // Recupero el token actual para no perder la autorización al refrescar la sesión
@@ -99,9 +99,9 @@ export class Perfil implements OnInit {
    * @description Obtiene el archivo seleccionado por el usuario y llama a
    * UsuariosServices para subirlo al backend. Actualiza el signal para mostrar la foto.
    * @param {Event} event El evento del input file que contiene la imagen.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion para subir la foto de perfil a la base de datos
+  //función para subir la foto de perfil a la base de datos
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
 
@@ -139,19 +139,19 @@ export class Perfil implements OnInit {
     }
   }
 
-  //funcion para cambiar el nombre del usuario
+  //función para cambiar el nombre del usuario
   cambiarNombre(nombreNuevo: string) {
-    //cojo el usuario de la sesion
+    //cojo el usuario de la sesión
     const usuarioSesion = this.usuario();
     //limpio espacios del nombre
     const nombreLimpio = nombreNuevo.trim();
 
-    //si no hay usuario en sesion, corto la ejecucion
+    //si no hay usuario en sesión, corto la ejecución
     if (!usuarioSesion) {
       return;
     }
 
-    //si el nombre esta vacio, aviso al usuario
+    //si el nombre está vacío, aviso al usuario
     if (!nombreLimpio) {
       this.snackBar.open('Debes introducir un nombre.', 'Cerrar', {
         duration: 3000,
@@ -161,7 +161,7 @@ export class Perfil implements OnInit {
       return;
     }
 
-    //si el nombre es igual al actual, no hago la peticion
+    //si el nombre es igual al actual, no hago la petición
     if (nombreLimpio.toLowerCase() === usuarioSesion.nombre.toLowerCase()) {
       this.snackBar.open('El nuevo nombre es igual al actual.', 'Cerrar', {
         duration: 3000,
@@ -180,7 +180,7 @@ export class Perfil implements OnInit {
         //actualizo el signal local
         this.usuario.update((prev) => (prev ? { ...prev, nombre: nombreLimpio } : prev));
 
-        //actualizo la sesion local
+        //actualizo la sesión local
         const usuarioActual = this.usuario()!;
         // Recupero el token actual para mantener la sesión autenticada
         const tokenActual = this.authService.obtenerTokenSesion() ?? undefined;
@@ -215,7 +215,7 @@ export class Perfil implements OnInit {
     });
   }
 
-  //funcion para borrar cuenta
+  //función para borrar cuenta
   eliminarCuenta() {
     Swal.fire({
       title: '¿Estás seguro?',
@@ -255,7 +255,7 @@ export class Perfil implements OnInit {
     });
   }
 
-  //funcion para actualizar contraseña de un usuario
+  //función para actualizar contraseña de un usuario
   actualizarPassword(passwordActual: string, nuevaContraseña: string, confirmarContraseña: string) {
     const actualLimpia = passwordActual.trim();
     const nuevaLimpia = nuevaContraseña.trim();

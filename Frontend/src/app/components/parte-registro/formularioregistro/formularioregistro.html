@@ -41,7 +41,7 @@
         </div>
       } @else {
         <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
-          <!-- APARTADO INTRODUCCION DE DATOS DE USUARIO -->
+          <!-- APARTADO INTRODUCCIÓN DE DATOS DE USUARIO -->
           <div class="mb-5">
             <!-- TÍTULO -->
             <h2 class="h6 fw-bold text-white border-bottom border-secondary pb-3 mb-4">
@@ -167,11 +167,11 @@
             </div>
           </div>
 
-          <!-- BOTONES DE ACCION -->
+          <!-- BOTONES DE ACCIÓN -->
           <div
             class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 pt-4 border-top border-secondary mt-4"
           >
-            <!-- BOTON DE REDIRECCION A INICIO DE SESIÓN -->
+            <!-- BOTÓN DE REDIRECCIÓN A INICIO DE SESIÓN -->
             <div class="text-center text-md-start">
               <span class="small footer-text-muted">¿Ya tienes cuenta?</span>
               <a
@@ -182,9 +182,9 @@
               </a>
             </div>
 
-            <!-- BOTON DE ACCIONES CREAR CUENTA -->
+            <!-- BOTÓN DE ACCIONES CREAR CUENTA -->
             <div class="d-flex gap-3 w-100 w-md-auto">
-              <!-- BOTON DE LIMPIAR FORMULARIO -->
+              <!-- BOTÓN DE LIMPIAR FORMULARIO -->
               <button
                 type="button"
                 (click)="onReset()"
@@ -192,7 +192,7 @@
               >
                 Limpiar
               </button>
-              <!-- BOTON DE CREAR CUENTA -->
+              <!-- BOTÓN DE CREAR CUENTA -->
               <button
                 type="submit"
                 [disabled]="userForm.invalid"

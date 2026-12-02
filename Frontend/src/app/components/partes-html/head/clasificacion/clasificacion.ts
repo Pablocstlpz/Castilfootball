@@ -28,16 +28,16 @@ export class Clasificacion {
     this.obtenerEquiposClasificacion();
   }
 
-  //FUNCIONES DE CLASIFICACION
+  //FUNCIONES DE CLASIFICACIÓN
 
   /**
    * @function obtenerEquiposClasificacion
-   * @description Obtiene la clasificacion completa de la liga desde
-   * ClasificacionServices y actualiza el signal clasificacion para mostrarla
+   * @description Obtiene la clasificación completa de la liga desde
+   * ClasificacionServices y actualiza el signal `clasificacion` para mostrarla
    * en el componente.
-   * @returns {void} No devuelve ningun valor.
+   * @returns {void} No devuelve ningún valor.
    */
-  //funcion para obtener la clasificación de la liga
+  //función para obtener la clasificación de la liga
   obtenerEquiposClasificacion() {
     //llamo al método getLiga para obtener la clasificación de la liga y mostrarla en el componente
     this.serviciosClasificacion.getLiga().subscribe({

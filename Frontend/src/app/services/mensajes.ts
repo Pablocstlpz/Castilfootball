@@ -39,7 +39,7 @@ export class MensajesServices {
       .pipe(catchError(this.handleError));
   }
 
-  // MANEJO DE ERRORES (Igual que en tus otros servicios)
+  // MANEJO DE ERRORES (igual que en los demás servicios)
   private handleError(error: HttpErrorResponse) {
     const errorMessage = error.error?.message || 'Error desconocido al procesar la solicitud';
     return throwError(() => new Error(errorMessage));

@@ -1,4 +1,4 @@
-using Backend_CSharp.Data; // Asegúrate de que este sea el namespace de tu carpeta Data
+using Backend_CSharp.Data; // MongoDbService
 using Backend_CSharp.Services;
 using System.Text.Json;
 using Microsoft.AspNetCore.RateLimiting;
@@ -12,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // --- 1. CONFIGURACIÓN DE SERVICIOS ---
 
-// Activa el soporte para controladores (Busca en la carpeta Controllers)
+// Activa el soporte para controladores (busca en la carpeta Controllers)
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -20,7 +20,7 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
 
-// Añade esta línea para que .NET sepa darle el HttpClient a tu controlador
+// registra HttpClient para poder inyectarlo en los controladores
 builder.Services.AddHttpClient<Backend_CSharp.Controllers.ClasificacionController>();
 
 // REGISTRO DE MONGODB: 
@@ -91,7 +91,7 @@ builder.Services.AddCors(options =>
 // Habilitar la caché en memoria (IMemoryCache)
 builder.Services.AddMemoryCache();
 
-//CONFIGURACION DE JWT (MODO SIMPLE)
+//CONFIGURACIÓN DE JWT (MODO SIMPLE)
 //solo necesito la clave para firmar y validar token
 var jwtKey = builder.Configuration["Jwt:Key"];
 if (string.IsNullOrWhiteSpace(jwtKey))
@@ -134,10 +134,10 @@ builder.Services.AddRateLimiter(options =>
         return RateLimitPartition.GetFixedWindowLimiter(
             //la clave de partición será la IP del cliente, así cada IP tendrá su propio contador de intentos
             partitionKey: ip,
-            //defino la configuracion del limitador
+            //defino la configuración del limitador
             factory: _ => new FixedWindowRateLimiterOptions
             {
-                //limite de intentos permitidos antes de bloquear
+                //límite de intentos permitidos antes de bloquear
                 PermitLimit = 5,                     // 5 intentos
                 //tiempo que dura la ventana de bloqueo después de superar el límite
                 Window = TimeSpan.FromMinutes(1),    // por minuto
@@ -147,7 +147,7 @@ builder.Services.AddRateLimiter(options =>
             });
     });
 
-    //POLITICA PARA ENDPOINTS QUE ENVÍAN CORREOS (registro y reenvío de verificación)
+    //POLÍTICA PARA ENDPOINTS QUE ENVÍAN CORREOS (registro y reenvío de verificación)
     //evita que se usen para mandar correos masivos desde mi servidor SMTP
     options.AddPolicy("EmailRateLimit", httpContext =>
     {
@@ -164,7 +164,7 @@ builder.Services.AddRateLimiter(options =>
             });
     });
 
-    //POLITICA PARA ENDPOINTS PUBLICOS DE CLASIFICACION
+    //POLÍTICA PARA ENDPOINTS PÚBLICOS DE CLASIFICACIÓN
     //evita abuso/spam de consultas en rutas públicas
     options.AddPolicy("ClasificacionRateLimit", httpContext =>
     {
@@ -208,7 +208,7 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Mapea las rutas automáticas de tus controladores
+// mapea las rutas de los controladores
 app.MapControllers();
 
 //indicar en localhost:5000/ que se ha accedido al backend

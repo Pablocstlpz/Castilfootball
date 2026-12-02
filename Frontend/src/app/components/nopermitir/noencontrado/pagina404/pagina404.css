@@ -1,4 +1,4 @@
-/* Añade esto al principio de tus estilos */
+/* el componente ocupa todo el ancho y no deja que nada se desborde */
 :host {
   display: block;
   width: 100%;
@@ -15,8 +15,8 @@
   background-color: #f8f9fa;
   padding: 10px;
   text-align: center;
-  overflow: hidden; /* Añadido */
-  box-sizing: border-box; /* Añadido */
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 h1 {
