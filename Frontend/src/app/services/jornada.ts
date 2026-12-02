@@ -31,6 +31,13 @@ export class JornadaServices {
     );
   }
 
+  //OBTENER UN PARTIDO POR ID (de cualquier jornada)
+  getPartido(id: string): Observable<Partido> {
+    return this.http
+      .get<Partido>(`${this.URL}/jornada/partido/${id}`)
+      .pipe(catchError(this.handleError));
+  }
+
   //OBTENER OTRA JORNADA
   getJornada(matchday: string): Observable<Partido[]> {
     // El método getUsuarios devuelve un Observable que emitirá un array de objetos Usuario. Este método se encarga de realizar una petición GET al endpoint correspondiente para obtener la lista de usuarios.

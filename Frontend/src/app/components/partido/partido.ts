@@ -28,6 +28,8 @@ export class PartidoTS {
 
   //definir una variable signal para almacenar los datos del partido
   partido = signal<Partido | null>(null);
+  //true si la API no encuentra el partido
+  noEncontrado = signal(false);
 
   //definir una signal para almacenar los mensajes del chat del partido
   mensajes = signal<Mensaje[]>([]);
@@ -53,24 +55,12 @@ export class PartidoTS {
   }
 
   //función para obtener los datos del partido por su id
+  //se pide el partido por id: antes se buscaba solo en la jornada actual y los partidos
+  //de otras jornadas (por ejemplo, desde "Mis porras") se quedaban en blanco
   obtenerPartido(id: string) {
-    this.jornadaService.getJornadaActual().subscribe({
-      next: (data) => {
-        //buscar el partido con el id correspondiente en la jornada actual
-        const partidoEncontrado = data.find((partido) => partido.id === parseInt(id));
-
-        if (partidoEncontrado) {
-          //si se encuentra el partido, guardarlo en la variable
-          this.partido.set(partidoEncontrado);
-        } else {
-          //si no se encuentra el partido, mostrar un mensaje por consola
-          console.error(`Partido con id ${id} no encontrado en la jornada actual.`);
-        }
-      },
-      error: (error) => {
-        //si hay un error al obtener la jornada actual, mostrarlo por consola
-        console.error('Error al obtener la jornada actual:', error);
-      },
+    this.jornadaService.getPartido(id).subscribe({
+      next: (partido) => this.partido.set(partido),
+      error: () => this.noEncontrado.set(true),
     });
   }
 
