@@ -27,7 +27,7 @@ jobs:
 
       # las pruebas de integración levantan un MongoDB temporal (EphemeralMongo)
       - name: Pruebas
-        run: dotnet test Proyecto-Angular.sln --no-build --configuration Release --logger "console;verbosity=normal"
+        run: dotnet test Proyecto-Angular.sln --no-build --configuration Release --logger "console;verbosity=normal" --logger GitHubActions
 
   frontend:
     name: Frontend (Angular 21)
